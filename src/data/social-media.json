@@ -23,9 +23,9 @@
       "id": "sm-03",
       "number": "03",
       "tag": "AI GENERATIVE · DREAMINA",
-      "title": "EKSPLORASI FELT ART & 3D",
+      "title": "Cloudpedia.id",
       "caption": "Integrasi AI generatif Dreamina & TTS untuk visual storytelling kampanye.",
-      "image": "/images/research/contact-prism.jpg"
+      "image": "/images/projects/1796226287052-seach-domain-add.jpg"
     },
     {
       "id": "sm-04",
@@ -88,9 +88,18 @@
         "/images/research/studio-workspace.jpg"
       ],
       "stats": [
-        { "value": "15+", "label": "Video & Carousel" },
-        { "value": "1", "label": "Content Pillar" },
-        { "value": "1", "label": "Cohesive Visual Identity" }
+        {
+          "value": "15+",
+          "label": "Video & Carousel"
+        },
+        {
+          "value": "1",
+          "label": "Content Pillar"
+        },
+        {
+          "value": "1",
+          "label": "Cohesive Visual Identity"
+        }
       ]
     },
     {
@@ -112,9 +121,18 @@
         "/images/research/studio-workspace.jpg"
       ],
       "stats": [
-        { "value": "20+", "label": "Post & Packaging" },
-        { "value": "1", "label": "Typography Style" },
-        { "value": "1", "label": "Cohesive Brand Guideline" }
+        {
+          "value": "20+",
+          "label": "Post & Packaging"
+        },
+        {
+          "value": "1",
+          "label": "Typography Style"
+        },
+        {
+          "value": "1",
+          "label": "Cohesive Brand Guideline"
+        }
       ]
     },
     {
@@ -122,42 +140,66 @@
       "tag": "AI GENERATIVE",
       "title": "Eksplorasi Dreamina AI & 3D",
       "caption": "Konsep visual felt art dan 3D untuk kampanye media sosial.",
-      "image": "/images/research/contact-prism.jpg"
+      "image": "/images/research/contact-prism.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
     },
     {
       "id": "col-04",
       "tag": "LIVE STREAMING",
       "title": "Setup Multi-Cam OBS @AgungStore.id",
       "caption": "Siaran langsung interaktif untuk konversi penjualan marketplace.",
-      "image": "/images/projects/myinternusa-crm.jpg"
+      "image": "/images/projects/myinternusa-crm.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
     },
     {
       "id": "col-05",
       "tag": "DIGITAL ADS",
       "title": "Kampanye Cloudpedia Hosting",
       "caption": "Visual promosi layanan cloud hosting & domain.",
-      "image": "/images/projects/cloudpedia-ui.jpg"
+      "image": "/images/projects/cloudpedia-ui.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
     },
     {
       "id": "col-06",
       "tag": "3D VISUAL",
       "title": "Eksplorasi Glassmorphism 3D",
       "caption": "Aset visual futuristik untuk header & feed kampanye.",
-      "image": "/images/profile/hero-glass-object.jpg"
+      "image": "/images/profile/hero-glass-object.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
     },
     {
       "id": "col-07",
       "tag": "UI/UX & WEB",
       "title": "KedaiPay POS Showcase",
       "caption": "Promosi visual aplikasi kasir POS & manajemen outlet.",
-      "image": "/images/projects/kedaipay-demo.png"
+      "image": "/images/projects/kedaipay-demo.png",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
     },
     {
       "id": "col-08",
       "tag": "CREATIVE STUDIO",
       "title": "Produksi Konten & Motion",
       "caption": "Alur produksi video pendek, audio sync, dan motion graphics.",
-      "image": "/images/research/studio-workspace.jpg"
+      "image": "/images/research/studio-workspace.jpg",
+      "handle": "",
+      "feedLabel": "",
+      "galleryImages": [],
+      "stats": []
     }
   ]
 }
