@@ -443,23 +443,38 @@ const heroStats = [
     });
   });
 
-  document
-    .querySelectorAll<HTMLButtonElement>('[data-exp-toggle]')
-    .forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.dataset.expToggle;
-        if (!targetId) return;
-        const body = document.querySelector(`[data-exp-body="${targetId}"]`);
-        const iconUp = document.querySelector(`[data-exp-icon-up="${targetId}"]`);
-        const iconDown = document.querySelector(
-          `[data-exp-icon-down="${targetId}"]`
-        );
-        const willOpen = body?.classList.contains('hidden') ?? false;
+  const expButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-exp-toggle]')
+  );
 
-        btn.setAttribute('aria-expanded', String(willOpen));
-        body?.classList.toggle('hidden', !willOpen);
-        iconUp?.classList.toggle('hidden', !willOpen);
-        iconDown?.classList.toggle('hidden', willOpen);
-      });
+  const setExpItemState = (id: string, open: boolean) => {
+    const toggleBtn = document.querySelector<HTMLButtonElement>(`[data-exp-toggle="${id}"]`);
+    const body = document.querySelector(`[data-exp-body="${id}"]`);
+    const iconUp = document.querySelector(`[data-exp-icon-up="${id}"]`);
+    const iconDown = document.querySelector(`[data-exp-icon-down="${id}"]`);
+    toggleBtn?.setAttribute('aria-expanded', String(open));
+    body?.classList.toggle('hidden', !open);
+    iconUp?.classList.toggle('hidden', !open);
+    iconDown?.classList.toggle('hidden', open);
+  };
+
+  expButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.expToggle;
+      if (!targetId) return;
+      const body = document.querySelector(`[data-exp-body="${targetId}"]`);
+      const willOpen = body?.classList.contains('hidden') ?? false;
+
+      if (willOpen) {
+        expButtons.forEach((otherBtn) => {
+          const otherId = otherBtn.dataset.expToggle;
+          if (otherId && otherId !== targetId) {
+            setExpItemState(otherId, false);
+          }
+        });
+      }
+
+      setExpItemState(targetId, willOpen);
     });
+  });
 </script>
