@@ -223,6 +223,9 @@ const mediaSlots = [
           <button type="button" data-tab="profile" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
             Profil &amp; Kontak
           </button>
+          <button type="button" data-tab="header-footer" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
+            Header &amp; Footer
+          </button>
           <button type="button" data-tab="other" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
             Pengalaman &amp; Sertifikat
           </button>
@@ -429,43 +432,152 @@ const mediaSlots = [
           </div>
         </section>
 
-        <!-- TAB 5: EXPERIENCE, EDUCATION, AWARDS (RAW JSON) -->
+        <!-- TAB 5: HEADER & FOOTER SETTINGS -->
+        <section id="tab-header-footer" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
+            <div>
+              <h2 class="text-lg font-bold">Pengaturan Header &amp; Footer Website</h2>
+              <p class="text-xs text-[#9DAAC4]">
+                Ubah teks merek di bar navigasi atas (Header) dan keterangan hak cipta di bagian bawah (Footer).
+              </p>
+            </div>
+            <button
+              type="button"
+              data-save-target="profile"
+              class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer"
+            >
+              Simpan &amp; Publish Header / Footer
+            </button>
+          </div>
+
+          <div class="grid gap-6 lg:grid-cols-2">
+            <!-- Header Card -->
+            <div class="space-y-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-6">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-[#16D9F7]">Pengaturan Header (Bar Atas)</h3>
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">Prefix Logo Header (contoh: HL//)</label>
+                <input id="hf-brandPrefix" type="text" placeholder="HL//" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">Nama Brand Header (contoh: HALIMIK)</label>
+                <input id="hf-brandName" type="text" placeholder="HALIMIK" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">Label Kota di Kanan Header</label>
+                <input id="hf-cityLabel" type="text" placeholder="BANYUWANGI" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">Teks Status Kanan Header</label>
+                <input id="hf-statusText" type="text" placeholder="SIAP KOLABORASI" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <!-- Footer Card -->
+            <div class="space-y-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-6">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-[#16D9F7]">Pengaturan Footer (Bagian Bawah)</h3>
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">Judul Utama Footer</label>
+                <input id="hf-footerHeadline" type="text" placeholder="Halimik · Internusa Group..." class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">Teks Hak Cipta / Lokasi Footer</label>
+                <input id="hf-footerSubline" type="text" placeholder="© 2026 HALIMIK. Banyuwangi, Jawa Timur, Indonesia." class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">Label Tombol Kembali ke Atas</label>
+                <input id="hf-backToTop" type="text" placeholder="KE ATAS" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: VISUAL EDITOR FOR EXPERIENCE, EDUCATION, AWARDS & RESEARCH (NO CODING!) -->
         <section id="tab-other" class="tab-panel hidden space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
             <div>
-              <h2 class="text-lg font-bold">Editor Pengalaman, Sertifikat, Riset &amp; Penghargaan</h2>
+              <h2 class="text-lg font-bold">Editor Pengalaman, Sertifikat, Penghargaan &amp; Riset</h2>
               <p class="text-xs text-[#9DAAC4]">
-                Pilih berkas data JSON untuk disunting langsung dan dipublikasikan ke GitHub.
+                Isi atau perbarui data menggunakan formulir teks dan unggah gambar — tanpa perlu mengedit kode JSON.
               </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select
-                id="other-file-select"
-                class="rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs text-[#F5F7FF]"
-              >
-                <option value="experience">src/data/experience.json</option>
-                <option value="education">src/data/education.json</option>
-                <option value="awards">src/data/awards.json</option>
-                <option value="research">src/data/research.json</option>
-                <option value="expertise">src/data/expertise.json</option>
-              </select>
-              <button
-                id="btn-save-other"
-                type="button"
-                class="rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer"
-              >
-                Simpan &amp; Publish JSON
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-subtab="exp" class="sub-tab active rounded-lg bg-[#176BFF] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer">
+                Pengalaman Kerja
+              </button>
+              <button type="button" data-subtab="edu" class="sub-tab rounded-lg border border-[#263653] bg-[#030719] px-3.5 py-2 text-xs font-medium text-[#9DAAC4] hover:text-white cursor-pointer">
+                Pendidikan &amp; Sertifikat
+              </button>
+              <button type="button" data-subtab="awd" class="sub-tab rounded-lg border border-[#263653] bg-[#030719] px-3.5 py-2 text-xs font-medium text-[#9DAAC4] hover:text-white cursor-pointer">
+                Penghargaan
+              </button>
+              <button type="button" data-subtab="res" class="sub-tab rounded-lg border border-[#263653] bg-[#030719] px-3.5 py-2 text-xs font-medium text-[#9DAAC4] hover:text-white cursor-pointer">
+                Riset &amp; Eksplorasi
               </button>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#263653] bg-[#07132B]/80 p-4">
-            <textarea
-              id="other-json-editor"
-              rows="22"
-              spellcheck="false"
-              class="w-full rounded-xl border border-[#263653] bg-[#030719] p-4 font-mono text-xs leading-relaxed text-[#16D9F7] focus:border-[#16D9F7] focus:outline-none"
-            ></textarea>
+          <!-- Sub-panel: Pengalaman -->
+          <div id="subpanel-exp" class="sub-panel space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button id="btn-add-exp" type="button" class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer">
+                + Tambah Pengalaman Kerja
+              </button>
+              <button type="button" data-save-target="experience" class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer">
+                Simpan &amp; Publish Pengalaman
+              </button>
+            </div>
+            <div id="exp-list" class="space-y-4"></div>
+          </div>
+
+          <!-- Sub-panel: Pendidikan & Sertifikat -->
+          <div id="subpanel-edu" class="sub-panel hidden space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2">
+                <button id="btn-add-edu" type="button" class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer">
+                  + Tambah Pendidikan
+                </button>
+                <button id="btn-add-cert" type="button" class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer">
+                  + Tambah Sertifikat
+                </button>
+              </div>
+              <button type="button" data-save-target="education" class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer">
+                Simpan &amp; Publish Pendidikan &amp; Sertifikat
+              </button>
+            </div>
+            <div class="space-y-3">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-[#16D9F7]">Riwayat Pendidikan</h3>
+              <div id="edu-list" class="space-y-3"></div>
+            </div>
+            <div class="space-y-3">
+              <h3 class="font-mono text-xs uppercase tracking-wider text-[#16D9F7]">Sertifikasi Resmi</h3>
+              <div id="cert-list" class="space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- Sub-panel: Penghargaan -->
+          <div id="subpanel-awd" class="sub-panel hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button id="btn-add-awd" type="button" class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer">
+                + Tambah Penghargaan
+              </button>
+              <button type="button" data-save-target="awards" class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer">
+                Simpan &amp; Publish Penghargaan
+              </button>
+            </div>
+            <div id="awd-list" class="space-y-4"></div>
+          </div>
+
+          <!-- Sub-panel: Riset & Eksplorasi -->
+          <div id="subpanel-res" class="sub-panel hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button id="btn-add-res" type="button" class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer">
+                + Tambah Riset / Eksplorasi
+              </button>
+              <button type="button" data-save-target="research" class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer">
+                Simpan &amp; Publish Riset
+              </button>
+            </div>
+            <div id="res-list" class="space-y-4"></div>
           </div>
         </section>
       </main>
@@ -514,7 +626,18 @@ const mediaSlots = [
       featured: boolean;
     }
 
+    interface SiteSettings {
+      headerBrandPrefix?: string;
+      headerBrandName?: string;
+      headerCityLabel?: string;
+      headerStatusText?: string;
+      footerHeadline?: string;
+      footerSubline?: string;
+      footerBackToTopLabel?: string;
+    }
+
     interface ProfileData {
+      fullName: string;
       displayName: string;
       shortTitle: string;
       experienceYearsLabel: string;
@@ -523,16 +646,78 @@ const mediaSlots = [
       skillClusters: SkillCluster[];
       contact: { email: string; phone: string; location: string };
       links: { linkedin: string; dribbble: string; portfolioSlides: string; portfolioDrive: string };
+      siteSettings?: SiteSettings;
+      [key: string]: unknown;
+    }
+
+    interface ExperienceItem {
+      id: string;
+      role: string;
+      organization: string;
+      category: string;
+      startDate: string;
+      endDate: string;
+      isCurrent: boolean;
+      location?: string;
+      divisions: { title: string; items: string[] }[];
+    }
+
+    interface EducationItem {
+      id: string;
+      level: string;
+      program: string;
+      institution: string;
+      period: string;
+      location?: string;
+    }
+
+    interface CertificationItem {
+      id: string;
+      title: string;
+      issuer: string;
+      issuedDate: string;
+      year: number;
+      category: string;
+      credentialId: string;
+      competencies: string;
+      certificateUrl: string;
+      [key: string]: unknown;
+    }
+
+    interface EducationData {
+      education: EducationItem[];
+      certifications: CertificationItem[];
+    }
+
+    interface AwardItem {
+      id: string;
+      title: string;
+      issuer: string;
+      year: number;
+      category: string;
+      description: string;
+    }
+
+    interface ResearchItem {
+      id: string;
+      title: string;
+      yearStart: string;
+      yearEnd?: string;
+      category: string;
+      role: string;
+      description: string;
+      outcomes: string[];
+      featured: boolean;
       [key: string]: unknown;
     }
 
     interface InitialPayload {
       profile: ProfileData;
       projects: ProjectItem[];
-      experiences: unknown;
-      educationData: unknown;
-      awards: unknown;
-      researchList: unknown;
+      experiences: ExperienceItem[];
+      educationData: EducationData;
+      awards: AwardItem[];
+      researchList: ResearchItem[];
       expertiseData: unknown;
     }
 
@@ -1106,55 +1291,481 @@ const mediaSlots = [
       bind('prof-drive', () => state.profile.links.portfolioDrive, (v) => (state.profile.links.portfolioDrive = v));
     }
 
-    // Other JSON Editor
-    const otherSelect = document.getElementById('other-file-select') as HTMLSelectElement;
-    const otherEditor = document.getElementById('other-json-editor') as HTMLTextAreaElement;
-    const otherMap: Record<string, { path: string; get: () => unknown; set: (v: unknown) => void }> = {
-      experience: {
-        path: 'src/data/experience.json',
-        get: () => state.experiences,
-        set: (v) => (state.experiences = v),
-      },
-      education: {
-        path: 'src/data/education.json',
-        get: () => state.educationData,
-        set: (v) => (state.educationData = v),
-      },
-      awards: {
-        path: 'src/data/awards.json',
-        get: () => state.awards,
-        set: (v) => (state.awards = v),
-      },
-      research: {
-        path: 'src/data/research.json',
-        get: () => state.researchList,
-        set: (v) => (state.researchList = v),
-      },
-      expertise: {
-        path: 'src/data/expertise.json',
-        get: () => state.expertiseData,
-        set: (v) => (state.expertiseData = v),
-      },
-    };
-
-    function renderOtherJson() {
-      const key = otherSelect.value;
-      otherEditor.value = JSON.stringify(otherMap[key].get(), null, 2);
+    // Header & Footer Settings Binding
+    function renderHeaderFooterForm() {
+      if (!state.profile.siteSettings) state.profile.siteSettings = {};
+      const ss = state.profile.siteSettings;
+      const bindHF = (id: string, key: keyof SiteSettings, fallback: string) => {
+        const el = document.getElementById(id) as HTMLInputElement | null;
+        if (!el) return;
+        el.value = ss[key] || fallback;
+        el.oninput = () => {
+          ss[key] = el.value;
+        };
+      };
+      bindHF('hf-brandPrefix', 'headerBrandPrefix', 'HL//');
+      bindHF('hf-brandName', 'headerBrandName', state.profile.fullName || 'HALIMIK');
+      bindHF('hf-cityLabel', 'headerCityLabel', '');
+      bindHF('hf-statusText', 'headerStatusText', 'SIAP KOLABORASI');
+      bindHF('hf-footerHeadline', 'footerHeadline', '');
+      bindHF('hf-footerSubline', 'footerSubline', '');
+      bindHF('hf-backToTop', 'footerBackToTopLabel', 'KE ATAS');
     }
-    otherSelect?.addEventListener('change', renderOtherJson);
 
-    document.getElementById('btn-save-other')?.addEventListener('click', async () => {
-      const key = otherSelect.value;
-      const target = otherMap[key];
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(otherEditor.value);
-      } catch {
-        showStatus('Format JSON tidak valid! Periksa tanda kutip atau koma.', 'error');
-        return;
-      }
-      target.set(parsed);
-      await saveJsonTarget(target.path, parsed);
+    // Sub-tab switching for Tab 6 (Pengalaman, Pendidikan, Penghargaan, Riset)
+    const subTabBtns = document.querySelectorAll<HTMLButtonElement>('.sub-tab');
+    const subPanels = document.querySelectorAll<HTMLElement>('.sub-panel');
+    subTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.subtab;
+        subTabBtns.forEach((b) => {
+          b.classList.remove('active', 'bg-[#176BFF]', 'text-white', 'font-semibold');
+          b.classList.add('border', 'border-[#263653]', 'bg-[#030719]', 'text-[#9DAAC4]');
+        });
+        btn.classList.add('active', 'bg-[#176BFF]', 'text-white', 'font-semibold');
+        btn.classList.remove('border', 'border-[#263653]', 'bg-[#030719]', 'text-[#9DAAC4]');
+        subPanels.forEach((p) => p.classList.toggle('hidden', p.id !== `subpanel-${target}`));
+      });
+    });
+
+    // 1. Visual Experience Renderer
+    function renderExperienceList() {
+      const container = document.getElementById('exp-list')!;
+      container.innerHTML = '';
+      state.experiences.forEach((exp, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-4';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs text-[#16D9F7]">PENGALAMAN #${idx + 1}</span>
+            <div class="flex items-center gap-4">
+              <label class="inline-flex items-center gap-1.5 text-xs text-[#9DAAC4] cursor-pointer">
+                <input type="checkbox" data-exp-field="isCurrent" data-idx="${idx}" ${exp.isCurrent ? 'checked' : ''} class="accent-[#176BFF]" />
+                Masih Bekerja
+              </label>
+              <button type="button" data-del-exp="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+            </div>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Jabatan / Peran</label>
+              <input type="text" data-exp-field="role" data-idx="${idx}" value="${escapeHtml(exp.role)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Perusahaan / Organisasi</label>
+              <input type="text" data-exp-field="organization" data-idx="${idx}" value="${escapeHtml(exp.organization)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tanggal Mulai</label>
+              <input type="text" data-exp-field="startDate" data-idx="${idx}" value="${escapeHtml(exp.startDate)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tanggal Selesai</label>
+              <input type="text" data-exp-field="endDate" data-idx="${idx}" value="${escapeHtml(exp.endDate)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Kategori</label>
+              <input type="text" data-exp-field="category" data-idx="${idx}" value="${escapeHtml(exp.category)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Lokasi</label>
+              <input type="text" data-exp-field="location" data-idx="${idx}" value="${escapeHtml(exp.location || '')}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+          </div>
+          <div class="rounded-xl border border-[#263653] bg-[#030719]/60 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#16D9F7]">DIVISI &amp; TUGAS UTAMA (${exp.divisions.length})</span>
+              <button type="button" data-add-div="${idx}" class="text-xs text-[#16D9F7] hover:underline cursor-pointer">+ Tambah Divisi</button>
+            </div>
+            ${exp.divisions
+              .map(
+                (div, dIdx) => `
+              <div class="rounded-lg border border-[#263653]/70 bg-[#07132B]/60 p-3 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <input type="text" placeholder="Judul Divisi / Fokus Kerja" data-div-title="${idx}:${dIdx}" value="${escapeHtml(div.title)}" class="flex-1 rounded-lg border border-[#263653] bg-[#030719] px-2.5 py-1.5 text-xs font-semibold" />
+                  <button type="button" data-del-div="${idx}:${dIdx}" class="text-[11px] text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+                </div>
+                <textarea rows="3" placeholder="Poin tugas (1 baris = 1 poin)" data-div-items="${idx}:${dIdx}" class="w-full rounded-lg border border-[#263653] bg-[#030719] px-2.5 py-1.5 text-xs text-[#9DAAC4]">${escapeHtml(div.items.join('\n'))}</textarea>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll<HTMLInputElement>('[data-exp-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.expField as keyof ExperienceItem;
+          if (field === 'isCurrent') {
+            state.experiences[idx].isCurrent = el.checked;
+          } else if (field === 'role' || field === 'organization' || field === 'startDate' || field === 'endDate' || field === 'category' || field === 'location') {
+            state.experiences[idx][field] = el.value;
+          }
+        });
+      });
+
+      container.querySelectorAll<HTMLInputElement>('[data-div-title]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const [eIdx, dIdx] = (el.dataset.divTitle || '').split(':').map(Number);
+          state.experiences[eIdx].divisions[dIdx].title = el.value;
+        });
+      });
+
+      container.querySelectorAll<HTMLTextAreaElement>('[data-div-items]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const [eIdx, dIdx] = (el.dataset.divItems || '').split(':').map(Number);
+          state.experiences[eIdx].divisions[dIdx].items = el.value.split('\n').map((s) => s.trim()).filter(Boolean);
+        });
+      });
+
+      container.querySelectorAll<HTMLButtonElement>('[data-add-div]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.experiences[Number(btn.dataset.addDiv)].divisions.push({
+            title: 'Divisi / Bidang Baru',
+            items: ['Poin pekerjaan 1'],
+          });
+          renderExperienceList();
+        });
+      });
+
+      container.querySelectorAll<HTMLButtonElement>('[data-del-div]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [eIdx, dIdx] = (btn.dataset.delDiv || '').split(':').map(Number);
+          state.experiences[eIdx].divisions.splice(dIdx, 1);
+          renderExperienceList();
+        });
+      });
+
+      container.querySelectorAll<HTMLButtonElement>('[data-del-exp]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.experiences.splice(Number(btn.dataset.delExp), 1);
+          renderExperienceList();
+        });
+      });
+    }
+
+    document.getElementById('btn-add-exp')?.addEventListener('click', () => {
+      state.experiences.unshift({
+        id: `exp-${Date.now()}`,
+        role: 'Posisi Baru',
+        organization: 'Nama Perusahaan',
+        category: 'Desain & Teknis',
+        startDate: 'Januari 2026',
+        endDate: 'Sekarang',
+        isCurrent: true,
+        location: 'Banyuwangi, Jawa Timur',
+        divisions: [{ title: 'Tanggung Jawab Utama', items: ['Deskripsi pekerjaan 1'] }],
+      });
+      renderExperienceList();
+    });
+
+    // 2. Visual Education & Certifications Renderer
+    function renderEducationList() {
+      const eduContainer = document.getElementById('edu-list')!;
+      eduContainer.innerHTML = '';
+      state.educationData.education.forEach((edu, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-4 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-[#16D9F7]">PENDIDIKAN #${idx + 1}</span>
+            <button type="button" data-del-edu="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <input type="text" placeholder="Jenjang / Level" data-edu-field="level" data-idx="${idx}" value="${escapeHtml(edu.level)}" class="rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            <input type="text" placeholder="Jurusan / Program" data-edu-field="program" data-idx="${idx}" value="${escapeHtml(edu.program)}" class="rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            <input type="text" placeholder="Nama Institusi" data-edu-field="institution" data-idx="${idx}" value="${escapeHtml(edu.institution)}" class="rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            <input type="text" placeholder="Periode (mis. 2019)" data-edu-field="period" data-idx="${idx}" value="${escapeHtml(edu.period)}" class="rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+          </div>
+        `;
+        eduContainer.appendChild(card);
+      });
+
+      eduContainer.querySelectorAll<HTMLInputElement>('[data-edu-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.eduField as keyof EducationItem;
+          state.educationData.education[idx][field] = el.value;
+        });
+      });
+
+      eduContainer.querySelectorAll<HTMLButtonElement>('[data-del-edu]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.educationData.education.splice(Number(btn.dataset.delEdu), 1);
+          renderEducationList();
+        });
+      });
+
+      const certContainer = document.getElementById('cert-list')!;
+      certContainer.innerHTML = '';
+      state.educationData.certifications.forEach((cert, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-[#16D9F7]">SERTIFIKAT #${idx + 1}</span>
+            <button type="button" data-del-cert="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Judul Sertifikat</label>
+              <input type="text" data-cert-field="title" data-idx="${idx}" value="${escapeHtml(cert.title)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Penerbit (Issuer)</label>
+              <input type="text" data-cert-field="issuer" data-idx="${idx}" value="${escapeHtml(cert.issuer)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tanggal Terbit</label>
+              <input type="text" data-cert-field="issuedDate" data-idx="${idx}" value="${escapeHtml(cert.issuedDate)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tahun (Angka)</label>
+              <input type="number" data-cert-field="year" data-idx="${idx}" value="${cert.year}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Kategori</label>
+              <input type="text" data-cert-field="category" data-idx="${idx}" value="${escapeHtml(cert.category)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Nomor Kredensial</label>
+              <input type="text" data-cert-field="credentialId" data-idx="${idx}" value="${escapeHtml(cert.credentialId)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Kompetensi yang Dipelajari</label>
+              <textarea rows="2" data-cert-field="competencies" data-idx="${idx}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs">${escapeHtml(cert.competencies)}</textarea>
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-end gap-2">
+              <div class="flex-1 min-w-[200px]">
+                <label class="block text-xs font-mono text-[#9DAAC4]">Link / File Sertifikat (URL Google Drive atau Upload)</label>
+                <input type="text" data-cert-field="certificateUrl" data-idx="${idx}" value="${escapeHtml(cert.certificateUrl)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs" />
+              </div>
+              <label class="cursor-pointer rounded-xl border border-[#16D9F7]/40 bg-[#16D9F7]/10 px-3 py-2 text-xs font-medium text-[#16D9F7] hover:bg-[#16D9F7]/20">
+                Upload Gambar/PDF
+                <input type="file" accept="image/*,application/pdf" class="hidden cert-upload-input" data-idx="${idx}" />
+              </label>
+            </div>
+          </div>
+        `;
+        certContainer.appendChild(card);
+      });
+
+      certContainer.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-cert-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.certField as keyof CertificationItem;
+          if (field === 'year') {
+            state.educationData.certifications[idx].year = Number(el.value) || 2026;
+          } else {
+            state.educationData.certifications[idx][field] = el.value;
+          }
+        });
+      });
+
+      certContainer.querySelectorAll<HTMLButtonElement>('[data-del-cert]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.educationData.certifications.splice(Number(btn.dataset.delCert), 1);
+          renderEducationList();
+        });
+      });
+
+      certContainer.querySelectorAll<HTMLInputElement>('.cert-upload-input').forEach((input) => {
+        input.addEventListener('change', async () => {
+          const file = input.files?.[0];
+          const idx = Number(input.dataset.idx);
+          if (!file) return;
+          const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
+          const repoPath = `public/documents/${safeName}`;
+          const publicUrl = `${window.location.origin}/documents/${safeName}`;
+          if (localOnlyMode) {
+            state.educationData.certifications[idx].certificateUrl = publicUrl;
+            renderEducationList();
+            showStatus(`Mode Lokal: Simpan file ke <code>${repoPath}</code>.`, 'info');
+            return;
+          }
+          try {
+            showStatus(`Mengunggah sertifikat ${safeName}...`, 'info');
+            const b64 = arrayBufferToBase64(await file.arrayBuffer());
+            await commitFileToGitHub(repoPath, b64, `chore(cert): upload ${safeName}`);
+            state.educationData.certifications[idx].certificateUrl = publicUrl;
+            renderEducationList();
+            showStatus(`Sertifikat diunggah! Klik <strong>Simpan &amp; Publish Pendidikan &amp; Sertifikat</strong>.`, 'success');
+          } catch (err) {
+            showStatus((err as Error).message, 'error');
+          }
+        });
+      });
+    }
+
+    document.getElementById('btn-add-edu')?.addEventListener('click', () => {
+      state.educationData.education.unshift({
+        id: `edu-${Date.now()}`,
+        level: 'Pendidikan / Pelatihan',
+        program: 'Program Studi',
+        institution: 'Nama Institusi',
+        period: '2026',
+        location: 'Indonesia',
+      });
+      renderEducationList();
+    });
+
+    document.getElementById('btn-add-cert')?.addEventListener('click', () => {
+      state.educationData.certifications.unshift({
+        id: `cert-${Date.now()}`,
+        title: 'Sertifikat Baru',
+        issuer: 'Lembaga Penerbit',
+        issuedDate: '2026',
+        year: 2026,
+        category: 'UI/UX Design',
+        credentialId: 'ID-001',
+        competencies: 'Kompetensi utama.',
+        certificateUrl: 'https://drive.google.com/',
+      });
+      renderEducationList();
+    });
+
+    // 3. Visual Awards Renderer
+    function renderAwardsList() {
+      const container = document.getElementById('awd-list')!;
+      container.innerHTML = '';
+      state.awards.forEach((awd, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-[#16D9F7]">PENGHARGAAN #${idx + 1}</span>
+            <button type="button" data-del-awd="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Judul Penghargaan</label>
+              <input type="text" data-awd-field="title" data-idx="${idx}" value="${escapeHtml(awd.title)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Pemberi Penghargaan</label>
+              <input type="text" data-awd-field="issuer" data-idx="${idx}" value="${escapeHtml(awd.issuer)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tahun (Angka)</label>
+              <input type="number" data-awd-field="year" data-idx="${idx}" value="${awd.year}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Deskripsi Singkat</label>
+              <textarea rows="2" data-awd-field="description" data-idx="${idx}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm">${escapeHtml(awd.description)}</textarea>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-awd-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.awdField as keyof AwardItem;
+          if (field === 'year') state.awards[idx].year = Number(el.value) || 2024;
+          else if (field === 'title' || field === 'issuer' || field === 'category' || field === 'description') {
+            state.awards[idx][field] = el.value;
+          }
+        });
+      });
+
+      container.querySelectorAll<HTMLButtonElement>('[data-del-awd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.awards.splice(Number(btn.dataset.delAwd), 1);
+          renderAwardsList();
+        });
+      });
+    }
+
+    document.getElementById('btn-add-awd')?.addEventListener('click', () => {
+      state.awards.unshift({
+        id: `award-${Date.now()}`,
+        title: 'Penghargaan Baru',
+        issuer: 'Nama Institusi / Perusahaan',
+        year: 2026,
+        category: 'penghargaan',
+        description: 'Deskripsi pencapaian.',
+      });
+      renderAwardsList();
+    });
+
+    // 4. Visual Research Renderer
+    function renderResearchList() {
+      const container = document.getElementById('res-list')!;
+      container.innerHTML = '';
+      state.researchList.forEach((res, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-[#16D9F7]">RISET / EKSPLORASI #${idx + 1}</span>
+            <button type="button" data-del-res="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Judul</label>
+              <input type="text" data-res-field="title" data-idx="${idx}" value="${escapeHtml(res.title)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Kategori</label>
+              <input type="text" data-res-field="category" data-idx="${idx}" value="${escapeHtml(res.category)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tahun Mulai</label>
+              <input type="text" data-res-field="yearStart" data-idx="${idx}" value="${escapeHtml(res.yearStart)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Peran</label>
+              <input type="text" data-res-field="role" data-idx="${idx}" value="${escapeHtml(res.role)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Deskripsi</label>
+              <textarea rows="2" data-res-field="description" data-idx="${idx}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm">${escapeHtml(res.description)}</textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Hasil / Outcomes (1 baris = 1 poin)</label>
+              <textarea rows="2" data-res-field="outcomes" data-idx="${idx}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs">${escapeHtml((res.outcomes || []).join('\n'))}</textarea>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-res-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.resField;
+          if (field === 'outcomes') {
+            state.researchList[idx].outcomes = el.value.split('\n').map((s) => s.trim()).filter(Boolean);
+          } else if (field === 'title' || field === 'category' || field === 'yearStart' || field === 'role' || field === 'description') {
+            state.researchList[idx][field] = el.value;
+          }
+        });
+      });
+
+      container.querySelectorAll<HTMLButtonElement>('[data-del-res]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.researchList.splice(Number(btn.dataset.delRes), 1);
+          renderResearchList();
+        });
+      });
+    }
+
+    document.getElementById('btn-add-res')?.addEventListener('click', () => {
+      state.researchList.unshift({
+        id: `res-${Date.now()}`,
+        title: 'Eksplorasi Baru',
+        yearStart: '2026',
+        category: 'UI/UX & AI',
+        role: 'Researcher',
+        description: 'Deskripsi singkat eksplorasi.',
+        outcomes: ['Hasil 1'],
+        featured: true,
+      });
+      renderResearchList();
     });
 
     async function saveJsonTarget(repoPath: string, data: unknown) {
@@ -1184,6 +1795,14 @@ const mediaSlots = [
           await saveJsonTarget('src/data/profile.json', state.profile);
         } else if (target === 'projects') {
           await saveJsonTarget('src/data/projects.json', state.projects);
+        } else if (target === 'experience') {
+          await saveJsonTarget('src/data/experience.json', state.experiences);
+        } else if (target === 'education') {
+          await saveJsonTarget('src/data/education.json', state.educationData);
+        } else if (target === 'awards') {
+          await saveJsonTarget('src/data/awards.json', state.awards);
+        } else if (target === 'research') {
+          await saveJsonTarget('src/data/research.json', state.researchList);
         }
       });
     });
@@ -1200,7 +1819,11 @@ const mediaSlots = [
       renderSkills();
       renderProjects();
       renderProfileForm();
-      renderOtherJson();
+      renderHeaderFooterForm();
+      renderExperienceList();
+      renderEducationList();
+      renderAwardsList();
+      renderResearchList();
     }
 
     // Auto-unlock if saved token is valid

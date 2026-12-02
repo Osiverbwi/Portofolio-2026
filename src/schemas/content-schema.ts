@@ -44,6 +44,17 @@ export const ProfileSchema = z.object({
     portfolioSlides: z.string().url().optional(),
     portfolioDrive: z.string().url().optional(),
   }),
+  siteSettings: z
+    .object({
+      headerBrandPrefix: z.string().optional().default('HL//'),
+      headerBrandName: z.string().optional().default(''),
+      headerCityLabel: z.string().optional().default(''),
+      headerStatusText: z.string().optional().default('SIAP KOLABORASI'),
+      footerHeadline: z.string().optional().default(''),
+      footerSubline: z.string().optional().default(''),
+      footerBackToTopLabel: z.string().optional().default('KE ATAS'),
+    })
+    .optional(),
 });
 
 export const ExperienceDivisionSchema = z.object({

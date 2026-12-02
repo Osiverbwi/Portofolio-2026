@@ -35,7 +35,7 @@ const navLinks = [
         <rect x="15" y="7" width="3" height="10" fill="#F5F7FF" />
         <rect x="9" y="10.5" width="6" height="3" fill="#16D9F7" />
       </svg>
-      <span>HL//<span class="text-[#16D9F7]">{profile.fullName}</span></span>
+      <span>{profile.siteSettings?.headerBrandPrefix ?? 'HL//'}<span class="text-[#16D9F7]">{profile.siteSettings?.headerBrandName || profile.fullName}</span></span>
     </a>
 
     <!-- Center Floating Dark Glass Capsule Navigation -->
@@ -66,9 +66,9 @@ const navLinks = [
     <!-- Right Affiliation / Verified Status + Mobile Trigger -->
     <div class="hero-cine-header cine-d-140 flex items-center gap-3 shrink-0">
       <div class="hidden xl:flex items-center gap-2 font-mono text-[11px] tracking-wider text-[#9DAAC4] whitespace-nowrap">
-        <span>{profile.affiliation.city.toUpperCase()}</span>
+        <span>{profile.siteSettings?.headerCityLabel || profile.affiliation.city.toUpperCase()}</span>
         <span aria-hidden="true" class="text-[#263653]">·</span>
-        <span class="text-[#16D9F7]">SIAP KOLABORASI</span>
+        <span class="text-[#16D9F7]">{profile.siteSettings?.headerStatusText || 'SIAP KOLABORASI'}</span>
       </div>
 
       <a
