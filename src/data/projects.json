@@ -84,14 +84,24 @@
     ],
     "gallery": [
       {
-        "src": "/images/projects/myinternusa-crm.jpg",
-        "title": "Web CRM & Aplikasi Mobile My Internusa",
-        "caption": "Antarmuka sistem CRM operasional internal terintegrasi dengan aplikasi self-service pelanggan."
+        "src": "/images/projects/My Internusa/MyInterNusa_Collage_01_Payment.jpg",
+        "title": "My Internusa — Payment & Billing",
+        "caption": "Antarmuka pembayaran tagihan internet, riwayat transaksi, dan metode pembayaran mandiri."
       },
       {
-        "src": "/images/research/contact-prism.jpg",
-        "title": "Alur Billing, Work Order & Helpdesk",
-        "caption": "Integrasi manajemen data pelanggan, pengingat tagihan, dan tiket dukungan teknis."
+        "src": "/images/projects/My Internusa/MyInterNusa_Collage_02_Home_Account.jpg",
+        "title": "My Internusa — Home & Account",
+        "caption": "Beranda aplikasi pelanggan, status paket aktif, dan manajemen akun."
+      },
+      {
+        "src": "/images/projects/My Internusa/MyInterNusa_Collage_03_Notifications_Services.jpg",
+        "title": "My Internusa — Notifications & Services",
+        "caption": "Pusat notifikasi, pengingat tagihan, dan layanan dukungan pelanggan."
+      },
+      {
+        "src": "/images/projects/My Internusa/MyInterNusa_Collage_04_SpeedTest_DataCenter.jpg",
+        "title": "My Internusa — SpeedTest & Data Center",
+        "caption": "Fitur uji kecepatan koneksi dan informasi status jaringan."
       }
     ],
     "featured": true
