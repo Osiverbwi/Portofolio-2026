@@ -1,38 +1,41 @@
 ---
 import { ArrowLeft, ArrowUpRight, Sparkles, X } from '@lucide/astro';
 import MainLayout from '../layouts/MainLayout.astro';
-import { profile, socialMediaShowcase } from '../lib/content';
+import { normalizeMediaUrl, profile, socialMediaShowcase } from '../lib/content';
 
 const items =
   socialMediaShowcase.collageItems && socialMediaShowcase.collageItems.length > 0
-    ? socialMediaShowcase.collageItems.map((c) => ({
-        id: c.id,
-        tag: c.tag,
-        title: c.title,
-        caption: c.caption || '',
-        image: c.image,
-        handle: c.handle || '@halimik',
-        feedLabel: c.feedLabel || `${c.title} · Feed`,
-        galleryImages:
-          c.galleryImages && c.galleryImages.length > 0 ? c.galleryImages : [c.image],
-        stats:
-          c.stats && c.stats.length > 0
-            ? c.stats
-            : [
-                { value: `${c.galleryImages?.length || 1}+`, label: 'Visual Karya' },
-                { value: '1', label: 'Typography Style' },
-                { value: '1', label: 'Cohesive Visual Identity' },
-              ],
-      }))
+    ? socialMediaShowcase.collageItems.map((c) => {
+        const cover = normalizeMediaUrl(c.image);
+        const imgs = (c.galleryImages && c.galleryImages.length > 0 ? c.galleryImages : [c.image]).map(normalizeMediaUrl);
+        return {
+          id: c.id,
+          tag: c.tag,
+          title: c.title,
+          caption: c.caption || '',
+          image: cover,
+          handle: c.handle || '@halimik',
+          feedLabel: c.feedLabel || `${c.title} · Feed`,
+          galleryImages: imgs,
+          stats:
+            c.stats && c.stats.length > 0
+              ? c.stats
+              : [
+                  { value: `${imgs.length}+`, label: 'Visual Karya' },
+                  { value: '1', label: 'Typography Style' },
+                  { value: '1', label: 'Cohesive Visual Identity' },
+                ],
+        };
+      })
     : socialMediaShowcase.frames.map((f) => ({
         id: f.id,
         tag: f.tag,
         title: f.title,
         caption: f.caption,
-        image: f.image,
+        image: normalizeMediaUrl(f.image),
         handle: '@halimik',
         feedLabel: `${f.title} · Feed`,
-        galleryImages: [f.image],
+        galleryImages: [normalizeMediaUrl(f.image)],
         stats: [
           { value: '1', label: 'Visual Karya' },
           { value: '1', label: 'Typography Style' },
@@ -97,6 +100,7 @@ const firstItem = items[0];
               <img
                 src={item.image}
                 alt={item.title}
+                referrerpolicy="no-referrer"
                 loading={idx < 8 ? 'eager' : 'lazy'}
                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
@@ -186,6 +190,7 @@ const firstItem = items[0];
                 <img
                   src={imgUrl}
                   alt={`${firstItem.title} #${gIdx + 1}`}
+                  referrerpolicy="no-referrer"
                   loading="lazy"
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -250,7 +255,7 @@ const firstItem = items[0];
       >
         <X class="h-4 w-4" aria-hidden="true" />
       </button>
-      <img id="collage-lb-img" src="" alt="" class="max-h-[72vh] w-full rounded-xl bg-[#030719] object-contain" />
+      <img id="collage-lb-img" src="" alt="" referrerpolicy="no-referrer" class="max-h-[72vh] w-full rounded-xl bg-[#030719] object-contain" />
       <div class="mt-4">
         <h3 id="collage-lb-title" class="font-display text-xl font-bold text-[#F5F7FF]"></h3>
       </div>

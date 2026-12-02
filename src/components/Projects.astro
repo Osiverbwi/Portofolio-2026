@@ -1,5 +1,6 @@
 ---
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Code2, ExternalLink, Globe, X } from '@lucide/astro';
+import { normalizeMediaUrl } from '../lib/content';
 import type { ProjectItem, RepoShowcaseItem, SocialMediaShowcase } from '../schemas/content-schema';
 
 interface Props {
@@ -49,7 +50,7 @@ function getProjectImage(id: string): { src: string; alt: string } {
 function getProjectGallery(project: ProjectItem): { src: string; title: string; caption: string }[] {
   if (project.gallery && project.gallery.length > 0) {
     return project.gallery.map((g) => ({
-      src: g.src,
+      src: normalizeMediaUrl(g.src),
       title: g.title,
       caption: g.caption ?? '',
     }));
@@ -475,8 +476,9 @@ const totalCountLabel = padTwo(featuredProjects.length);
                       class="absolute bottom-3 h-44 w-32 overflow-hidden rounded-2xl border border-[#16D9F7]/45 bg-[#07132B] shadow-[0_18px_36px_-14px_rgba(3,7,25,0.95)] transition-all duration-700 ease-out sm:h-56 sm:w-40"
                     >
                       <img
-                        src={frame.image}
+                        src={normalizeMediaUrl(frame.image)}
                         alt={frame.title}
+                        referrerpolicy="no-referrer"
                         loading="lazy"
                         class="h-full w-full object-cover"
                       />
