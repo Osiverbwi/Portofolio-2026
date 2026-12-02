@@ -1,0 +1,1104 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import {
+  awards,
+  educationData,
+  experiences,
+  expertiseData,
+  profile,
+  projects,
+  researchList,
+} from '../lib/content';
+
+const initialPayload = {
+  profile,
+  projects,
+  experiences,
+  educationData,
+  awards,
+  researchList,
+  expertiseData,
+};
+
+const mediaSlots = [
+  {
+    id: 'profile-halimik',
+    label: 'Foto Profil Utama',
+    path: 'public/images/profile/profile-halimik.jpg',
+    previewUrl: '/images/profile/profile-halimik.jpg',
+    accept: 'image/*',
+    note: 'Tampil di Hero & Tentang Saya',
+  },
+  {
+    id: 'hero-glass',
+    label: 'Visual 3D Hero',
+    path: 'public/images/profile/hero-glass-object.jpg',
+    previewUrl: '/images/profile/hero-glass-object.jpg',
+    accept: 'image/*',
+    note: 'Objek kristal 3D di bagian atas',
+  },
+  {
+    id: 'cloudpedia-ui',
+    label: 'Proyek Cloudpedia UI',
+    path: 'public/images/projects/cloudpedia-ui.jpg',
+    previewUrl: '/images/projects/cloudpedia-ui.jpg',
+    accept: 'image/*',
+    note: 'Thumbnail proyek Cloudpedia',
+  },
+  {
+    id: 'myinternusa-crm',
+    label: 'Proyek My Internusa CRM',
+    path: 'public/images/projects/myinternusa-crm.jpg',
+    previewUrl: '/images/projects/myinternusa-crm.jpg',
+    accept: 'image/*',
+    note: 'Thumbnail proyek Web CRM & Mobile App',
+  },
+  {
+    id: 'onilink-packaging',
+    label: 'Proyek Onilink Packaging',
+    path: 'public/images/projects/onilink-packaging.jpg',
+    previewUrl: '/images/projects/onilink-packaging.jpg',
+    accept: 'image/*',
+    note: 'Thumbnail rebranding & kemasan Onilink',
+  },
+  {
+    id: 'studio-workspace',
+    label: 'Visual Studio & Riset',
+    path: 'public/images/research/studio-workspace.jpg',
+    previewUrl: '/images/research/studio-workspace.jpg',
+    accept: 'image/*',
+    note: 'Visual seksi Kepakaran & Arsip',
+  },
+  {
+    id: 'contact-prism',
+    label: 'Visual Kontak (Prism)',
+    path: 'public/images/research/contact-prism.jpg',
+    previewUrl: '/images/research/contact-prism.jpg',
+    accept: 'image/*',
+    note: 'Visual kartu bagian Kontak',
+  },
+  {
+    id: 'cv-public',
+    label: 'Berkas CV Publik (PDF)',
+    path: 'public/documents/CV-PUBLIC.pdf',
+    previewUrl: '/documents/CV-PUBLIC.pdf',
+    accept: 'application/pdf',
+    note: 'File yang diunduh tombol "Unduh CV"',
+  },
+];
+---
+
+<MainLayout
+  title="Portal Studio — Halimik (Private)"
+  description="Portal manajemen konten portofolio Halimik."
+  fullName={profile.displayName}
+  shortTitle={profile.shortTitle}
+  email={profile.contact.email}
+  city={profile.affiliation.city}
+  province={profile.affiliation.province}
+>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+  </Fragment>
+
+  <div class="min-h-screen bg-[#05091D] text-[#F5F7FF] px-4 py-8 sm:px-6 lg:px-10">
+    <div class="mx-auto max-w-6xl">
+      <!-- Top Bar -->
+      <header class="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 px-6 py-4 backdrop-blur-md">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[#16D9F7]">
+            <span class="inline-block h-2 w-2 rounded-full bg-[#16D9F7]"></span>
+            HIDDEN STUDIO PORTAL // PRIVATE
+          </div>
+          <h1 class="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+            Panel Editor Portofolio — {profile.displayName}
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <span
+            id="connection-badge"
+            class="rounded-full border border-[#263653] bg-[#030719] px-3 py-1 font-mono text-xs text-[#9DAAC4]"
+          >
+            Mode: Terkunci
+          </span>
+          <a
+            href="/"
+            class="rounded-lg border border-[#263653] bg-[#030719] px-3.5 py-2 text-xs font-medium text-[#F5F7FF] transition hover:border-[#16D9F7]/60"
+          >
+            ← Lihat Website
+          </a>
+          <button
+            id="btn-logout"
+            type="button"
+            class="hidden rounded-lg border border-red-500/40 bg-red-500/10 px-3.5 py-2 text-xs font-medium text-red-300 transition hover:bg-red-500/20"
+          >
+            Keluar / Hapus Token
+          </button>
+        </div>
+      </header>
+
+      <!-- Status Banner -->
+      <div
+        id="status-banner"
+        class="mb-6 hidden rounded-xl border px-4 py-3 text-sm"
+        role="status"
+      ></div>
+
+      <!-- Auth Gate -->
+      <section
+        id="auth-gate"
+        class="mx-auto max-w-xl rounded-2xl border border-[#263653] bg-[#07132B]/90 p-6 sm:p-8 shadow-2xl"
+      >
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-[#16D9F7]">
+          Akses Terbatas Pemilik
+        </p>
+        <h2 class="mt-2 text-2xl font-bold">Masuk ke Portal Editor</h2>
+        <p class="mt-2 text-sm leading-relaxed text-[#9DAAC4]">
+          Masukkan <strong>GitHub Personal Access Token (PAT)</strong> untuk mengedit foto, skill,
+          dan proyek serta mempublikasikan perubahan langsung ke GitHub &amp; Vercel secara otomatis.
+        </p>
+
+        <form id="auth-form" class="mt-6 space-y-4">
+          <div>
+            <label for="github-token" class="block text-xs font-mono uppercase tracking-wider text-[#9DAAC4]">
+              GitHub Personal Access Token (Disimpan di Browser Anda)
+            </label>
+            <input
+              id="github-token"
+              type="password"
+              placeholder="github_pat_... atau ghp_..."
+              autocomplete="off"
+              class="mt-2 w-full rounded-xl border border-[#263653] bg-[#030719] px-4 py-3 text-sm text-[#F5F7FF] placeholder-[#9DAAC4]/40 focus:border-[#16D9F7] focus:outline-none"
+            />
+          </div>
+
+          <div class="rounded-xl border border-[#263653]/80 bg-[#030719]/70 p-4 text-xs leading-relaxed text-[#9DAAC4]">
+            <p class="font-semibold text-[#F5F7FF]">Cara membuat Token (1 menit):</p>
+            <ol class="mt-1.5 list-decimal space-y-1 pl-4">
+              <li>
+                Buka <a
+                  href="https://github.com/settings/personal-access-tokens/new"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[#16D9F7] underline"
+                >GitHub Fine-grained Tokens</a>.
+              </li>
+              <li>Pilih repository <strong>Only select repositories → Osiverbwi/Portofolio-2026</strong>.</li>
+              <li>Di bagian <strong>Repository permissions → Contents</strong>, pilih <strong>Read and write</strong>.</li>
+              <li>Generate token lalu tempel di kolom di atas.</li>
+            </ol>
+          </div>
+
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <button
+              type="submit"
+              class="flex-1 rounded-xl bg-[#176BFF] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#176BFF]/90 cursor-pointer"
+            >
+              Hubungkan &amp; Masuk (Live Sync)
+            </button>
+            <button
+              id="btn-local-mode"
+              type="button"
+              class="rounded-xl border border-[#263653] bg-[#030719] px-4 py-3 text-xs font-medium text-[#9DAAC4] transition hover:border-[#16D9F7]/50 hover:text-[#F5F7FF] cursor-pointer"
+            >
+              Mode Preview Lokal (Download JSON)
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Main Studio Workspace (Hidden until unlocked) -->
+      <main id="studio-workspace" class="hidden space-y-6">
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap gap-2 rounded-2xl border border-[#263653] bg-[#07132B]/70 p-2">
+          <button type="button" data-tab="photos" class="studio-tab active rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
+            Foto &amp; CV
+          </button>
+          <button type="button" data-tab="skills" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
+            Skill &amp; Keahlian
+          </button>
+          <button type="button" data-tab="projects" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
+            Semua Proyek
+          </button>
+          <button type="button" data-tab="profile" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
+            Profil &amp; Kontak
+          </button>
+          <button type="button" data-tab="other" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
+            Pengalaman &amp; Sertifikat
+          </button>
+        </nav>
+
+        <!-- TAB 1: PHOTOS & CV -->
+        <section id="tab-photos" class="tab-panel space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
+            <div>
+              <h2 class="text-lg font-bold">Manajer Foto &amp; Berkas CV</h2>
+              <p class="text-xs text-[#9DAAC4]">
+                Pilih gambar baru (JPG/PNG/WebP) atau PDF untuk mengganti aset di website secara langsung.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="cursor-pointer rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] transition hover:bg-[#16D9F7]/20">
+                + Upload Foto Proyek Baru
+                <input id="new-custom-image" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {mediaSlots.map((slot) => (
+              <div
+                class="flex flex-col justify-between rounded-2xl border border-[#263653] bg-[#07132B]/80 p-4"
+                data-media-card={slot.id}
+              >
+                <div>
+                  <div class="mb-3 aspect-video overflow-hidden rounded-xl border border-[#263653] bg-[#030719] flex items-center justify-center">
+                    {slot.accept === 'application/pdf' ? (
+                      <div class="flex flex-col items-center gap-2 p-4 text-center">
+                        <span class="rounded-lg bg-[#176BFF]/20 px-3 py-1 font-mono text-xs text-[#16D9F7]">PDF DOCUMENT</span>
+                        <a href={slot.previewUrl} target="_blank" class="text-xs text-[#9DAAC4] underline hover:text-white">
+                          Lihat CV Saat Ini
+                        </a>
+                      </div>
+                    ) : (
+                      <img
+                        src={slot.previewUrl}
+                        alt={slot.label}
+                        class="h-full w-full object-cover"
+                        data-preview-img={slot.id}
+                      />
+                    )}
+                  </div>
+                  <h3 class="text-sm font-bold">{slot.label}</h3>
+                  <p class="mt-0.5 text-xs text-[#9DAAC4]">{slot.note}</p>
+                  <p class="mt-1 truncate font-mono text-[11px] text-[#9DAAC4]/70">{slot.path}</p>
+                </div>
+
+                <div class="mt-4 flex items-center gap-2">
+                  <label class="flex-1 cursor-pointer rounded-lg border border-[#263653] bg-[#030719] px-3 py-2 text-center text-xs font-medium text-[#F5F7FF] transition hover:border-[#16D9F7]/60">
+                    Pilih File Baru
+                    <input
+                      type="file"
+                      accept={slot.accept}
+                      class="hidden media-file-input"
+                      data-slot-id={slot.id}
+                      data-target-path={slot.path}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    class="hidden rounded-lg bg-[#176BFF] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#176BFF]/90 cursor-pointer media-upload-btn"
+                    data-slot-id={slot.id}
+                    data-target-path={slot.path}
+                  >
+                    Publish
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- TAB 2: SKILLS -->
+        <section id="tab-skills" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
+            <div>
+              <h2 class="text-lg font-bold">Editor Skill &amp; Klaster Keahlian</h2>
+              <p class="text-xs text-[#9DAAC4]">
+                Kelola 5 modul keahlian dan daftar tools yang tampil di halaman Tentang Saya.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                id="btn-add-skill"
+                type="button"
+                class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer"
+              >
+                + Tambah Klaster Skill
+              </button>
+              <button
+                type="button"
+                data-save-target="profile"
+                class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer"
+              >
+                Simpan &amp; Publish Skill
+              </button>
+            </div>
+          </div>
+
+          <div id="skills-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 3: PROJECTS -->
+        <section id="tab-projects" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
+            <div>
+              <h2 class="text-lg font-bold">Editor Semua Proyek &amp; Studi Kasus</h2>
+              <p class="text-xs text-[#9DAAC4]">
+                Tambah, ubah, atau tandai proyek unggulan (`featured`) untuk tampil di halaman utama.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                id="btn-add-project"
+                type="button"
+                class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer"
+              >
+                + Tambah Proyek Baru
+              </button>
+              <button
+                type="button"
+                data-save-target="projects"
+                class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer"
+              >
+                Simpan &amp; Publish Proyek
+              </button>
+            </div>
+          </div>
+
+          <div id="projects-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB 4: PROFILE & CONTACT -->
+        <section id="tab-profile" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
+            <div>
+              <h2 class="text-lg font-bold">Editor Profil, Bio &amp; Kontak</h2>
+              <p class="text-xs text-[#9DAAC4]">
+                Perbarui judul peran, bio singkat, nomor telepon, email, dan tautan portofolio.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-save-target="profile"
+              class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer"
+            >
+              Simpan &amp; Publish Profil
+            </button>
+          </div>
+
+          <div class="grid gap-5 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-6 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Nama Tampilan</label>
+              <input id="prof-displayName" type="text" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Label Pengalaman</label>
+              <input id="prof-expLabel" type="text" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Short Title (Baris Peran)</label>
+              <input id="prof-shortTitle" type="text" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Pernyataan Singkat (Hero Statement)</label>
+              <textarea id="prof-shortStatement" rows="2" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Biografi (1 baris = 1 paragraf)</label>
+              <textarea id="prof-biography" rows="5" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Email</label>
+              <input id="prof-email" type="email" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Telepon / WhatsApp</label>
+              <input id="prof-phone" type="text" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Lokasi</label>
+              <input id="prof-location" type="text" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">LinkedIn URL</label>
+              <input id="prof-linkedin" type="url" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Dribbble URL</label>
+              <input id="prof-dribbble" type="url" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Google Slides URL</label>
+              <input id="prof-slides" type="url" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Google Drive Portfolio URL</label>
+              <input id="prof-drive" type="url" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3.5 py-2.5 text-sm" />
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: EXPERIENCE, EDUCATION, AWARDS (RAW JSON) -->
+        <section id="tab-other" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
+            <div>
+              <h2 class="text-lg font-bold">Editor Pengalaman, Sertifikat, Riset &amp; Penghargaan</h2>
+              <p class="text-xs text-[#9DAAC4]">
+                Pilih berkas data JSON untuk disunting langsung dan dipublikasikan ke GitHub.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select
+                id="other-file-select"
+                class="rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs text-[#F5F7FF]"
+              >
+                <option value="experience">src/data/experience.json</option>
+                <option value="education">src/data/education.json</option>
+                <option value="awards">src/data/awards.json</option>
+                <option value="research">src/data/research.json</option>
+                <option value="expertise">src/data/expertise.json</option>
+              </select>
+              <button
+                id="btn-save-other"
+                type="button"
+                class="rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer"
+              >
+                Simpan &amp; Publish JSON
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#263653] bg-[#07132B]/80 p-4">
+            <textarea
+              id="other-json-editor"
+              rows="22"
+              spellcheck="false"
+              class="w-full rounded-xl border border-[#263653] bg-[#030719] p-4 font-mono text-xs leading-relaxed text-[#16D9F7] focus:border-[#16D9F7] focus:outline-none"
+            ></textarea>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script id="portal-initial-data" type="application/json" set:html={JSON.stringify(initialPayload)} />
+
+  <script>
+    const REPO_OWNER = 'Osiverbwi';
+    const REPO_NAME = 'Portofolio-2026';
+    const REPO_BRANCH = 'main';
+    const TOKEN_KEY = 'halimik_studio_gh_token';
+
+    interface SkillCluster {
+      id: string;
+      index: string;
+      title: string;
+      summary: string;
+      tools: string[];
+    }
+
+    interface ProjectLink {
+      label: string;
+      url: string;
+    }
+
+    interface ProjectItem {
+      id: string;
+      title: string;
+      year: string;
+      category: string;
+      organization: string;
+      role: string;
+      summary: string;
+      deliverables: string[];
+      outcomes: string[];
+      links: ProjectLink[];
+      featured: boolean;
+    }
+
+    interface ProfileData {
+      displayName: string;
+      shortTitle: string;
+      experienceYearsLabel: string;
+      shortStatement: string;
+      biography: string[];
+      skillClusters: SkillCluster[];
+      contact: { email: string; phone: string; location: string };
+      links: { linkedin: string; dribbble: string; portfolioSlides: string; portfolioDrive: string };
+      [key: string]: unknown;
+    }
+
+    interface InitialPayload {
+      profile: ProfileData;
+      projects: ProjectItem[];
+      experiences: unknown;
+      educationData: unknown;
+      awards: unknown;
+      researchList: unknown;
+      expertiseData: unknown;
+    }
+
+    const rawDataEl = document.getElementById('portal-initial-data');
+    const state: InitialPayload = rawDataEl ? JSON.parse(rawDataEl.textContent || '{}') : ({} as InitialPayload);
+
+    let githubToken = localStorage.getItem(TOKEN_KEY) || '';
+    let localOnlyMode = false;
+    const pendingMediaFiles = new Map<string, File>();
+
+    const authGate = document.getElementById('auth-gate')!;
+    const studioWorkspace = document.getElementById('studio-workspace')!;
+    const connectionBadge = document.getElementById('connection-badge')!;
+    const btnLogout = document.getElementById('btn-logout')!;
+    const statusBanner = document.getElementById('status-banner')!;
+    const authForm = document.getElementById('auth-form') as HTMLFormElement;
+    const tokenInput = document.getElementById('github-token') as HTMLInputElement;
+    const btnLocalMode = document.getElementById('btn-local-mode')!;
+
+    function showStatus(message: string, type: 'success' | 'error' | 'info' = 'info') {
+      statusBanner.classList.remove(
+        'hidden',
+        'border-emerald-500/40',
+        'bg-emerald-500/10',
+        'text-emerald-200',
+        'border-red-500/40',
+        'bg-red-500/10',
+        'text-red-200',
+        'border-[#16D9F7]/40',
+        'bg-[#16D9F7]/10',
+        'text-[#F5F7FF]'
+      );
+      if (type === 'success') {
+        statusBanner.classList.add('border-emerald-500/40', 'bg-emerald-500/10', 'text-emerald-200');
+      } else if (type === 'error') {
+        statusBanner.classList.add('border-red-500/40', 'bg-red-500/10', 'text-red-200');
+      } else {
+        statusBanner.classList.add('border-[#16D9F7]/40', 'bg-[#16D9F7]/10', 'text-[#F5F7FF]');
+      }
+      statusBanner.innerHTML = message;
+      statusBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function utf8ToBase64(str: string): string {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      bytes.forEach((b) => {
+        binary += String.fromCharCode(b);
+      });
+      return btoa(binary);
+    }
+
+    function arrayBufferToBase64(buffer: ArrayBuffer): string {
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 0x8000;
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    async function verifyGitHubToken(token: string): Promise<boolean> {
+      const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+        },
+      });
+      if (!res.ok) return false;
+      const repo = await res.json();
+      return Boolean(repo?.permissions?.push || res.ok);
+    }
+
+    async function commitFileToGitHub(filePath: string, base64Content: string, message: string) {
+      if (!githubToken) {
+        throw new Error('Token GitHub belum terhubung.');
+      }
+      const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${filePath}`;
+      let sha: string | undefined;
+
+      const getRes = await fetch(`${apiUrl}?ref=${REPO_BRANCH}`, {
+        headers: {
+          Authorization: `Bearer ${githubToken}`,
+          Accept: 'application/vnd.github+json',
+        },
+      });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${githubToken}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          message,
+          content: base64Content,
+          branch: REPO_BRANCH,
+          ...(sha ? { sha } : {}),
+        }),
+      });
+
+      if (!putRes.ok) {
+        const err = await putRes.json().catch(() => ({}));
+        throw new Error(err.message || `Gagal menyimpan ${filePath} (HTTP ${putRes.status})`);
+      }
+      return putRes.json();
+    }
+
+    function downloadJsonFile(filename: string, data: unknown) {
+      const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function unlockStudio(isLive: boolean) {
+      localOnlyMode = !isLive;
+      authGate.classList.add('hidden');
+      studioWorkspace.classList.remove('hidden');
+      btnLogout.classList.remove('hidden');
+      connectionBadge.textContent = isLive ? 'Live Sync: GitHub + Vercel Aktif' : 'Mode Preview Lokal (Download JSON)';
+      connectionBadge.className = isLive
+        ? 'rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300'
+        : 'rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-300';
+      renderAll();
+    }
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = tokenInput.value.trim();
+      if (!token) {
+        showStatus('Masukkan GitHub Personal Access Token terlebih dahulu.', 'error');
+        return;
+      }
+      showStatus('Memverifikasi koneksi ke GitHub Osiverbwi/Portofolio-2026...', 'info');
+      const ok = await verifyGitHubToken(token).catch(() => false);
+      if (!ok) {
+        showStatus('Token tidak valid atau tidak memiliki akses ke repository Portofolio-2026.', 'error');
+        return;
+      }
+      githubToken = token;
+      localStorage.setItem(TOKEN_KEY, token);
+      showStatus('Terhubung ke GitHub! Setiap perubahan yang Anda simpan akan otomatis memicu deploy Vercel.', 'success');
+      unlockStudio(true);
+    });
+
+    btnLocalMode.addEventListener('click', () => {
+      showStatus('Masuk dalam Mode Preview Lokal. Perubahan dapat diunduh sebagai file JSON.', 'info');
+      unlockStudio(false);
+    });
+
+    btnLogout.addEventListener('click', () => {
+      localStorage.removeItem(TOKEN_KEY);
+      githubToken = '';
+      localOnlyMode = false;
+      studioWorkspace.classList.add('hidden');
+      authGate.classList.remove('hidden');
+      btnLogout.classList.add('hidden');
+      connectionBadge.textContent = 'Mode: Terkunci';
+      statusBanner.classList.add('hidden');
+    });
+
+    // Tab switching
+    const tabButtons = document.querySelectorAll<HTMLButtonElement>('.studio-tab');
+    const tabPanels = document.querySelectorAll<HTMLElement>('.tab-panel');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabButtons.forEach((b) => b.classList.remove('active', 'bg-[#176BFF]', 'text-white'));
+        btn.classList.add('active', 'bg-[#176BFF]', 'text-white');
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+      });
+    });
+    // Style initial active tab
+    document.querySelector('.studio-tab.active')?.classList.add('bg-[#176BFF]', 'text-white');
+
+    // Media upload handlers
+    document.querySelectorAll<HTMLInputElement>('.media-file-input').forEach((input) => {
+      input.addEventListener('change', () => {
+        const file = input.files?.[0];
+        const slotId = input.dataset.slotId || '';
+        if (!file || !slotId) return;
+        pendingMediaFiles.set(slotId, file);
+        const previewImg = document.querySelector<HTMLImageElement>(`[data-preview-img="${slotId}"]`);
+        if (previewImg && file.type.startsWith('image/')) {
+          previewImg.src = URL.createObjectURL(file);
+        }
+        const uploadBtn = document.querySelector<HTMLButtonElement>(`.media-upload-btn[data-slot-id="${slotId}"]`);
+        uploadBtn?.classList.remove('hidden');
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('.media-upload-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const slotId = btn.dataset.slotId || '';
+        const targetPath = btn.dataset.targetPath || '';
+        const file = pendingMediaFiles.get(slotId);
+        if (!file || !targetPath) return;
+
+        if (localOnlyMode) {
+          showStatus(`Mode Lokal: Ganti file manual ke <code>${targetPath}</code> lalu commit ke GitHub.`, 'info');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Mengunggah...';
+        try {
+          const buffer = await file.arrayBuffer();
+          const b64 = arrayBufferToBase64(buffer);
+          await commitFileToGitHub(targetPath, b64, `chore(media): update ${targetPath} via studio portal`);
+          showStatus(
+            `Berhasil mengunggah <strong>${targetPath}</strong> ke GitHub! Vercel sedang membangun ulang website (~30 detik).`,
+            'success'
+          );
+          btn.classList.add('hidden');
+        } catch (err) {
+          showStatus((err as Error).message, 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Publish';
+        }
+      });
+    });
+
+    const newCustomImgInput = document.getElementById('new-custom-image') as HTMLInputElement;
+    newCustomImgInput?.addEventListener('change', async () => {
+      const file = newCustomImgInput.files?.[0];
+      if (!file) return;
+      const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+      const targetPath = `public/images/projects/${safeName}`;
+      if (localOnlyMode) {
+        showStatus(`Mode Lokal: Simpan gambar ini sebagai <code>${targetPath}</code>.`, 'info');
+        return;
+      }
+      try {
+        showStatus(`Mengunggah ${targetPath} ke GitHub...`, 'info');
+        const b64 = arrayBufferToBase64(await file.arrayBuffer());
+        await commitFileToGitHub(targetPath, b64, `chore(media): add ${safeName} via studio portal`);
+        showStatus(`Foto baru tersimpan di <code>/images/projects/${safeName}</code>!`, 'success');
+      } catch (err) {
+        showStatus((err as Error).message, 'error');
+      }
+    });
+
+    // Skills Renderer
+    function renderSkills() {
+      const container = document.getElementById('skills-list')!;
+      container.innerHTML = '';
+      state.profile.skillClusters.forEach((cluster, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-xs text-[#16D9F7]">KLASTER #${cluster.index || String(idx + 1).padStart(2, '0')}</span>
+            <button type="button" data-del-skill="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Judul Klaster</label>
+              <input type="text" data-skill-field="title" data-idx="${idx}" value="${escapeHtml(cluster.title)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tools / Skill (pisahkan dengan koma)</label>
+              <input type="text" data-skill-field="tools" data-idx="${idx}" value="${escapeHtml(cluster.tools.join(', '))}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Ringkasan</label>
+              <textarea rows="2" data-skill-field="summary" data-idx="${idx}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm">${escapeHtml(cluster.summary)}</textarea>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-skill-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.skillField;
+          if (field === 'title') state.profile.skillClusters[idx].title = el.value;
+          if (field === 'summary') state.profile.skillClusters[idx].summary = el.value;
+          if (field === 'tools') {
+            state.profile.skillClusters[idx].tools = el.value
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean);
+          }
+        });
+      });
+
+      container.querySelectorAll<HTMLButtonElement>('[data-del-skill]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.delSkill);
+          state.profile.skillClusters.splice(idx, 1);
+          renderSkills();
+        });
+      });
+    }
+
+    document.getElementById('btn-add-skill')?.addEventListener('click', () => {
+      const nextNum = String(state.profile.skillClusters.length + 1).padStart(2, '0');
+      state.profile.skillClusters.push({
+        id: `skill-${Date.now()}`,
+        index: nextNum,
+        title: 'Klaster Keahlian Baru',
+        summary: 'Deskripsi singkat keahlian.',
+        tools: ['Tool 1', 'Tool 2'],
+      });
+      renderSkills();
+    });
+
+    // Projects Renderer
+    function renderProjects() {
+      const container = document.getElementById('projects-list')!;
+      container.innerHTML = '';
+      state.projects.forEach((proj, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-3';
+        const firstLink = proj.links?.[0] || { label: 'Portofolio', url: '' };
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs text-[#16D9F7]">PROYEK #${idx + 1}</span>
+              <label class="inline-flex items-center gap-1.5 text-xs text-[#9DAAC4] cursor-pointer">
+                <input type="checkbox" data-proj-field="featured" data-idx="${idx}" ${proj.featured ? 'checked' : ''} class="accent-[#176BFF]" />
+                Tampilkan di Unggulan
+              </label>
+            </div>
+            <button type="button" data-del-proj="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus Proyek</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Judul Proyek</label>
+              <input type="text" data-proj-field="title" data-idx="${idx}" value="${escapeHtml(proj.title)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tahun</label>
+              <input type="text" data-proj-field="year" data-idx="${idx}" value="${escapeHtml(proj.year)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Kategori</label>
+              <input type="text" data-proj-field="category" data-idx="${idx}" value="${escapeHtml(proj.category)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Peran (Role)</label>
+              <input type="text" data-proj-field="role" data-idx="${idx}" value="${escapeHtml(proj.role)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Organisasi / Klien</label>
+              <input type="text" data-proj-field="organization" data-idx="${idx}" value="${escapeHtml(proj.organization)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Ringkasan Proyek</label>
+              <textarea rows="2" data-proj-field="summary" data-idx="${idx}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm">${escapeHtml(proj.summary)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Deliverables (1 baris = 1 poin)</label>
+              <textarea rows="3" data-proj-field="deliverables" data-idx="${idx}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs">${escapeHtml(proj.deliverables.join('\n'))}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Outcomes / Dampak (1 baris = 1 poin)</label>
+              <textarea rows="3" data-proj-field="outcomes" data-idx="${idx}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs">${escapeHtml(proj.outcomes.join('\n'))}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Label Tautan</label>
+              <input type="text" data-proj-field="linkLabel" data-idx="${idx}" value="${escapeHtml(firstLink.label)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">URL Tautan</label>
+              <input type="url" data-proj-field="linkUrl" data-idx="${idx}" value="${escapeHtml(firstLink.url)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-proj-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.projField;
+          const proj = state.projects[idx];
+          if (field === 'featured') proj.featured = (el as HTMLInputElement).checked;
+          if (field === 'title') proj.title = el.value;
+          if (field === 'year') proj.year = el.value;
+          if (field === 'category') proj.category = el.value;
+          if (field === 'role') proj.role = el.value;
+          if (field === 'organization') proj.organization = el.value;
+          if (field === 'summary') proj.summary = el.value;
+          if (field === 'deliverables') {
+            proj.deliverables = el.value.split('\n').map((s) => s.trim()).filter(Boolean);
+          }
+          if (field === 'outcomes') {
+            proj.outcomes = el.value.split('\n').map((s) => s.trim()).filter(Boolean);
+          }
+          if (field === 'linkLabel' || field === 'linkUrl') {
+            if (!proj.links.length) proj.links.push({ label: 'Lihat Karya', url: '' });
+            if (field === 'linkLabel') proj.links[0].label = el.value;
+            if (field === 'linkUrl') proj.links[0].url = el.value;
+          }
+        });
+      });
+
+      container.querySelectorAll<HTMLButtonElement>('[data-del-proj]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.delProj);
+          state.projects.splice(idx, 1);
+          renderProjects();
+        });
+      });
+    }
+
+    document.getElementById('btn-add-project')?.addEventListener('click', () => {
+      state.projects.unshift({
+        id: `project-${Date.now()}`,
+        title: 'Proyek Baru',
+        year: '2026',
+        category: 'UI/UX Design',
+        organization: 'Internusa Group',
+        role: 'UI/UX Designer',
+        summary: 'Deskripsi singkat proyek baru.',
+        deliverables: ['Deliverable 1'],
+        outcomes: ['Outcome 1'],
+        links: [{ label: 'Lihat Presentasi', url: '' }],
+        featured: true,
+      });
+      renderProjects();
+    });
+
+    // Profile Renderer & Binding
+    function renderProfileForm() {
+      const bind = (id: string, get: () => string, set: (v: string) => void) => {
+        const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
+        if (!el) return;
+        el.value = get() || '';
+        el.oninput = () => set(el.value);
+      };
+      bind('prof-displayName', () => state.profile.displayName, (v) => (state.profile.displayName = v));
+      bind('prof-expLabel', () => state.profile.experienceYearsLabel, (v) => (state.profile.experienceYearsLabel = v));
+      bind('prof-shortTitle', () => state.profile.shortTitle, (v) => (state.profile.shortTitle = v));
+      bind('prof-shortStatement', () => state.profile.shortStatement, (v) => (state.profile.shortStatement = v));
+      bind(
+        'prof-biography',
+        () => (state.profile.biography || []).join('\n'),
+        (v) => (state.profile.biography = v.split('\n').map((s) => s.trim()).filter(Boolean))
+      );
+      bind('prof-email', () => state.profile.contact.email, (v) => (state.profile.contact.email = v));
+      bind('prof-phone', () => state.profile.contact.phone, (v) => (state.profile.contact.phone = v));
+      bind('prof-location', () => state.profile.contact.location, (v) => (state.profile.contact.location = v));
+      bind('prof-linkedin', () => state.profile.links.linkedin, (v) => (state.profile.links.linkedin = v));
+      bind('prof-dribbble', () => state.profile.links.dribbble, (v) => (state.profile.links.dribbble = v));
+      bind('prof-slides', () => state.profile.links.portfolioSlides, (v) => (state.profile.links.portfolioSlides = v));
+      bind('prof-drive', () => state.profile.links.portfolioDrive, (v) => (state.profile.links.portfolioDrive = v));
+    }
+
+    // Other JSON Editor
+    const otherSelect = document.getElementById('other-file-select') as HTMLSelectElement;
+    const otherEditor = document.getElementById('other-json-editor') as HTMLTextAreaElement;
+    const otherMap: Record<string, { path: string; get: () => unknown; set: (v: unknown) => void }> = {
+      experience: {
+        path: 'src/data/experience.json',
+        get: () => state.experiences,
+        set: (v) => (state.experiences = v),
+      },
+      education: {
+        path: 'src/data/education.json',
+        get: () => state.educationData,
+        set: (v) => (state.educationData = v),
+      },
+      awards: {
+        path: 'src/data/awards.json',
+        get: () => state.awards,
+        set: (v) => (state.awards = v),
+      },
+      research: {
+        path: 'src/data/research.json',
+        get: () => state.researchList,
+        set: (v) => (state.researchList = v),
+      },
+      expertise: {
+        path: 'src/data/expertise.json',
+        get: () => state.expertiseData,
+        set: (v) => (state.expertiseData = v),
+      },
+    };
+
+    function renderOtherJson() {
+      const key = otherSelect.value;
+      otherEditor.value = JSON.stringify(otherMap[key].get(), null, 2);
+    }
+    otherSelect?.addEventListener('change', renderOtherJson);
+
+    document.getElementById('btn-save-other')?.addEventListener('click', async () => {
+      const key = otherSelect.value;
+      const target = otherMap[key];
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(otherEditor.value);
+      } catch {
+        showStatus('Format JSON tidak valid! Periksa tanda kutip atau koma.', 'error');
+        return;
+      }
+      target.set(parsed);
+      await saveJsonTarget(target.path, parsed);
+    });
+
+    async function saveJsonTarget(repoPath: string, data: unknown) {
+      const filename = repoPath.split('/').pop() || 'data.json';
+      if (localOnlyMode) {
+        downloadJsonFile(filename, data);
+        showStatus(`File <strong>${filename}</strong> berhasil diunduh (Mode Lokal).`, 'success');
+        return;
+      }
+      try {
+        showStatus(`Menyimpan <strong>${repoPath}</strong> ke GitHub...`, 'info');
+        const content = utf8ToBase64(JSON.stringify(data, null, 2) + '\n');
+        await commitFileToGitHub(repoPath, content, `chore(content): update ${filename} via studio portal`);
+        showStatus(
+          `Berhasil! <strong>${repoPath}</strong> tersimpan di GitHub. Vercel sedang memperbarui live website (~30 detik).`,
+          'success'
+        );
+      } catch (err) {
+        showStatus((err as Error).message, 'error');
+      }
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.btn-save-json').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const target = btn.dataset.saveTarget;
+        if (target === 'profile') {
+          await saveJsonTarget('src/data/profile.json', state.profile);
+        } else if (target === 'projects') {
+          await saveJsonTarget('src/data/projects.json', state.projects);
+        }
+      });
+    });
+
+    function escapeHtml(str: string): string {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderSkills();
+      renderProjects();
+      renderProfileForm();
+      renderOtherJson();
+    }
+
+    // Auto-unlock if saved token is valid
+    if (githubToken) {
+      verifyGitHubToken(githubToken)
+        .then((ok) => {
+          if (ok) {
+            unlockStudio(true);
+          } else {
+            localStorage.removeItem(TOKEN_KEY);
+            githubToken = '';
+          }
+        })
+        .catch(() => {});
+    }
+  </script>
+</MainLayout>

@@ -61,6 +61,7 @@ const personSchema = {
       rel="stylesheet"
     />
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <slot name="head" />
   </head>
   <body class="bg-[#05091D] text-[#F5F7FF] antialiased selection:bg-[#176BFF]/40 selection:text-[#F5F7FF]">
     <slot />
