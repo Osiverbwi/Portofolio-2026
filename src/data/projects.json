@@ -1,27 +1,32 @@
 [
   {
-    "id": "claudpedia-ai-website",
-    "title": "Claudpedia.ai",
-    "year": "2026",
+    "id": "cloudpedia-uiux",
+    "title": "Claudpedia.ai — Proyek Cloudpedia (Platform Hosting & Domain)",
+    "year": "2025–2026",
     "category": "Website",
-    "organization": "Claudpedia.ai / Internusa Group",
-    "role": "UI/UX & Web Designer",
-    "summary": "VPS Indonesia Untuk Website, Aplikasi, Dan Development.",
+    "organization": "PT. Teknologi Agung Nusantara (Internusa Group)",
+    "role": "UI/UX Designer",
+    "summary": "VPS Indonesia Untuk Website, Aplikasi, Dan Development. Perancangan pengalaman pengguna dan antarmuka untuk platform layanan cloud hosting, pencarian domain, serta dasbor pengelolaan mandiri pelanggan.",
     "deliverables": [
-      "Antarmuka utama produk VPS & layanan cloud Claudpedia.ai",
-      "Halaman paket Cloud Storage & layanan tambahan (Add-On)",
-      "Alur pencarian serta pendaftaran domain terintegrasi",
-      "Halaman pengumuman & informasi layanan pelanggan"
+      "Arsitektur informasi platform hosting dan domain",
+      "Landing page berkonversi tinggi untuk layanan cloud & SSL",
+      "Alur pencarian serta transfer domain yang intuitif",
+      "Dasbor mandiri pelanggan untuk manajemen hosting, SSL, dan tagihan"
     ],
     "outcomes": [
-      "Menghadirkan tampilan website VPS Indonesia yang modern, informatif, dan siap digunakan untuk kebutuhan website, aplikasi, dan development."
+      "Menyederhanakan alur pencarian domain, transfer layanan, dan pengelolaan tagihan dalam satu dasbor terpadu."
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "Portofolio Presentasi (Google Slides)",
+        "url": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link"
+      }
+    ],
     "gallery": [
       {
         "src": "/images/projects/Claudpedia/Product Cloudpedia.jpg",
         "title": "Product Cloudpedia — Halaman Utama VPS",
-        "caption": "Tampilan utama layanan VPS Indonesia untuk website, aplikasi, dan development."
+        "caption": "VPS Indonesia Untuk Website, Aplikasi, Dan Development."
       },
       {
         "src": "/images/projects/Claudpedia/Product Cloudpedia-2.jpg",
@@ -52,43 +57,6 @@
         "src": "/images/projects/Claudpedia/Announcement.jpg",
         "title": "Halaman Announcement",
         "caption": "Tampilan informasi pembaruan dan pengumuman layanan resmi."
-      }
-    ],
-    "featured": true
-  },
-  {
-    "id": "cloudpedia-uiux",
-    "title": "Proyek Cloudpedia (Platform Hosting & Domain)",
-    "year": "2025–2026",
-    "category": "UI/UX Design",
-    "organization": "PT. Teknologi Agung Nusantara (Internusa Group)",
-    "role": "UI/UX Designer",
-    "summary": "Perancangan pengalaman pengguna dan antarmuka untuk platform layanan cloud hosting, pencarian domain, serta dasbor pengelolaan mandiri pelanggan.",
-    "deliverables": [
-      "Arsitektur informasi platform hosting dan domain",
-      "Landing page berkonversi tinggi untuk layanan cloud & SSL",
-      "Alur pencarian serta transfer domain yang intuitif",
-      "Dasbor mandiri pelanggan untuk manajemen hosting, SSL, dan tagihan"
-    ],
-    "outcomes": [
-      "Menyederhanakan alur pencarian domain, transfer layanan, dan pengelolaan tagihan dalam satu dasbor terpadu."
-    ],
-    "links": [
-      {
-        "label": "Portofolio Presentasi (Google Slides)",
-        "url": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link"
-      }
-    ],
-    "gallery": [
-      {
-        "src": "/images/projects/cloudpedia-ui.jpg",
-        "title": "Dasbor Cloudpedia & Layanan Hosting",
-        "caption": "Antarmuka dasbor mandiri pelanggan untuk manajemen cloud hosting, SSL, dan tagihan."
-      },
-      {
-        "src": "/images/research/studio-workspace.jpg",
-        "title": "Eksplorasi Arsitektur Informasi & Alur Domain",
-        "caption": "Perancangan struktur navigasi, pencarian domain, serta landing page konversi tinggi."
       }
     ],
     "featured": true
