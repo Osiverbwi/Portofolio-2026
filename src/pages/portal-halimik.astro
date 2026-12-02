@@ -30,6 +30,7 @@ const mediaSlots = [
     previewUrl: '/images/profile/profile-halimik.jpg',
     accept: 'image/*',
     note: 'Tampil di Hero & Tentang Saya',
+    spec: 'Rasio 4:5 (Portrait) · Min 400×500 px · Ideal 800×1000 px · Maks 5 MB',
   },
   {
     id: 'hero-glass',
@@ -38,6 +39,7 @@ const mediaSlots = [
     previewUrl: '/images/profile/hero-glass-object.jpg',
     accept: 'image/*',
     note: 'Objek kristal 3D di bagian atas',
+    spec: 'Rasio 1:1 (Persegi) · Min 500×500 px · Ideal 1000×1000 px · Maks 5 MB',
   },
   {
     id: 'cloudpedia-ui',
@@ -46,6 +48,7 @@ const mediaSlots = [
     previewUrl: '/images/projects/cloudpedia-ui.jpg',
     accept: 'image/*',
     note: 'Thumbnail proyek Cloudpedia',
+    spec: 'Rasio 16:11 (Landscape) · Min 800×550 px · Ideal 1600×1100 px · Maks 5 MB',
   },
   {
     id: 'myinternusa-crm',
@@ -54,6 +57,7 @@ const mediaSlots = [
     previewUrl: '/images/projects/myinternusa-crm.jpg',
     accept: 'image/*',
     note: 'Thumbnail proyek Web CRM & Mobile App',
+    spec: 'Rasio 16:11 (Landscape) · Min 800×550 px · Ideal 1600×1100 px · Maks 5 MB',
   },
   {
     id: 'onilink-packaging',
@@ -62,6 +66,7 @@ const mediaSlots = [
     previewUrl: '/images/projects/onilink-packaging.jpg',
     accept: 'image/*',
     note: 'Thumbnail rebranding & kemasan Onilink',
+    spec: 'Rasio 16:11 (Landscape) · Min 800×550 px · Ideal 1600×1100 px · Maks 5 MB',
   },
   {
     id: 'studio-workspace',
@@ -70,6 +75,7 @@ const mediaSlots = [
     previewUrl: '/images/research/studio-workspace.jpg',
     accept: 'image/*',
     note: 'Visual seksi Kepakaran & Arsip',
+    spec: 'Rasio 16:9 (Wide) · Min 960×540 px · Ideal 1600×900 px · Maks 5 MB',
   },
   {
     id: 'contact-prism',
@@ -78,6 +84,7 @@ const mediaSlots = [
     previewUrl: '/images/research/contact-prism.jpg',
     accept: 'image/*',
     note: 'Visual kartu bagian Kontak',
+    spec: 'Rasio 4:5 (Portrait) · Min 500×625 px · Ideal 900×1125 px · Maks 5 MB',
   },
   {
     id: 'cv-public',
@@ -86,6 +93,7 @@ const mediaSlots = [
     previewUrl: '/documents/CV-PUBLIC.pdf',
     accept: 'application/pdf',
     note: 'File yang diunduh tombol "Unduh CV"',
+    spec: 'Format PDF · Ideal < 2 MB · Maksimal 10 MB',
   },
 ];
 ---
@@ -244,6 +252,17 @@ const mediaSlots = [
               <p class="text-xs text-[#9DAAC4]">
                 Pilih gambar baru (JPG/PNG/WebP) atau PDF untuk mengganti aset di website secara langsung.
               </p>
+              <div class="mt-2.5 flex flex-wrap gap-2 font-mono text-[11px]">
+                <span class="rounded-md border border-[#16D9F7]/30 bg-[#16D9F7]/10 px-2.5 py-1 text-[#16D9F7]">
+                  Format: JPG · PNG · WebP (Foto) / PDF (CV)
+                </span>
+                <span class="rounded-md border border-[#263653] bg-[#030719] px-2.5 py-1 text-[#9DAAC4]">
+                  Ukuran Gambar: Min 10 KB · Maks 5 MB
+                </span>
+                <span class="rounded-md border border-[#263653] bg-[#030719] px-2.5 py-1 text-[#9DAAC4]">
+                  Ukuran PDF: Maks 10 MB
+                </span>
+              </div>
             </div>
             <div class="flex items-center gap-2">
               <label class="cursor-pointer rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] transition hover:bg-[#16D9F7]/20">
@@ -279,7 +298,10 @@ const mediaSlots = [
                   </div>
                   <h3 class="text-sm font-bold">{slot.label}</h3>
                   <p class="mt-0.5 text-xs text-[#9DAAC4]">{slot.note}</p>
-                  <p class="mt-1 truncate font-mono text-[11px] text-[#9DAAC4]/70">{slot.path}</p>
+                  <p class="mt-1.5 rounded-lg border border-[#16D9F7]/25 bg-[#030719]/80 px-2.5 py-1.5 font-mono text-[10.5px] leading-snug text-[#16D9F7]">
+                    {slot.spec}
+                  </p>
+                  <p class="mt-1.5 truncate font-mono text-[11px] text-[#9DAAC4]/70">{slot.path}</p>
                 </div>
 
                 <div class="mt-4 flex items-center gap-2">
@@ -997,12 +1019,40 @@ const mediaSlots = [
     // Style initial active tab
     document.querySelector('.studio-tab.active')?.classList.add('bg-[#176BFF]', 'text-white');
 
+    function validateUploadFile(file: File, allowPdf = false): string | null {
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      const isImage = file.type.startsWith('image/');
+      if (allowPdf && !isPdf && !isImage) {
+        return 'Format file tidak didukung. Gunakan JPG, PNG, WebP, atau PDF.';
+      }
+      if (!allowPdf && !isImage) {
+        return 'Format gambar tidak didukung. Gunakan JPG, PNG, atau WebP.';
+      }
+      const maxBytes = isPdf ? 10 * 1024 * 1024 : 5 * 1024 * 1024;
+      const minBytes = 2 * 1024;
+      if (file.size < minBytes) {
+        return 'Ukuran file terlalu kecil (< 2 KB) atau file rusak.';
+      }
+      if (file.size > maxBytes) {
+        const maxMb = isPdf ? 10 : 5;
+        return `Ukuran file terlalu besar (${(file.size / 1024 / 1024).toFixed(1)} MB). Maksimal ${maxMb} MB agar tampil lancar tanpa error.`;
+      }
+      return null;
+    }
+
     // Media upload handlers
     document.querySelectorAll<HTMLInputElement>('.media-file-input').forEach((input) => {
       input.addEventListener('change', () => {
         const file = input.files?.[0];
         const slotId = input.dataset.slotId || '';
         if (!file || !slotId) return;
+        const allowPdf = input.accept === 'application/pdf';
+        const errMsg = validateUploadFile(file, allowPdf);
+        if (errMsg) {
+          showStatus(errMsg, 'error');
+          input.value = '';
+          return;
+        }
         pendingMediaFiles.set(slotId, file);
         const previewImg = document.querySelector<HTMLImageElement>(`[data-preview-img="${slotId}"]`);
         if (previewImg && file.type.startsWith('image/')) {
