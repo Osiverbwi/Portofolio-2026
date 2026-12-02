@@ -2,13 +2,14 @@
 
 **Graphic Designer · UI/UX Designer · E-Commerce Specialist · NOC & Technical Support**
 
+[![View Live Portfolio](https://img.shields.io/badge/View_Live_Portfolio-halimik--portofolio.vercel.app-176BFF?style=for-the-badge&logo=vercel&logoColor=white)](https://halimik-portofolio.vercel.app)
+
 [![Astro](https://img.shields.io/badge/Astro-7.4-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FOsiverbwi%2FPortofolio-2026)
 
 > **Tautan Cepat untuk Rekruter & HRD:**
-> [Unduh CV (PDF)](./public/documents/CV-PUBLIC.pdf) · [LinkedIn](https://www.linkedin.com/in/halimik) · [Dribbble](https://dribbble.com/osiverbwi) · [Presentasi Portofolio (Slides)](https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link) · [Arsip Desain (Drive)](https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link)
+> [**Live Website (Vercel)**](https://halimik-portofolio.vercel.app) · [Unduh CV (PDF)](./public/documents/CV-PUBLIC.pdf) · [LinkedIn](https://www.linkedin.com/in/halimik) · [Dribbble](https://dribbble.com/osiverbwi) · [Presentasi Portofolio (Slides)](https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link) · [Arsip Desain (Drive)](https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link)
 
 ---
 
