@@ -166,6 +166,18 @@ export const SocialMediaCollageItemSchema = z.object({
   title: z.string().min(1),
   caption: z.string().optional().default(''),
   image: z.string().min(1),
+  handle: z.string().optional().default(''),
+  feedLabel: z.string().optional().default(''),
+  galleryImages: z.array(z.string()).optional().default([]),
+  stats: z
+    .array(
+      z.object({
+        value: z.string(),
+        label: z.string(),
+      })
+    )
+    .optional()
+    .default([]),
 });
 
 export const SocialMediaShowcaseSchema = z.object({

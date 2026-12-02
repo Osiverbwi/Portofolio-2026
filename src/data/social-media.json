@@ -74,14 +74,48 @@
       "tag": "TIKTOK & REELS",
       "title": "Belajar Bersama Onilink Ep. 01",
       "caption": "Konten edukasi semi-review produk jaringan untuk retensi audiens.",
-      "image": "/images/research/studio-workspace.jpg"
+      "image": "/images/research/studio-workspace.jpg",
+      "handle": "@onilinkofficial",
+      "feedLabel": "Onilink · TikTok & Instagram Reels",
+      "galleryImages": [
+        "/images/research/studio-workspace.jpg",
+        "/images/projects/onilink-packaging.jpg",
+        "/images/research/contact-prism.jpg",
+        "/images/projects/cloudpedia-ui.jpg",
+        "/images/projects/myinternusa-crm.jpg",
+        "/images/profile/hero-glass-object.jpg",
+        "/images/projects/kedaipay-demo.png",
+        "/images/research/studio-workspace.jpg"
+      ],
+      "stats": [
+        { "value": "15+", "label": "Video & Carousel" },
+        { "value": "1", "label": "Content Pillar" },
+        { "value": "1", "label": "Cohesive Visual Identity" }
+      ]
     },
     {
       "id": "col-02",
       "tag": "BRAND CAMPAIGN",
       "title": "Rebranding @Onilinkofficial",
       "caption": "Identitas visual baru & kemasan produk manufaktur.",
-      "image": "/images/projects/onilink-packaging.jpg"
+      "image": "/images/projects/onilink-packaging.jpg",
+      "handle": "@onilinkofficial",
+      "feedLabel": "Onilink · Brand & Packaging Feed",
+      "galleryImages": [
+        "/images/projects/onilink-packaging.jpg",
+        "/images/research/contact-prism.jpg",
+        "/images/research/studio-workspace.jpg",
+        "/images/profile/hero-glass-object.jpg",
+        "/images/projects/cloudpedia-ui.jpg",
+        "/images/projects/myinternusa-crm.jpg",
+        "/images/projects/onilink-packaging.jpg",
+        "/images/research/studio-workspace.jpg"
+      ],
+      "stats": [
+        { "value": "20+", "label": "Post & Packaging" },
+        { "value": "1", "label": "Typography Style" },
+        { "value": "1", "label": "Cohesive Brand Guideline" }
+      ]
     },
     {
       "id": "col-03",

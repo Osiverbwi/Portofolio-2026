@@ -886,6 +886,9 @@ const mediaSlots = [
       title: string;
       caption: string;
       image: string;
+      handle?: string;
+      feedLabel?: string;
+      galleryImages?: string[];
     }
 
     interface SocialMediaShowcase {
@@ -1486,93 +1489,7 @@ const mediaSlots = [
           }
         });
       });
-
-      // Render Collage Items for /karya-sosial-media
-      const colContainer = document.getElementById('social-collage-list')!;
-      colContainer.innerHTML = '';
-      if (!sm.collageItems) sm.collageItems = [];
-      sm.collageItems.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl border border-[#263653] bg-[#030719]/75 p-3 space-y-2.5';
-        card.innerHTML = `
-          <div class="aspect-[4/5] max-h-[160px] w-full overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="h-full w-full object-cover" />
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <label class="cursor-pointer rounded-lg border border-[#16D9F7]/40 bg-[#16D9F7]/10 px-2.5 py-1 text-[11px] font-medium text-[#16D9F7] hover:bg-[#16D9F7]/20">
-              Upload
-              <input type="file" accept="image/*" class="hidden collage-upload-input" data-idx="${idx}" />
-            </label>
-            <button type="button" data-del-collage="${idx}" class="text-[11px] text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
-          </div>
-          <input type="text" placeholder="Path (/images/...)" data-col-field="image" data-idx="${idx}" value="${escapeHtml(item.image)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 font-mono text-[10px]" />
-          <input type="text" placeholder="Tag (mis. REELS)" data-col-field="tag" data-idx="${idx}" value="${escapeHtml(item.tag)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 font-mono text-[11px] text-[#16D9F7]" />
-          <input type="text" placeholder="Judul Karya" data-col-field="title" data-idx="${idx}" value="${escapeHtml(item.title)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-xs font-semibold" />
-          <textarea rows="2" placeholder="Keterangan singkat..." data-col-field="caption" data-idx="${idx}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-[11px] text-[#9DAAC4]">${escapeHtml(item.caption || '')}</textarea>
-        `;
-        colContainer.appendChild(card);
-      });
-
-      colContainer.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-col-field]').forEach((el) => {
-        el.addEventListener('input', () => {
-          const idx = Number(el.dataset.idx);
-          const field = el.dataset.colField as keyof SocialMediaCollageItem;
-          if (sm.collageItems?.[idx] && field) sm.collageItems[idx][field] = el.value;
-        });
-      });
-
-      colContainer.querySelectorAll<HTMLButtonElement>('[data-del-collage]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          sm.collageItems?.splice(Number(btn.dataset.delCollage), 1);
-          renderSocialMediaEditor();
-        });
-      });
-
-      colContainer.querySelectorAll<HTMLInputElement>('.collage-upload-input').forEach((input) => {
-        input.addEventListener('change', async () => {
-          const file = input.files?.[0];
-          const idx = Number(input.dataset.idx);
-          if (!file || !sm.collageItems?.[idx]) return;
-          const errMsg = validateUploadFile(file, false);
-          if (errMsg) {
-            showStatus(errMsg, 'error');
-            input.value = '';
-            return;
-          }
-          const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
-          const repoPath = `public/images/projects/${safeName}`;
-          const publicUrl = `/images/projects/${safeName}`;
-          if (localOnlyMode) {
-            sm.collageItems[idx].image = publicUrl;
-            renderSocialMediaEditor();
-            showStatus(`Mode Lokal: Simpan file ke <code>${repoPath}</code>.`, 'info');
-            return;
-          }
-          try {
-            showStatus(`Mengunggah gambar ${safeName}...`, 'info');
-            const b64 = arrayBufferToBase64(await file.arrayBuffer());
-            await commitFileToGitHub(repoPath, b64, `chore(media): upload collage item ${safeName}`);
-            sm.collageItems[idx].image = publicUrl;
-            renderSocialMediaEditor();
-            showStatus(`Gambar diunggah! Klik <strong>Simpan &amp; Publish Sosial Media</strong>.`, 'success');
-          } catch (err) {
-            showStatus((err as Error).message, 'error');
-          }
-        });
-      });
     }
-
-    document.getElementById('btn-add-collage')?.addEventListener('click', () => {
-      if (!state.socialMediaShowcase.collageItems) state.socialMediaShowcase.collageItems = [];
-      state.socialMediaShowcase.collageItems.unshift({
-        id: `col-${Date.now()}`,
-        tag: 'SOCIAL MEDIA',
-        title: 'Karya Konten Baru',
-        caption: 'Deskripsi singkat karya.',
-        image: '/images/research/studio-workspace.jpg',
-      });
-      renderSocialMediaEditor();
-    });
 
     document.getElementById('btn-add-project')?.addEventListener('click', () => {
       state.projects.unshift({
@@ -1967,93 +1884,7 @@ const mediaSlots = [
           }
         });
       });
-
-      // Render Collage Items for /karya-sosial-media
-      const colContainer = document.getElementById('social-collage-list')!;
-      colContainer.innerHTML = '';
-      if (!sm.collageItems) sm.collageItems = [];
-      sm.collageItems.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl border border-[#263653] bg-[#030719]/75 p-3 space-y-2.5';
-        card.innerHTML = `
-          <div class="aspect-[4/5] max-h-[160px] w-full overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="h-full w-full object-cover" />
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <label class="cursor-pointer rounded-lg border border-[#16D9F7]/40 bg-[#16D9F7]/10 px-2.5 py-1 text-[11px] font-medium text-[#16D9F7] hover:bg-[#16D9F7]/20">
-              Upload
-              <input type="file" accept="image/*" class="hidden collage-upload-input" data-idx="${idx}" />
-            </label>
-            <button type="button" data-del-collage="${idx}" class="text-[11px] text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
-          </div>
-          <input type="text" placeholder="Path (/images/...)" data-col-field="image" data-idx="${idx}" value="${escapeHtml(item.image)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 font-mono text-[10px]" />
-          <input type="text" placeholder="Tag (mis. REELS)" data-col-field="tag" data-idx="${idx}" value="${escapeHtml(item.tag)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 font-mono text-[11px] text-[#16D9F7]" />
-          <input type="text" placeholder="Judul Karya" data-col-field="title" data-idx="${idx}" value="${escapeHtml(item.title)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-xs font-semibold" />
-          <textarea rows="2" placeholder="Keterangan singkat..." data-col-field="caption" data-idx="${idx}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-[11px] text-[#9DAAC4]">${escapeHtml(item.caption || '')}</textarea>
-        `;
-        colContainer.appendChild(card);
-      });
-
-      colContainer.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-col-field]').forEach((el) => {
-        el.addEventListener('input', () => {
-          const idx = Number(el.dataset.idx);
-          const field = el.dataset.colField as keyof SocialMediaCollageItem;
-          if (sm.collageItems?.[idx] && field) sm.collageItems[idx][field] = el.value;
-        });
-      });
-
-      colContainer.querySelectorAll<HTMLButtonElement>('[data-del-collage]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          sm.collageItems?.splice(Number(btn.dataset.delCollage), 1);
-          renderSocialMediaEditor();
-        });
-      });
-
-      colContainer.querySelectorAll<HTMLInputElement>('.collage-upload-input').forEach((input) => {
-        input.addEventListener('change', async () => {
-          const file = input.files?.[0];
-          const idx = Number(input.dataset.idx);
-          if (!file || !sm.collageItems?.[idx]) return;
-          const errMsg = validateUploadFile(file, false);
-          if (errMsg) {
-            showStatus(errMsg, 'error');
-            input.value = '';
-            return;
-          }
-          const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
-          const repoPath = `public/images/projects/${safeName}`;
-          const publicUrl = `/images/projects/${safeName}`;
-          if (localOnlyMode) {
-            sm.collageItems[idx].image = publicUrl;
-            renderSocialMediaEditor();
-            showStatus(`Mode Lokal: Simpan file ke <code>${repoPath}</code>.`, 'info');
-            return;
-          }
-          try {
-            showStatus(`Mengunggah gambar ${safeName}...`, 'info');
-            const b64 = arrayBufferToBase64(await file.arrayBuffer());
-            await commitFileToGitHub(repoPath, b64, `chore(media): upload collage item ${safeName}`);
-            sm.collageItems[idx].image = publicUrl;
-            renderSocialMediaEditor();
-            showStatus(`Gambar diunggah! Klik <strong>Simpan &amp; Publish Sosial Media</strong>.`, 'success');
-          } catch (err) {
-            showStatus((err as Error).message, 'error');
-          }
-        });
-      });
     }
-
-    document.getElementById('btn-add-collage')?.addEventListener('click', () => {
-      if (!state.socialMediaShowcase.collageItems) state.socialMediaShowcase.collageItems = [];
-      state.socialMediaShowcase.collageItems.unshift({
-        id: `col-${Date.now()}`,
-        tag: 'SOCIAL MEDIA',
-        title: 'Karya Konten Baru',
-        caption: 'Deskripsi singkat karya.',
-        image: '/images/research/studio-workspace.jpg',
-      });
-      renderSocialMediaEditor();
-    });
 
     document.getElementById('btn-add-edu')?.addEventListener('click', () => {
       state.educationData.education.unshift({
@@ -2372,7 +2203,19 @@ const mediaSlots = [
           <input type="text" placeholder="Path (/images/...)" data-col-field="image" data-idx="${idx}" value="${escapeHtml(item.image)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 font-mono text-[10px]" />
           <input type="text" placeholder="Tag (mis. REELS)" data-col-field="tag" data-idx="${idx}" value="${escapeHtml(item.tag)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 font-mono text-[11px] text-[#16D9F7]" />
           <input type="text" placeholder="Judul Karya" data-col-field="title" data-idx="${idx}" value="${escapeHtml(item.title)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-xs font-semibold" />
+          <input type="text" placeholder="Handle (mis. @onilinkofficial)" data-col-field="handle" data-idx="${idx}" value="${escapeHtml(item.handle || '')}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-[11px]" />
+          <input type="text" placeholder="Label Feed (mis. Onilink · Instagram Feed)" data-col-field="feedLabel" data-idx="${idx}" value="${escapeHtml(item.feedLabel || '')}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-[11px]" />
           <textarea rows="2" placeholder="Keterangan singkat..." data-col-field="caption" data-idx="${idx}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-[11px] text-[#9DAAC4]">${escapeHtml(item.caption || '')}</textarea>
+          <div class="pt-1 border-t border-[#263653]/70 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] text-[#16D9F7]">DERETAN GAMBAR FEED (${(item.galleryImages || []).length})</span>
+              <label class="cursor-pointer text-[10px] text-[#16D9F7] underline">
+                + Upload Feed
+                <input type="file" accept="image/*" class="hidden collage-feed-upload" data-idx="${idx}" />
+              </label>
+            </div>
+            <textarea rows="3" placeholder="1 path gambar per baris..." data-col-gallery="${idx}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 font-mono text-[10px] text-[#9DAAC4]">${escapeHtml((item.galleryImages || []).join('\n'))}</textarea>
+          </div>
         `;
         colContainer.appendChild(card);
       });
@@ -2380,8 +2223,52 @@ const mediaSlots = [
       colContainer.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-col-field]').forEach((el) => {
         el.addEventListener('input', () => {
           const idx = Number(el.dataset.idx);
-          const field = el.dataset.colField as keyof SocialMediaCollageItem;
+          const field = el.dataset.colField as 'image' | 'tag' | 'title' | 'caption' | 'handle' | 'feedLabel';
           if (sm.collageItems?.[idx] && field) sm.collageItems[idx][field] = el.value;
+        });
+      });
+
+      colContainer.querySelectorAll<HTMLTextAreaElement>('[data-col-gallery]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.colGallery);
+          if (sm.collageItems?.[idx]) {
+            sm.collageItems[idx].galleryImages = el.value.split('\n').map((s) => s.trim()).filter(Boolean);
+          }
+        });
+      });
+
+      colContainer.querySelectorAll<HTMLInputElement>('.collage-feed-upload').forEach((input) => {
+        input.addEventListener('change', async () => {
+          const file = input.files?.[0];
+          const idx = Number(input.dataset.idx);
+          const targetItem = sm.collageItems?.[idx];
+          if (!file || !targetItem) return;
+          const errMsg = validateUploadFile(file, false);
+          if (errMsg) {
+            showStatus(errMsg, 'error');
+            input.value = '';
+            return;
+          }
+          const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
+          const repoPath = `public/images/projects/${safeName}`;
+          const publicUrl = `/images/projects/${safeName}`;
+          if (!targetItem.galleryImages) targetItem.galleryImages = [];
+          if (localOnlyMode) {
+            targetItem.galleryImages.push(publicUrl);
+            renderSocialMediaEditor();
+            showStatus(`Mode Lokal: Simpan file ke <code>${repoPath}</code>.`, 'info');
+            return;
+          }
+          try {
+            showStatus(`Mengunggah gambar feed ${safeName}...`, 'info');
+            const b64 = arrayBufferToBase64(await file.arrayBuffer());
+            await commitFileToGitHub(repoPath, b64, `chore(media): upload feed item ${safeName}`);
+            targetItem.galleryImages.push(publicUrl);
+            renderSocialMediaEditor();
+            showStatus(`Gambar feed ditambahkan! Klik <strong>Simpan &amp; Publish Sosial Media</strong>.`, 'success');
+          } catch (err) {
+            showStatus((err as Error).message, 'error');
+          }
         });
       });
 
@@ -2553,93 +2440,7 @@ const mediaSlots = [
           }
         });
       });
-
-      // Render Collage Items for /karya-sosial-media
-      const colContainer = document.getElementById('social-collage-list')!;
-      colContainer.innerHTML = '';
-      if (!sm.collageItems) sm.collageItems = [];
-      sm.collageItems.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'rounded-2xl border border-[#263653] bg-[#030719]/75 p-3 space-y-2.5';
-        card.innerHTML = `
-          <div class="aspect-[4/5] max-h-[160px] w-full overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
-            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="h-full w-full object-cover" />
-          </div>
-          <div class="flex items-center justify-between gap-2">
-            <label class="cursor-pointer rounded-lg border border-[#16D9F7]/40 bg-[#16D9F7]/10 px-2.5 py-1 text-[11px] font-medium text-[#16D9F7] hover:bg-[#16D9F7]/20">
-              Upload
-              <input type="file" accept="image/*" class="hidden collage-upload-input" data-idx="${idx}" />
-            </label>
-            <button type="button" data-del-collage="${idx}" class="text-[11px] text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
-          </div>
-          <input type="text" placeholder="Path (/images/...)" data-col-field="image" data-idx="${idx}" value="${escapeHtml(item.image)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 font-mono text-[10px]" />
-          <input type="text" placeholder="Tag (mis. REELS)" data-col-field="tag" data-idx="${idx}" value="${escapeHtml(item.tag)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 font-mono text-[11px] text-[#16D9F7]" />
-          <input type="text" placeholder="Judul Karya" data-col-field="title" data-idx="${idx}" value="${escapeHtml(item.title)}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-xs font-semibold" />
-          <textarea rows="2" placeholder="Keterangan singkat..." data-col-field="caption" data-idx="${idx}" class="w-full rounded-lg border border-[#263653] bg-[#07132B] px-2 py-1 text-[11px] text-[#9DAAC4]">${escapeHtml(item.caption || '')}</textarea>
-        `;
-        colContainer.appendChild(card);
-      });
-
-      colContainer.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-col-field]').forEach((el) => {
-        el.addEventListener('input', () => {
-          const idx = Number(el.dataset.idx);
-          const field = el.dataset.colField as keyof SocialMediaCollageItem;
-          if (sm.collageItems?.[idx] && field) sm.collageItems[idx][field] = el.value;
-        });
-      });
-
-      colContainer.querySelectorAll<HTMLButtonElement>('[data-del-collage]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          sm.collageItems?.splice(Number(btn.dataset.delCollage), 1);
-          renderSocialMediaEditor();
-        });
-      });
-
-      colContainer.querySelectorAll<HTMLInputElement>('.collage-upload-input').forEach((input) => {
-        input.addEventListener('change', async () => {
-          const file = input.files?.[0];
-          const idx = Number(input.dataset.idx);
-          if (!file || !sm.collageItems?.[idx]) return;
-          const errMsg = validateUploadFile(file, false);
-          if (errMsg) {
-            showStatus(errMsg, 'error');
-            input.value = '';
-            return;
-          }
-          const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
-          const repoPath = `public/images/projects/${safeName}`;
-          const publicUrl = `/images/projects/${safeName}`;
-          if (localOnlyMode) {
-            sm.collageItems[idx].image = publicUrl;
-            renderSocialMediaEditor();
-            showStatus(`Mode Lokal: Simpan file ke <code>${repoPath}</code>.`, 'info');
-            return;
-          }
-          try {
-            showStatus(`Mengunggah gambar ${safeName}...`, 'info');
-            const b64 = arrayBufferToBase64(await file.arrayBuffer());
-            await commitFileToGitHub(repoPath, b64, `chore(media): upload collage item ${safeName}`);
-            sm.collageItems[idx].image = publicUrl;
-            renderSocialMediaEditor();
-            showStatus(`Gambar diunggah! Klik <strong>Simpan &amp; Publish Sosial Media</strong>.`, 'success');
-          } catch (err) {
-            showStatus((err as Error).message, 'error');
-          }
-        });
-      });
     }
-
-    document.getElementById('btn-add-collage')?.addEventListener('click', () => {
-      if (!state.socialMediaShowcase.collageItems) state.socialMediaShowcase.collageItems = [];
-      state.socialMediaShowcase.collageItems.unshift({
-        id: `col-${Date.now()}`,
-        tag: 'SOCIAL MEDIA',
-        title: 'Karya Konten Baru',
-        caption: 'Deskripsi singkat karya.',
-        image: '/images/research/studio-workspace.jpg',
-      });
-      renderSocialMediaEditor();
-    });
 
     document.getElementById('btn-add-repo')?.addEventListener('click', () => {
       if (!state.repoShowcases) state.repoShowcases = [];
