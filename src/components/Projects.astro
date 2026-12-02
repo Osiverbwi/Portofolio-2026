@@ -340,14 +340,22 @@ const totalCountLabel = padTwo(featuredProjects.length);
         </div>
 
         <div data-motion="stagger" class="mt-10 grid gap-6 md:grid-cols-2">
-          {featuredRepos.map((repo) => (
+          {featuredRepos.map((repo) => {
+            const previewImg = repo.thumbnail?.trim()
+              ? repo.thumbnail.trim()
+              : repo.demoUrl
+                ? `https://api.microlink.io/?url=${encodeURIComponent(repo.demoUrl)}&screenshot=true&meta=false&embed=screenshot.url`
+                : '';
+            return (
             <article class="blueshift-surface blueshift-card-interactive flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
               <div>
-                {repo.thumbnail && (
+                {previewImg && (
                   <div class="mb-4 aspect-[16/9] overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
                     <img
-                      src={repo.thumbnail}
+                      src={previewImg}
                       alt={repo.name}
+                      loading="lazy"
+                      onerror="this.onerror=null; this.src='/images/research/studio-workspace.jpg';"
                       class="h-full w-full object-cover object-top transition-transform duration-300 hover:scale-[1.03]"
                     />
                   </div>
@@ -404,7 +412,8 @@ const totalCountLabel = padTwo(featuredProjects.length);
                 </a>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     )}

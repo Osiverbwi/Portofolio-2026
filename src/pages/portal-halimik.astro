@@ -1925,8 +1925,8 @@ const mediaSlots = [
             </div>
             <div class="sm:col-span-2 flex flex-wrap items-end gap-2">
               <div class="flex-1 min-w-[200px]">
-                <label class="block text-xs font-mono text-[#9DAAC4]">Gambar Preview (Opsional)</label>
-                <input type="text" data-repo-field="thumbnail" data-idx="${idx}" value="${escapeHtml(repo.thumbnail || '')}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs font-mono" />
+                <label class="block text-xs font-mono text-[#9DAAC4]">Gambar Preview (Kosongkan = Screenshot Otomatis dari URL Demo, atau Upload Sendiri)</label>
+                <input type="text" placeholder="Kosongkan untuk screenshot otomatis dari URL Demo Live" data-repo-field="thumbnail" data-idx="${idx}" value="${escapeHtml(repo.thumbnail || '')}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs font-mono" />
               </div>
               <label class="cursor-pointer rounded-xl border border-[#16D9F7]/40 bg-[#16D9F7]/10 px-3 py-2 text-xs font-medium text-[#16D9F7] hover:bg-[#16D9F7]/20">
                 Upload Gambar
@@ -1998,7 +1998,7 @@ const mediaSlots = [
         techStack: ['HTML', 'JavaScript'],
         repoUrl: 'https://github.com/Osiverbwi/',
         demoUrl: 'https://',
-        thumbnail: '/images/research/studio-workspace.jpg',
+        thumbnail: '',
         featured: true,
       });
       renderReposList();
