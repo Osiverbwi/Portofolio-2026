@@ -64,6 +64,23 @@ const personSchema = {
     <slot name="head" />
   </head>
   <body class="bg-[#05091D] text-[#F5F7FF] antialiased selection:bg-[#176BFF]/40 selection:text-[#F5F7FF]">
+    <!-- Frame-to-Frame Overlay Curtain -->
+    <div
+      id="blueshift-frame-curtain"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-[70] flex items-center justify-center bg-gradient-to-b from-[#030719] via-[#07132B] to-[#05091D] backdrop-blur-xl"
+    >
+      <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#16D9F7] to-transparent shadow-[0_0_24px_#16D9F7]"></div>
+      <div class="flex flex-col items-center gap-2 text-center px-6">
+        <span class="font-mono text-[11px] tracking-[0.28em] text-[#16D9F7] uppercase">
+          BLUE//SHIFT TRANSITION
+        </span>
+        <p id="curtain-frame-label" class="font-display text-2xl font-bold tracking-tight text-[#F5F7FF] sm:text-3xl">
+          MEMBUKA FRAME
+        </p>
+      </div>
+    </div>
+
     <slot />
 
     <script>
@@ -90,6 +107,57 @@ const personSchema = {
       } else {
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
+
+      // Overlay curtain transition when navigating between frames (#beranda, #tentang, #arsip, #proyek, #kepakaran, #kontak)
+      const curtain = document.getElementById('blueshift-frame-curtain');
+      const curtainLabel = document.getElementById('curtain-frame-label');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const frameNames: Record<string, string> = {
+        '#beranda': '01 // BERANDA',
+        '#tentang': '02 // TENTANG SAYA',
+        '#arsip': '03 // ARSIP KARYA',
+        '#proyek': '04 // PROYEK TERPILIH',
+        '#kepakaran': '05 // KEPAKARAN & PENGHARGAAN',
+        '#kontak': '06 // KONTAK',
+      };
+
+      let isTransitioning = false;
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const hash = link.getAttribute('href') || '';
+          if (!hash || hash === '#') return;
+          const targetEl = document.querySelector<HTMLElement>(hash);
+          if (!targetEl || !curtain || prefersReducedMotion) return;
+
+          e.preventDefault();
+          if (isTransitioning) return;
+          isTransitioning = true;
+
+          if (curtainLabel) {
+            curtainLabel.textContent = frameNames[hash] || hash.replace('#', '').toUpperCase();
+          }
+
+          curtain.classList.remove('is-leaving');
+          curtain.classList.add('is-entering');
+
+          window.setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+            history.replaceState(null, '', hash);
+            // Ensure target section is immediately visible
+            targetEl.classList.add('is-visible');
+
+            window.setTimeout(() => {
+              curtain.classList.remove('is-entering');
+              curtain.classList.add('is-leaving');
+
+              window.setTimeout(() => {
+                curtain.classList.remove('is-leaving');
+                isTransitioning = false;
+              }, 340);
+            }, 80);
+          }, 260);
+        });
+      });
     </script>
   </body>
 </html>

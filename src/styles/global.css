@@ -226,17 +226,37 @@
   animation: blueshift-float 5.5s ease-in-out infinite reverse;
 }
 
-/* Subtle scroll reveal */
+/* Subtle scroll reveal (transform: none on visible so sticky children work) */
 .blueshift-reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(20px);
+  transition: opacity 580ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .blueshift-reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+
+/* Frame-to-frame overlay curtain */
+#blueshift-frame-curtain {
+  transform: translateY(100%);
+  opacity: 0;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease-out;
+}
+
+#blueshift-frame-curtain.is-entering {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+#blueshift-frame-curtain.is-leaving {
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease-in;
 }
 
 .tabular-nums {
