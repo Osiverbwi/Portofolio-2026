@@ -99,6 +99,12 @@ export const ExternalLinkSchema = z.object({
   url: z.string().url(),
 });
 
+export const ProjectGalleryItemSchema = z.object({
+  src: z.string().min(1),
+  title: z.string().min(1),
+  caption: z.string().optional().default(''),
+});
+
 export const ProjectItemSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -110,6 +116,7 @@ export const ProjectItemSchema = z.object({
   deliverables: z.array(z.string().min(1)).min(1),
   outcomes: z.array(z.string().min(1)),
   links: z.array(ExternalLinkSchema),
+  gallery: z.array(ProjectGalleryItemSchema).optional().default([]),
   featured: z.boolean(),
 });
 

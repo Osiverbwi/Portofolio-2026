@@ -22,6 +22,18 @@
         "url": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link"
       }
     ],
+    "gallery": [
+      {
+        "src": "/images/projects/cloudpedia-ui.jpg",
+        "title": "Dasbor Cloudpedia & Layanan Hosting",
+        "caption": "Antarmuka dasbor mandiri pelanggan untuk manajemen cloud hosting, SSL, dan tagihan."
+      },
+      {
+        "src": "/images/research/studio-workspace.jpg",
+        "title": "Eksplorasi Arsitektur Informasi & Alur Domain",
+        "caption": "Perancangan struktur navigasi, pencarian domain, serta landing page konversi tinggi."
+      }
+    ],
     "featured": true
   },
   {
@@ -43,6 +55,18 @@
       {
         "label": "Portofolio Presentasi (Google Slides)",
         "url": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "/images/projects/myinternusa-crm.jpg",
+        "title": "Web CRM & Aplikasi Mobile My Internusa",
+        "caption": "Antarmuka sistem CRM operasional internal terintegrasi dengan aplikasi self-service pelanggan."
+      },
+      {
+        "src": "/images/research/contact-prism.jpg",
+        "title": "Alur Billing, Work Order & Helpdesk",
+        "caption": "Integrasi manajemen data pelanggan, pengingat tagihan, dan tiket dukungan teknis."
       }
     ],
     "featured": true
@@ -69,6 +93,13 @@
         "url": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
       }
     ],
+    "gallery": [
+      {
+        "src": "/images/projects/onilink-packaging.jpg",
+        "title": "Kemasan Fisik & Identitas Visual Onilink",
+        "caption": "Desain packaging siap produksi manufaktur Tiongkok dengan standar presisi warna."
+      }
+    ],
     "featured": true
   },
   {
@@ -90,6 +121,13 @@
       {
         "label": "Portofolio Presentasi (Google Slides)",
         "url": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "/images/research/studio-workspace.jpg",
+        "title": "Produksi Konten Video & Eksplorasi Dreamina AI",
+        "caption": "Serial video pendek edukasi TikTok/Reels dan eksplorasi visual AI generatif."
       }
     ],
     "featured": true
@@ -154,6 +192,13 @@
       "Memperlancar eskalasi tiket perbaikan ke divisi Support NOC serta menyukseskan kesiapan teknis JARTAPLOK 2024."
     ],
     "links": [],
+    "gallery": [
+      {
+        "src": "/images/research/contact-prism.jpg",
+        "title": "Standardisasi SOP & Kesiapan Teknis JARTAPLOK",
+        "caption": "Restrukturisasi alur eskalasi tiket CS ke Support NOC dan verifikasi aktivasi pelanggan."
+      }
+    ],
     "featured": true
   },
   {
