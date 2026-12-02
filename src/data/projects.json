@@ -1,5 +1,62 @@
 [
   {
+    "id": "claudpedia-ai-website",
+    "title": "Claudpedia.ai",
+    "year": "2026",
+    "category": "Website",
+    "organization": "Claudpedia.ai / Internusa Group",
+    "role": "UI/UX & Web Designer",
+    "summary": "VPS Indonesia Untuk Website, Aplikasi, Dan Development.",
+    "deliverables": [
+      "Antarmuka utama produk VPS & layanan cloud Claudpedia.ai",
+      "Halaman paket Cloud Storage & layanan tambahan (Add-On)",
+      "Alur pencarian serta pendaftaran domain terintegrasi",
+      "Halaman pengumuman & informasi layanan pelanggan"
+    ],
+    "outcomes": [
+      "Menghadirkan tampilan website VPS Indonesia yang modern, informatif, dan siap digunakan untuk kebutuhan website, aplikasi, dan development."
+    ],
+    "links": [],
+    "gallery": [
+      {
+        "src": "/images/projects/Claudpedia/Product Cloudpedia.jpg",
+        "title": "Product Cloudpedia — Halaman Utama VPS",
+        "caption": "Tampilan utama layanan VPS Indonesia untuk website, aplikasi, dan development."
+      },
+      {
+        "src": "/images/projects/Claudpedia/Product Cloudpedia-2.jpg",
+        "title": "Product Cloudpedia — Varian Paket",
+        "caption": "Eksplorasi tampilan paket layanan dan spesifikasi server."
+      },
+      {
+        "src": "/images/projects/Claudpedia/Product Cloudpedia Storage.jpg",
+        "title": "Cloudpedia Storage",
+        "caption": "Halaman penawaran layanan penyimpanan cloud terintegrasi."
+      },
+      {
+        "src": "/images/projects/Claudpedia/Product Cloudpedia Add-On.jpg",
+        "title": "Cloudpedia Add-On",
+        "caption": "Tampilan fitur dan layanan tambahan untuk kebutuhan server."
+      },
+      {
+        "src": "/images/projects/Claudpedia/Product Addons.jpg",
+        "title": "Product Addons",
+        "caption": "Daftar pilihan add-on pendukung performa website dan aplikasi."
+      },
+      {
+        "src": "/images/projects/Claudpedia/Seach Domain-Add.jpg",
+        "title": "Search Domain & Add",
+        "caption": "Antarmuka pencarian dan penambahan domain secara langsung."
+      },
+      {
+        "src": "/images/projects/Claudpedia/Announcement.jpg",
+        "title": "Halaman Announcement",
+        "caption": "Tampilan informasi pembaruan dan pengumuman layanan resmi."
+      }
+    ],
+    "featured": true
+  },
+  {
     "id": "cloudpedia-uiux",
     "title": "Proyek Cloudpedia (Platform Hosting & Domain)",
     "year": "2025–2026",
