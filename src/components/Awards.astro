@@ -14,6 +14,7 @@ interface Props {
   teachingData: TeachingData;
   certificationCount: number;
   projectCount: number;
+  marqueeAffiliations?: string[];
 }
 
 const {
@@ -23,7 +24,13 @@ const {
   teachingData,
   certificationCount,
   projectCount,
+  marqueeAffiliations,
 } = Astro.props;
+
+const activeAffiliations =
+  marqueeAffiliations && marqueeAffiliations.length > 0
+    ? marqueeAffiliations
+    : expertiseData.verifiedAffiliations;
 
 // Factual semi-circular dome metrics computed/verified from CV
 const domeStats = [
@@ -226,8 +233,8 @@ const hasTeaching =
       <div class="blueshift-marquee-track items-center gap-8 font-mono text-xs text-[#9DAAC4]">
         {
           [
-            ...expertiseData.verifiedAffiliations,
-            ...expertiseData.verifiedAffiliations,
+            ...activeAffiliations,
+            ...activeAffiliations,
           ].map((org) => (
             <span class="inline-flex items-center gap-8 whitespace-nowrap">
               <span class="text-[#F5F7FF]/90">{org}</span>

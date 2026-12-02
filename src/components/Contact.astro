@@ -19,7 +19,7 @@ interface Props {
 const { profile } = Astro.props;
 const currentYear = new Date().getFullYear();
 
-const contactMarquee = [
+const defaultContactMarquee = [
   'CLOUDPEDIA',
   'MY INTERNUSA',
   'ONILINK',
@@ -27,6 +27,11 @@ const contactMarquee = [
   'JARTAPLOK 2024',
   'UI/UX & NOC',
 ];
+
+const contactMarquee =
+  profile.siteSettings?.marqueeContact && profile.siteSettings.marqueeContact.length > 0
+    ? profile.siteSettings.marqueeContact
+    : defaultContactMarquee;
 ---
 
 <section

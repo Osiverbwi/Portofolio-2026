@@ -8,12 +8,17 @@ interface Props {
 
 const { profile } = Astro.props;
 
-const marqueeItems = [
+const defaultMarqueeItems = [
   ...profile.headlineRoles.map((r) => r.toUpperCase()),
   'CLOUDPEDIA & MY INTERNUSA',
   'ONILINK REBRANDING & PACKAGING',
   'SMART OLT & MIKROTIK 24/7',
 ];
+
+const marqueeItems =
+  profile.siteSettings?.marqueeHero && profile.siteSettings.marqueeHero.length > 0
+    ? profile.siteSettings.marqueeHero
+    : defaultMarqueeItems;
 ---
 
 <section

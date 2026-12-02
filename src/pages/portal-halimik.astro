@@ -229,7 +229,7 @@ const mediaSlots = [
             Profil &amp; Kontak
           </button>
           <button type="button" data-tab="header-footer" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
-            Header &amp; Footer
+            Header, Footer &amp; Marquee
           </button>
           <button type="button" data-tab="other" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
             Pengalaman &amp; Sertifikat
@@ -524,6 +524,28 @@ const mediaSlots = [
               </div>
             </div>
           </div>
+
+          <!-- Marquee / Teks Berjalan Otomatis -->
+          <div class="rounded-2xl border border-[#263653] bg-[#07132B]/80 p-6 space-y-4">
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-wider text-[#16D9F7]">Pengaturan Teks Berjalan (Auto-Slide Marquee)</h3>
+              <p class="mt-1 text-xs text-[#9DAAC4]">Tulis 1 item per baris. Teks ini akan berjalan otomatis secara horizontal di website.</p>
+            </div>
+            <div class="grid gap-5 lg:grid-cols-3">
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">1. Marquee Bawah Hero</label>
+                <textarea id="hf-marqueeHero" rows="6" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2.5 text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">2. Marquee Afiliasi / Klien (Kepakaran)</label>
+                <textarea id="hf-marqueeAffiliations" rows="6" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2.5 text-xs"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-[#9DAAC4]">3. Marquee Atas Footer (Kontak)</label>
+                <textarea id="hf-marqueeContact" rows="6" class="mt-1.5 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2.5 text-xs"></textarea>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- TAB 6: VISUAL EDITOR FOR EXPERIENCE, EDUCATION, AWARDS & RESEARCH (NO CODING!) -->
@@ -669,6 +691,9 @@ const mediaSlots = [
       footerHeadline?: string;
       footerSubline?: string;
       footerBackToTopLabel?: string;
+      marqueeHero?: string[];
+      marqueeAffiliations?: string[];
+      marqueeContact?: string[];
     }
 
     interface ProfileData {
@@ -1377,6 +1402,36 @@ const mediaSlots = [
       bindHF('hf-footerHeadline', 'footerHeadline', '');
       bindHF('hf-footerSubline', 'footerSubline', '');
       bindHF('hf-backToTop', 'footerBackToTopLabel', 'KE ATAS');
+
+      const bindList = (id: string, key: 'marqueeHero' | 'marqueeAffiliations' | 'marqueeContact', defaults: string[]) => {
+        const el = document.getElementById(id) as HTMLTextAreaElement | null;
+        if (!el) return;
+        const current = ss[key] && ss[key]!.length > 0 ? ss[key]! : defaults;
+        el.value = current.join('\n');
+        el.oninput = () => {
+          ss[key] = el.value.split('\n').map((s) => s.trim()).filter(Boolean);
+        };
+      };
+
+      const expAff = (state.expertiseData as { verifiedAffiliations?: string[] })?.verifiedAffiliations || [];
+      bindList('hf-marqueeHero', 'marqueeHero', [
+        'GRAPHIC DESIGNER',
+        'UI/UX DESIGNER',
+        'E-COMMERCE SPECIALIST',
+        'NOC & TECHNICAL SUPPORT',
+        'CLOUDPEDIA & MY INTERNUSA',
+        'ONILINK REBRANDING & PACKAGING',
+        'SMART OLT & MIKROTIK 24/7',
+      ]);
+      bindList('hf-marqueeAffiliations', 'marqueeAffiliations', expAff);
+      bindList('hf-marqueeContact', 'marqueeContact', [
+        'CLOUDPEDIA',
+        'MY INTERNUSA',
+        'ONILINK',
+        'IDNET BANYUWANGI',
+        'JARTAPLOK 2024',
+        'UI/UX & NOC',
+      ]);
     }
 
     // Sub-tab switching for Tab 6 (Pengalaman, Pendidikan, Penghargaan, Riset)

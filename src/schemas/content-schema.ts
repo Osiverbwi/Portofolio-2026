@@ -53,6 +53,9 @@ export const ProfileSchema = z.object({
       footerHeadline: z.string().optional().default(''),
       footerSubline: z.string().optional().default(''),
       footerBackToTopLabel: z.string().optional().default('KE ATAS'),
+      marqueeHero: z.array(z.string()).optional(),
+      marqueeAffiliations: z.array(z.string()).optional(),
+      marqueeContact: z.array(z.string()).optional(),
     })
     .optional(),
 });
