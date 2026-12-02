@@ -846,36 +846,54 @@ const mediaSlots = [
         throw new Error('Token GitHub belum terhubung.');
       }
       const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${filePath}`;
-      let sha: string | undefined;
 
-      const getRes = await fetch(`${apiUrl}?ref=${REPO_BRANCH}`, {
-        headers: {
-          Authorization: `Bearer ${githubToken}`,
-          Accept: 'application/vnd.github+json',
-        },
-      });
-      if (getRes.ok) {
+      const fetchLatestSha = async (): Promise<string | undefined> => {
+        const getRes = await fetch(`${apiUrl}?ref=${REPO_BRANCH}&_t=${Date.now()}`, {
+          cache: 'no-store',
+          headers: {
+            Authorization: `Bearer ${githubToken}`,
+            Accept: 'application/vnd.github+json',
+          },
+        });
+        if (!getRes.ok) return undefined;
         const existing = await getRes.json();
-        sha = existing.sha;
-      }
+        return existing.sha;
+      };
 
-      const putRes = await fetch(apiUrl, {
-        method: 'PUT',
-        headers: {
-          Authorization: `Bearer ${githubToken}`,
-          Accept: 'application/vnd.github+json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          message,
-          content: base64Content,
-          branch: REPO_BRANCH,
-          ...(sha ? { sha } : {}),
-        }),
-      });
+      const sendPut = async (sha?: string) => {
+        return fetch(apiUrl, {
+          method: 'PUT',
+          cache: 'no-store',
+          headers: {
+            Authorization: `Bearer ${githubToken}`,
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message,
+            content: base64Content,
+            branch: REPO_BRANCH,
+            ...(sha ? { sha } : {}),
+          }),
+        });
+      };
+
+      let sha = await fetchLatestSha();
+      let putRes = await sendPut(sha);
+
+      // Retry once with fresh SHA if 409 conflict occurs
+      if (putRes.status === 409) {
+        sha = await fetchLatestSha();
+        putRes = await sendPut(sha);
+      }
 
       if (!putRes.ok) {
         const err = await putRes.json().catch(() => ({}));
+        if (putRes.status === 403) {
+          throw new Error(
+            'Akses ditolak (403): Pastikan token GitHub Anda memiliki izin "Contents: Read and write" khusus untuk repository Osiverbwi/Portofolio-2026.'
+          );
+        }
         throw new Error(err.message || `Gagal menyimpan ${filePath} (HTTP ${putRes.status})`);
       }
       return putRes.json();
