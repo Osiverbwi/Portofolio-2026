@@ -105,20 +105,23 @@ const totalCountLabel = padTwo(featuredProjects.length);
       </div>
     </div>
 
-    <!-- Horizontal 2-Column Editorial Showcases matching 04-projects screenshot -->
-    <div class="mt-14 space-y-20 sm:space-y-28">
+    <!-- Sticky Stacking Overlay Showcases -->
+    <div id="projects-stack" class="mt-14 space-y-12 sm:space-y-16 lg:space-y-24 pb-8">
       {
         featuredProjects.map((project, index) => {
           const gallery = getProjectGallery(project);
           const itemIndexLabel = padTwo(index + 1);
           const primaryOutcome =
             project.outcomes[0] ?? project.deliverables[0] ?? project.role;
+          const stickyTopPx = 88 + index * 14;
 
           return (
             <article
               data-project-card
+              data-project-index={index}
               data-project-category={project.category}
-              class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12"
+              style={`--sticky-top: ${stickyTopPx}px; z-index: ${index + 1};`}
+              class="project-stack-card grid grid-cols-1 items-start gap-8 rounded-3xl border border-[#263653] bg-[#060E26]/95 p-5 shadow-[0_-22px_54px_-18px_rgba(3,7,25,0.98),0_26px_64px_-24px_rgba(23,107,255,0.28)] backdrop-blur-xl transition-[transform,opacity,filter] duration-300 ease-out will-change-transform sm:p-7 lg:sticky lg:top-[var(--sticky-top)] lg:grid-cols-12 lg:gap-12 lg:p-9"
             >
               <!-- Left: Multi-Image Project Gallery with Glowing Cyan Corner Brackets & Captions -->
               <div class="lg:col-span-6" data-gallery-root={project.id} data-gallery-count={gallery.length}>
@@ -641,4 +644,67 @@ const totalCountLabel = padTwo(featuredProjects.length);
 
     startAutoSlide();
   });
+
+  // Sticky stacking overlay depth transition on scroll
+  const stackCards = Array.from(
+    document.querySelectorAll<HTMLElement>('.project-stack-card')
+  );
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const updateStackDepth = () => {
+    if (prefersReduced || window.innerWidth < 1024) {
+      stackCards.forEach((card) => {
+        card.style.transform = '';
+        card.style.opacity = '';
+        card.style.filter = '';
+      });
+      return;
+    }
+
+    const visibleCards = stackCards.filter((c) => !c.classList.contains('hidden'));
+    visibleCards.forEach((card, i) => {
+      const nextCard = visibleCards[i + 1];
+      if (!nextCard) {
+        card.style.transform = 'scale(1)';
+        card.style.opacity = '1';
+        card.style.filter = 'none';
+        return;
+      }
+
+      const cardRect = card.getBoundingClientRect();
+      const nextRect = nextCard.getBoundingClientRect();
+      const overlapStart = cardRect.bottom;
+      const overlapDistance = cardRect.height || 500;
+      const rawProgress = (overlapStart - nextRect.top) / overlapDistance;
+      const progress = Math.max(0, Math.min(1, rawProgress));
+
+      const scale = 1 - progress * 0.045;
+      const opacity = 1 - progress * 0.32;
+      const blur = progress * 1.5;
+
+      card.style.transform = `scale(${scale.toFixed(4)})`;
+      card.style.opacity = `${opacity.toFixed(3)}`;
+      card.style.filter = blur > 0.1 ? `blur(${blur.toFixed(2)}px)` : 'none';
+    });
+  };
+
+  let stackTicking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!stackTicking) {
+        window.requestAnimationFrame(() => {
+          updateStackDepth();
+          stackTicking = false;
+        });
+        stackTicking = true;
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener('resize', updateStackDepth, { passive: true });
+  projectCatBtns.forEach((btn) => {
+    btn.addEventListener('click', () => window.requestAnimationFrame(updateStackDepth));
+  });
+  updateStackDepth();
 </script>

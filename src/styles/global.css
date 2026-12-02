@@ -29,7 +29,7 @@
   body {
     background-color: #05091d;
     color: #f5f7ff;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
