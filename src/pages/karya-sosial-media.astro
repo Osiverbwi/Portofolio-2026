@@ -128,21 +128,31 @@ const firstItem = items[0];
         }
       </div>
 
-      <!-- Interactive Brand Feed Showcase Board (Matches Layout Reference Concept) -->
+      <!-- Interactive Brand Feed Showcase Board (Image-First BLUE//SHIFT Layout) -->
       {firstItem && (
         <section
           id="feed-showcase-board"
-          class="mt-8 rounded-3xl border border-[#16D9F7]/40 bg-gradient-to-b from-[#0C2B6E]/90 via-[#081A45]/95 to-[#050E26] p-4 shadow-[0_28px_72px_-20px_rgba(23,107,255,0.5)] backdrop-blur-xl sm:p-7"
+          class="mt-8 rounded-3xl border border-[#16D9F7]/35 bg-gradient-to-b from-[#07132B]/90 via-[#060E26]/95 to-[#030719] p-5 shadow-[0_28px_72px_-20px_rgba(23,107,255,0.4)] backdrop-blur-xl sm:p-7"
         >
-          <!-- Top Pills: Handle (Left) & Feed Name (Right) -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="inline-flex items-center gap-2.5 rounded-full border border-[#F5F7FF]/20 bg-[#F5F7FF] px-4 py-1.5 text-xs font-bold text-[#05091D] shadow-md">
-              <span class="inline-block h-4 w-4 rounded-full bg-gradient-to-tr from-[#176BFF] to-[#16D9F7]"></span>
-              <span id="board-handle">{firstItem.handle}</span>
+          <!-- Top Bar: Handle + Feed Label + Compact Dark-Glass Stats -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#263653]/80 pb-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <div class="inline-flex items-center gap-2 rounded-full border border-[#16D9F7]/40 bg-[#030719]/90 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#F5F7FF]">
+                <span class="inline-block h-2.5 w-2.5 rounded-full bg-[#16D9F7]"></span>
+                <span id="board-handle">{firstItem.handle}</span>
+              </div>
+              <span id="board-feed-label" class="font-mono text-xs text-[#9DAAC4]">
+                {firstItem.feedLabel}
+              </span>
             </div>
 
-            <div class="inline-flex items-center rounded-full border border-[#F5F7FF]/20 bg-[#F5F7FF] px-4 py-1.5 text-xs font-semibold text-[#05091D] shadow-md">
-              <span id="board-feed-label">{firstItem.feedLabel}</span>
+            <div id="board-stats-grid" class="flex flex-wrap items-center gap-2">
+              {firstItem.stats.map((st) => (
+                <div class="inline-flex items-center gap-1.5 rounded-full border border-[#263653] bg-[#030719]/75 px-3 py-1 font-mono text-[11px]">
+                  <span class="font-bold text-[#16D9F7]">{st.value}</span>
+                  <span class="text-[#9DAAC4]">{st.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 
@@ -161,35 +171,25 @@ const firstItem = items[0];
             </span>
           </div>
 
-          <!-- 8-Column Feed Image Grid -->
+          <!-- Larger Image-Focused 4-Column Feed Grid -->
           <div
             id="board-gallery-grid"
-            class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8"
+            class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
           >
             {firstItem.galleryImages.map((imgUrl, gIdx) => (
               <button
                 type="button"
                 data-zoom-src={imgUrl}
                 data-zoom-title={`${firstItem.title} — #${gIdx + 1}`}
-                class="group relative aspect-[4/5] overflow-hidden rounded-xl border border-[#16D9F7]/25 bg-[#030719] transition hover:-translate-y-1 hover:border-[#16D9F7] cursor-pointer"
+                class="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#263653] bg-[#030719] transition duration-300 hover:-translate-y-1 hover:border-[#16D9F7] hover:shadow-[0_16px_36px_-14px_rgba(22,217,247,0.35)] cursor-pointer"
               >
                 <img
                   src={imgUrl}
                   alt={`${firstItem.title} #${gIdx + 1}`}
                   loading="lazy"
-                  class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </button>
-            ))}
-          </div>
-
-          <!-- Bottom 3 Stat Pills (matching 20+ Post Carousel / 1 Typography Style / 1 Cohesive Visual Identity) -->
-          <div id="board-stats-grid" class="mt-5 grid gap-3 sm:grid-cols-3">
-            {firstItem.stats.map((st) => (
-              <div class="rounded-2xl border border-[#F5F7FF]/15 bg-[#F5F7FF] px-5 py-4 text-center text-[#05091D] shadow-md">
-                <p class="font-display text-2xl font-bold text-[#176BFF] sm:text-3xl">{st.value}</p>
-                <p class="mt-0.5 text-xs font-medium text-[#07132B]/80">{st.label}</p>
-              </div>
             ))}
           </div>
         </section>
@@ -328,9 +328,9 @@ const firstItem = items[0];
                 type="button"
                 data-zoom-src="${url}"
                 data-zoom-title="${item.title.replace(/"/g, '&quot;')} — #${idx + 1}"
-                class="group relative aspect-[4/5] overflow-hidden rounded-xl border border-[#16D9F7]/25 bg-[#030719] transition hover:-translate-y-1 hover:border-[#16D9F7] cursor-pointer"
+                class="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-[#263653] bg-[#030719] transition duration-300 hover:-translate-y-1 hover:border-[#16D9F7] hover:shadow-[0_16px_36px_-14px_rgba(22,217,247,0.35)] cursor-pointer"
               >
-                <img src="${url}" alt="${item.title.replace(/"/g, '&quot;')} #${idx + 1}" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <img src="${url}" alt="${item.title.replace(/"/g, '&quot;')} #${idx + 1}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </button>
             `
             )
@@ -342,9 +342,9 @@ const firstItem = items[0];
           boardStats.innerHTML = item.stats
             .map(
               (st) => `
-              <div class="rounded-2xl border border-[#F5F7FF]/15 bg-[#F5F7FF] px-5 py-4 text-center text-[#05091D] shadow-md">
-                <p class="font-display text-2xl font-bold text-[#176BFF] sm:text-3xl">${st.value}</p>
-                <p class="mt-0.5 text-xs font-medium text-[#07132B]/80">${st.label}</p>
+              <div class="inline-flex items-center gap-1.5 rounded-full border border-[#263653] bg-[#030719]/75 px-3 py-1 font-mono text-[11px]">
+                <span class="font-bold text-[#16D9F7]">${st.value}</span>
+                <span class="text-[#9DAAC4]">${st.label}</span>
               </div>
             `
             )
