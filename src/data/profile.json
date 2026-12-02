@@ -131,5 +131,8 @@
     "dribbble": "https://dribbble.com/osiverbwi",
     "portfolioSlides": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link",
     "portfolioDrive": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
+  },
+  "siteSettings": {
+    "headerBrandPrefix": "Osiverbwi"
   }
 }
