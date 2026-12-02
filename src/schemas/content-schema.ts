@@ -160,11 +160,20 @@ export const SocialMediaFrameSchema = z.object({
   image: z.string().min(1),
 });
 
+export const SocialMediaCollageItemSchema = z.object({
+  id: z.string().min(1),
+  tag: z.string().min(1),
+  title: z.string().min(1),
+  caption: z.string().optional().default(''),
+  image: z.string().min(1),
+});
+
 export const SocialMediaShowcaseSchema = z.object({
   kicker: z.string().min(1),
   headline: z.string().min(1),
   description: z.string().min(1),
   frames: z.array(SocialMediaFrameSchema).min(1),
+  collageItems: z.array(SocialMediaCollageItemSchema).optional().default([]),
 });
 
 export const ResearchItemSchema = z.object({

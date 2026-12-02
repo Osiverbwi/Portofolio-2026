@@ -43,5 +43,63 @@
       "caption": "Desain carousel, banner kampanye, dan motion graphics produk digital.",
       "image": "/images/projects/cloudpedia-ui.jpg"
     }
+  ],
+  "collageItems": [
+    {
+      "id": "col-01",
+      "tag": "TIKTOK & REELS",
+      "title": "Belajar Bersama Onilink Ep. 01",
+      "caption": "Konten edukasi semi-review produk jaringan untuk retensi audiens.",
+      "image": "/images/research/studio-workspace.jpg"
+    },
+    {
+      "id": "col-02",
+      "tag": "BRAND CAMPAIGN",
+      "title": "Rebranding @Onilinkofficial",
+      "caption": "Identitas visual baru & kemasan produk manufaktur.",
+      "image": "/images/projects/onilink-packaging.jpg"
+    },
+    {
+      "id": "col-03",
+      "tag": "AI GENERATIVE",
+      "title": "Eksplorasi Dreamina AI & 3D",
+      "caption": "Konsep visual felt art dan 3D untuk kampanye media sosial.",
+      "image": "/images/research/contact-prism.jpg"
+    },
+    {
+      "id": "col-04",
+      "tag": "LIVE STREAMING",
+      "title": "Setup Multi-Cam OBS @AgungStore.id",
+      "caption": "Siaran langsung interaktif untuk konversi penjualan marketplace.",
+      "image": "/images/projects/myinternusa-crm.jpg"
+    },
+    {
+      "id": "col-05",
+      "tag": "DIGITAL ADS",
+      "title": "Kampanye Cloudpedia Hosting",
+      "caption": "Visual promosi layanan cloud hosting & domain.",
+      "image": "/images/projects/cloudpedia-ui.jpg"
+    },
+    {
+      "id": "col-06",
+      "tag": "3D VISUAL",
+      "title": "Eksplorasi Glassmorphism 3D",
+      "caption": "Aset visual futuristik untuk header & feed kampanye.",
+      "image": "/images/profile/hero-glass-object.jpg"
+    },
+    {
+      "id": "col-07",
+      "tag": "UI/UX & WEB",
+      "title": "KedaiPay POS Showcase",
+      "caption": "Promosi visual aplikasi kasir POS & manajemen outlet.",
+      "image": "/images/projects/kedaipay-demo.png"
+    },
+    {
+      "id": "col-08",
+      "tag": "CREATIVE STUDIO",
+      "title": "Produksi Konten & Motion",
+      "caption": "Alur produksi video pendek, audio sync, dan motion graphics.",
+      "image": "/images/research/studio-workspace.jpg"
+    }
   ]
 }

@@ -1,0 +1,197 @@
+---
+import { ArrowLeft, ArrowUpRight, Sparkles, X } from '@lucide/astro';
+import MainLayout from '../layouts/MainLayout.astro';
+import { profile, socialMediaShowcase } from '../lib/content';
+
+const items =
+  socialMediaShowcase.collageItems && socialMediaShowcase.collageItems.length > 0
+    ? socialMediaShowcase.collageItems
+    : socialMediaShowcase.frames.map((f) => ({
+        id: f.id,
+        tag: f.tag,
+        title: f.title,
+        caption: f.caption,
+        image: f.image,
+      }));
+---
+
+<MainLayout
+  title={`Karya Sosial Media & Konten Kreatif — ${profile.displayName}`}
+  description={socialMediaShowcase.description}
+  fullName={profile.displayName}
+  shortTitle={profile.shortTitle}
+  email={profile.contact.email}
+  city={profile.affiliation.city}
+  province={profile.affiliation.province}
+  linkedin={profile.links.linkedin}
+  dribbble={profile.links.dribbble}
+>
+  <div class="min-h-screen bg-[#05091D] text-[#F5F7FF]">
+    <!-- Top Back Bar -->
+    <header class="sticky top-0 z-40 border-b border-[#263653]/80 bg-[#05091D]/85 px-4 py-3.5 backdrop-blur-xl sm:px-6">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+        <a
+          href="/#proyek"
+          class="inline-flex items-center gap-2 rounded-full border border-[#263653] bg-[#07132B] px-4 py-2 font-mono text-xs font-medium text-[#F5F7FF] transition hover:border-[#16D9F7] hover:text-[#16D9F7]"
+        >
+          <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
+          <span>KEMBALI KE PORTOFOLIO</span>
+        </a>
+
+        <div class="hidden sm:flex items-center gap-2 font-mono text-[11px] text-[#9DAAC4]">
+          <span class="text-[#16D9F7]">HL//{profile.fullName}</span>
+          <span>·</span>
+          <span>{items.length} KARYA KOLASE</span>
+        </div>
+
+        <a
+          href="/#kontak"
+          class="inline-flex items-center gap-1.5 rounded-full bg-[#176BFF] px-4 py-2 font-mono text-xs font-semibold text-white transition hover:bg-[#2a7bff]"
+        >
+          <span>HUBUNGI</span>
+          <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </div>
+    </header>
+
+    <!-- Full-Bleed Seamless Editorial Visual Collage Grid -->
+    <main class="mx-auto max-w-7xl px-2 pt-4 pb-12 sm:px-4">
+      <div class="grid grid-cols-2 gap-1 sm:grid-cols-3 sm:gap-1.5 lg:grid-cols-4">
+        {
+          items.map((item, idx) => (
+            <button
+              type="button"
+              data-collage-src={item.image}
+              data-collage-tag={item.tag}
+              data-collage-title={item.title}
+              data-collage-caption={item.caption || ''}
+              class="group relative aspect-[4/5] w-full overflow-hidden bg-[#07132B] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16D9F7] cursor-pointer"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                loading={idx < 8 ? 'eager' : 'lazy'}
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-gradient-to-t from-[#030719]/92 via-[#05091D]/20 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-95"
+              />
+              <span
+                aria-hidden="true"
+                class="absolute top-3 right-3 inline-flex h-6 w-6 items-center justify-center rounded-md border border-[#F5F7FF]/20 bg-[#030719]/60 font-mono text-[10px] text-[#F5F7FF]/80 backdrop-blur-sm"
+              >
+                {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+              </span>
+              <div class="absolute inset-x-0 bottom-0 p-3.5 sm:p-4">
+                <p class="font-mono text-[10px] font-medium tracking-wider text-[#16D9F7] uppercase">
+                  {item.tag}
+                </p>
+                <h2 class="mt-1 font-display text-sm font-bold leading-snug text-[#F5F7FF] sm:text-base">
+                  {item.title}
+                </h2>
+                {item.caption && (
+                  <p class="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#9DAAC4] opacity-90">
+                    {item.caption}
+                  </p>
+                )}
+              </div>
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Bottom BLUE//SHIFT Editorial Summary Banner (matching Collage Reference) -->
+      <section class="relative mt-4 overflow-hidden rounded-3xl border border-[#16D9F7]/30 bg-gradient-to-b from-[#07132B] via-[#0B2561]/70 to-[#030719] px-6 py-14 text-center shadow-[0_24px_64px_-24px_rgba(23,107,255,0.55)] sm:px-12 sm:py-16">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-56 max-w-2xl rounded-full bg-[#16D9F7]/18 blur-[100px]"
+        />
+        <div class="relative mx-auto max-w-2xl">
+          <p class="inline-flex items-center gap-1.5 font-mono text-xs tracking-widest text-[#16D9F7] uppercase">
+            <Sparkles class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{socialMediaShowcase.kicker}</span>
+          </p>
+          <h1 class="blueshift-silver-gradient mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
+            {socialMediaShowcase.headline}
+          </h1>
+          <p class="mt-4 text-sm leading-relaxed text-[#F5F7FF]/85 sm:text-base">
+            {socialMediaShowcase.description}
+          </p>
+          <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/#proyek"
+              class="inline-flex items-center gap-2 rounded-full border border-[#263653] bg-[#030719]/80 px-5 py-2.5 font-mono text-xs font-semibold text-[#F5F7FF] transition hover:border-[#16D9F7]"
+            >
+              <ArrowLeft class="h-3.5 w-3.5" aria-hidden="true" />
+              <span>KEMBALI KE PROYEK</span>
+            </a>
+            <a
+              href="/#kontak"
+              class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#176BFF] to-[#16D9F7] px-6 py-2.5 font-mono text-xs font-semibold text-[#F5F7FF] shadow-[0_0_24px_-4px_rgba(22,217,247,0.6)] transition hover:brightness-110"
+            >
+              <span>DISKUSI KOLABORASI</span>
+              <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- High-Detail Lightbox Modal -->
+  <div
+    id="collage-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Pratinjau detail karya"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#030719]/92 p-4 backdrop-blur-md"
+  >
+    <div class="blueshift-surface relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl p-4 sm:p-6">
+      <button
+        type="button"
+        id="collage-lightbox-close"
+        aria-label="Tutup pratinjau"
+        class="absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#263653] bg-[#030719]/90 text-[#F5F7FF] hover:border-[#16D9F7] cursor-pointer"
+      >
+        <X class="h-4 w-4" aria-hidden="true" />
+      </button>
+      <img id="collage-lb-img" src="" alt="" class="max-h-[70vh] w-full rounded-xl bg-[#030719] object-contain" />
+      <div class="mt-4">
+        <p id="collage-lb-tag" class="font-mono text-[11px] tracking-wider text-[#16D9F7] uppercase"></p>
+        <h3 id="collage-lb-title" class="mt-1 font-display text-xl font-bold text-[#F5F7FF]"></h3>
+        <p id="collage-lb-caption" class="mt-1 text-sm text-[#9DAAC4]"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('collage-lightbox');
+    const lbImg = document.getElementById('collage-lb-img') as HTMLImageElement | null;
+    const lbTag = document.getElementById('collage-lb-tag');
+    const lbTitle = document.getElementById('collage-lb-title');
+    const lbCaption = document.getElementById('collage-lb-caption');
+
+    document.querySelectorAll<HTMLButtonElement>('[data-collage-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (lbImg) {
+          lbImg.src = btn.dataset.collageSrc || '';
+          lbImg.alt = btn.dataset.collageTitle || '';
+        }
+        if (lbTag) lbTag.textContent = btn.dataset.collageTag || '';
+        if (lbTitle) lbTitle.textContent = btn.dataset.collageTitle || '';
+        if (lbCaption) lbCaption.textContent = btn.dataset.collageCaption || '';
+        modal?.classList.remove('hidden');
+      });
+    });
+
+    const closeModal = () => modal?.classList.add('hidden');
+    document.getElementById('collage-lightbox-close')?.addEventListener('click', closeModal);
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</MainLayout>
