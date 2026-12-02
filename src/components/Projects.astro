@@ -586,10 +586,59 @@ const totalCountLabel = padTwo(featuredProjects.length);
       }
     };
 
-    prevBtn?.addEventListener('click', () => goTo(current - 1));
-    nextBtn?.addEventListener('click', () => goTo(current + 1));
-    thumbs.forEach((thumb, idx) => {
-      thumb.addEventListener('click', () => goTo(idx));
+    prevBtn?.addEventListener('click', () => {
+      goTo(current - 1);
+      restartAutoSlide();
     });
+    nextBtn?.addEventListener('click', () => {
+      goTo(current + 1);
+      restartAutoSlide();
+    });
+    thumbs.forEach((thumb, idx) => {
+      thumb.addEventListener('click', () => {
+        goTo(idx);
+        restartAutoSlide();
+      });
+    });
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let autoSlideTimer: number | undefined;
+    let isPaused = false;
+
+    const startAutoSlide = () => {
+      if (prefersReducedMotion || isPaused) return;
+      window.clearInterval(autoSlideTimer);
+      autoSlideTimer = window.setInterval(() => {
+        goTo(current + 1);
+      }, 4500);
+    };
+
+    const stopAutoSlide = () => {
+      window.clearInterval(autoSlideTimer);
+    };
+
+    const restartAutoSlide = () => {
+      stopAutoSlide();
+      startAutoSlide();
+    };
+
+    root.addEventListener('mouseenter', () => {
+      isPaused = true;
+      stopAutoSlide();
+    });
+    root.addEventListener('mouseleave', () => {
+      isPaused = false;
+      startAutoSlide();
+    });
+    root.addEventListener('focusin', () => {
+      isPaused = true;
+      stopAutoSlide();
+    });
+    root.addEventListener('focusout', () => {
+      isPaused = false;
+      startAutoSlide();
+    });
+
+    startAutoSlide();
   });
 </script>
