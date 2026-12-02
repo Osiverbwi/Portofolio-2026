@@ -70,6 +70,36 @@
   ],
   "collageItems": [
     {
+      "id": "col-idnet-oxynet",
+      "tag": "SOCIAL MEDIA ISP",
+      "title": "Sosial Manajemen ISP (@idnet.official & Oxynet)",
+      "caption": "Koleksi desain poster promosi layanan internet fiber optik & kampanye media sosial.",
+      "image": "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_01.jpg",
+      "handle": "@idnet.official",
+      "feedLabel": "IDNET & Oxynet · Instagram Feed",
+      "galleryImages": [
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_01.jpg",
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_02.jpg",
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_03.jpg",
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_04.jpg",
+        "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_05.jpg"
+      ],
+      "stats": [
+        {
+          "value": "5+",
+          "label": "Koleksi Kolase Poster"
+        },
+        {
+          "value": "2",
+          "label": "Brand ISP (@idnet & Oxynet)"
+        },
+        {
+          "value": "1",
+          "label": "Cohesive Visual Identity"
+        }
+      ]
+    },
+    {
       "id": "col-01",
       "tag": "TIKTOK & REELS",
       "title": "Belajar Bersama Onilink Ep. 01",

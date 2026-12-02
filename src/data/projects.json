@@ -62,6 +62,57 @@
     "featured": true
   },
   {
+    "id": "sosial-manajemen-isp-idnet-oxynet",
+    "title": "Proyek Sosial Manajemen ISP (@idnet.official & Oxynet)",
+    "year": "2022–2026",
+    "category": "Social Media Management",
+    "organization": "PT Internusa Duta Makmur (IDNET) & Oxynet",
+    "role": "Social Media Designer & Content Creator",
+    "summary": "Pengelolaan konten visual media sosial, desain poster promosi paket internet fiber optik, kampanye promo bulanan, dan edukasi layanan untuk akun resmi @idnet.official dan Oxynet.",
+    "deliverables": [
+      "Desain poster promosi layanan internet & paket fiber optik (@idnet.official & Oxynet)",
+      "Konten kampanye visual, pengumuman layanan, dan materi edukasi pelanggan",
+      "Konsistensi identitas visual merek ISP di media sosial"
+    ],
+    "outcomes": [
+      "Menjaga konsistensi komunikasi visual dan daya tarik promosi layanan internet retail di kanal media sosial resmi."
+    ],
+    "links": [
+      {
+        "label": "Repositori Hasil Desain (Google Drive)",
+        "url": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_01.jpg",
+        "title": "IDNET & Oxynet — Koleksi Poster Sosial Media #01",
+        "caption": "Desain poster kampanye promosi layanan internet fiber optik @idnet.official & Oxynet."
+      },
+      {
+        "src": "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_02.jpg",
+        "title": "IDNET & Oxynet — Koleksi Poster Sosial Media #02",
+        "caption": "Konten visual penawaran paket berlangganan dan promo spesial pelanggan."
+      },
+      {
+        "src": "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_03.jpg",
+        "title": "IDNET & Oxynet — Koleksi Poster Sosial Media #03",
+        "caption": "Materi edukasi layanan, informasi teknis, dan pengumuman resmi."
+      },
+      {
+        "src": "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_04.jpg",
+        "title": "IDNET & Oxynet — Koleksi Poster Sosial Media #04",
+        "caption": "Seri desain feed Instagram dengan tata letak modern dan informatif."
+      },
+      {
+        "src": "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_05.jpg",
+        "title": "IDNET & Oxynet — Koleksi Poster Sosial Media #05",
+        "caption": "Kompilasi visual kampanye brand awareness dan aktivasi pelanggan baru."
+      }
+    ],
+    "featured": true
+  },
+  {
     "id": "my-internusa-crm-app",
     "title": "Proyek My Internusa (Web CRM & Mobile App)",
     "year": "2025–2026",
