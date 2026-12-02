@@ -161,29 +161,51 @@ const navLinks = [
     .map((a) => document.getElementById(a.dataset.navTarget || ''))
     .filter((el): el is HTMLElement => el !== null);
 
-  if (targets.length > 0 && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        const activeId = visible[0]?.target.id;
-        if (!activeId) return;
-        desktopLinks.forEach((link) => {
-          const isMatch = link.dataset.navTarget === activeId;
-          link.classList.toggle('border-[#16D9F7]/70', isMatch);
-          link.classList.toggle('bg-[#176BFF]/25', isMatch);
-          link.classList.toggle('text-[#F5F7FF]', isMatch);
-          link.classList.toggle(
-            'shadow-[0_0_20px_rgba(22,217,247,0.35)]',
-            isMatch
-          );
-          link.classList.toggle('border-transparent', !isMatch);
-          link.classList.toggle('text-[#9DAAC4]', !isMatch);
-        });
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35] }
-    );
-    targets.forEach((sec) => observer.observe(sec));
+  const setActiveNav = (activeId: string) => {
+    desktopLinks.forEach((link) => {
+      const isMatch = link.dataset.navTarget === activeId;
+      link.classList.toggle('border-[#16D9F7]/70', isMatch);
+      link.classList.toggle('bg-[#176BFF]/25', isMatch);
+      link.classList.toggle('text-[#F5F7FF]', isMatch);
+      link.classList.toggle('shadow-[0_0_20px_rgba(22,217,247,0.35)]', isMatch);
+      link.classList.toggle('border-transparent', !isMatch);
+      link.classList.toggle('text-[#9DAAC4]', !isMatch);
+    });
+  };
+
+  if (targets.length > 0) {
+    let navTicking = false;
+
+    const updateActiveNavOnScroll = () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+      if (nearBottom) {
+        setActiveNav(targets[targets.length - 1].id);
+        return;
+      }
+
+      const triggerY = Math.min(220, window.innerHeight * 0.32);
+      let currentId = targets[0].id;
+      for (const sec of targets) {
+        if (sec.getBoundingClientRect().top <= triggerY) {
+          currentId = sec.id;
+        }
+      }
+      setActiveNav(currentId);
+    };
+
+    const scheduleNavUpdate = () => {
+      if (navTicking) return;
+      navTicking = true;
+      window.requestAnimationFrame(() => {
+        updateActiveNavOnScroll();
+        navTicking = false;
+      });
+    };
+
+    window.addEventListener('scroll', scheduleNavUpdate, { passive: true });
+    window.addEventListener('resize', scheduleNavUpdate, { passive: true });
+    window.addEventListener('hashchange', scheduleNavUpdate);
+    updateActiveNavOnScroll();
   }
 </script>
