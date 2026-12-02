@@ -208,6 +208,21 @@
   animation-play-state: paused;
 }
 
+.blueshift-marquee-slow-track {
+  display: flex;
+  width: max-content;
+  animation: blueshift-marquee-scroll 48s linear infinite;
+}
+
+.blueshift-marquee:hover .blueshift-marquee-slow-track {
+  animation-play-state: paused;
+}
+
+.social-loop-mask {
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
 /* Subtle floating decorative motion */
 @keyframes blueshift-float {
   0%, 100% {

@@ -19,6 +19,7 @@ import {
   projects,
   repoShowcases,
   researchList,
+  socialMediaShowcase,
   teachingData,
 } from '../lib/content';
 
@@ -46,7 +47,7 @@ const archiveFolders = buildArchiveFolders();
       projectCount={projects.length}
     />
     <Research folders={archiveFolders} researchList={researchList} />
-    <Projects projects={projects} repos={repoShowcases} />
+    <Projects projects={projects} repos={repoShowcases} socialMedia={socialMediaShowcase} />
     <Awards
       expertiseData={expertiseData}
       awards={awards}

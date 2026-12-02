@@ -151,6 +151,22 @@ export const RepoShowcaseItemSchema = z.object({
 
 export const RepoShowcaseListSchema = z.array(RepoShowcaseItemSchema);
 
+export const SocialMediaFrameSchema = z.object({
+  id: z.string().min(1),
+  number: z.string().min(1),
+  tag: z.string().min(1),
+  title: z.string().min(1),
+  caption: z.string().min(1),
+  image: z.string().min(1),
+});
+
+export const SocialMediaShowcaseSchema = z.object({
+  kicker: z.string().min(1),
+  headline: z.string().min(1),
+  description: z.string().min(1),
+  frames: z.array(SocialMediaFrameSchema).min(1),
+});
+
 export const ResearchItemSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -259,6 +275,7 @@ export type EducationData = z.infer<typeof EducationDataSchema>;
 export type CertificationItem = z.infer<typeof CertificationItemSchema>;
 export type ProjectItem = z.infer<typeof ProjectItemSchema>;
 export type RepoShowcaseItem = z.infer<typeof RepoShowcaseItemSchema>;
+export type SocialMediaShowcase = z.infer<typeof SocialMediaShowcaseSchema>;
 export type ResearchItem = z.infer<typeof ResearchItemSchema>;
 export type AwardItem = z.infer<typeof AwardItemSchema>;
 export type PublicationItem = z.infer<typeof PublicationItemSchema>;

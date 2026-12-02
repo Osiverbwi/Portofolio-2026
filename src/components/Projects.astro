@@ -1,13 +1,14 @@
 ---
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Code2, ExternalLink, Globe, X } from '@lucide/astro';
-import type { ProjectItem, RepoShowcaseItem } from '../schemas/content-schema';
+import type { ProjectItem, RepoShowcaseItem, SocialMediaShowcase } from '../schemas/content-schema';
 
 interface Props {
   projects: ProjectItem[];
   repos?: RepoShowcaseItem[];
+  socialMedia?: SocialMediaShowcase;
 }
 
-const { projects, repos = [] } = Astro.props;
+const { projects, repos = [], socialMedia } = Astro.props;
 const featuredRepos = repos.filter((r) => r.featured);
 const featuredProjects = projects.filter((p) => p.featured);
 const categories = [
@@ -418,6 +419,79 @@ const totalCountLabel = padTwo(featuredProjects.length);
       </div>
     )}
 
+    <!-- Social Media Management & Content Creator: 5-Frame Slow Looping Slide Overlay -->
+    {socialMedia && socialMedia.frames.length > 0 && (
+      <div class="mt-20 border-t border-dashed border-[#263653] pt-16">
+        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <!-- Left Editorial Intro -->
+          <div class="lg:col-span-4">
+            <p data-motion="subheading" class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+              — {socialMedia.kicker}
+            </p>
+            <h3 data-motion="heading" class="blueshift-silver-gradient mt-3 font-display text-3xl font-bold leading-[1.02] tracking-[-0.03em] sm:text-4xl">
+              {socialMedia.headline}
+            </h3>
+            <p data-motion="text" class="mt-4 text-sm leading-relaxed text-[#9DAAC4]">
+              {socialMedia.description}
+            </p>
+            <p class="mt-4 font-mono text-[11px] text-[#16D9F7]/85">
+              5 FRAME LOOPING · KLIK GAMBAR UNTUK DETAIL
+            </p>
+          </div>
+
+          <!-- Right Slow Continuous 5-Frame Looping Overlay Track -->
+          <div class="lg:col-span-8">
+            <div class="blueshift-marquee social-loop-mask overflow-hidden py-3">
+              <div class="blueshift-marquee-slow-track items-stretch gap-5">
+                {[...socialMedia.frames, ...socialMedia.frames].map((frame) => (
+                  <button
+                    type="button"
+                    data-social-zoom-src={frame.image}
+                    data-social-zoom-title={frame.title}
+                    data-social-zoom-tag={frame.tag}
+                    data-social-zoom-caption={frame.caption}
+                    class="group relative h-[320px] w-[265px] shrink-0 overflow-hidden rounded-3xl border border-[#263653] bg-[#07132B] text-left shadow-[0_24px_50px_-20px_rgba(3,7,25,0.95)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#16D9F7]/70 hover:shadow-[0_24px_54px_-16px_rgba(22,217,247,0.35)] cursor-pointer sm:h-[340px] sm:w-[290px]"
+                  >
+                    <img
+                      src={frame.image}
+                      alt={frame.title}
+                      loading="lazy"
+                      class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <!-- Dark & Blue/Cyan Editorial Gradient Overlay -->
+                    <div
+                      aria-hidden="true"
+                      class="absolute inset-0 bg-gradient-to-t from-[#030719]/95 via-[#07132B]/55 to-[#176BFF]/20"
+                    />
+                    <!-- Oversized Subtle Frame Number -->
+                    <span
+                      aria-hidden="true"
+                      class="pointer-events-none absolute top-2 right-4 font-display text-7xl font-bold leading-none tracking-tighter text-[#F5F7FF]/15 select-none"
+                    >
+                      {frame.number}
+                    </span>
+
+                    <!-- Bottom Text Overlay -->
+                    <div class="relative z-10 flex h-full flex-col justify-end p-5">
+                      <span class="font-mono text-[10px] font-medium tracking-wider text-[#16D9F7] uppercase">
+                        {frame.tag}
+                      </span>
+                      <h4 class="mt-1.5 font-display text-lg font-bold leading-tight text-[#F5F7FF]">
+                        {frame.title}
+                      </h4>
+                      <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#9DAAC4]">
+                        {frame.caption}
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
     <!-- Contrasting NEXT CONTRIBUTION Panel between Projects & Kepakaran -->
     <div data-motion="media" class="mt-20 overflow-hidden rounded-3xl border border-[#16D9F7]/35 bg-gradient-to-r from-[#07132B] via-[#05091D] to-[#07132B] p-6 shadow-[0_24px_64px_-24px_rgba(23,107,255,0.5)] sm:p-10">
       <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
@@ -583,6 +657,32 @@ const totalCountLabel = padTwo(featuredProjects.length);
   }
 
   <div aria-hidden="true" class="blueshift-divider mt-20 sm:mt-24" />
+
+  <!-- Social Media High-Detail Image Lightbox Modal -->
+  <div
+    id="social-lightbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Detail gambar karya media sosial"
+    class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-[#030719]/90 p-4 backdrop-blur-md"
+  >
+    <div class="blueshift-surface relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl p-4 sm:p-6">
+      <button
+        type="button"
+        id="social-lightbox-close"
+        aria-label="Tutup pratinjau gambar"
+        class="absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#263653] bg-[#030719]/90 text-[#F5F7FF] hover:border-[#16D9F7] cursor-pointer"
+      >
+        <X class="h-4 w-4" aria-hidden="true" />
+      </button>
+      <img id="social-lightbox-img" src="" alt="" class="max-h-[65vh] w-full rounded-xl object-contain bg-[#030719]" />
+      <div class="mt-4">
+        <p id="social-lightbox-tag" class="font-mono text-[11px] tracking-wider text-[#16D9F7] uppercase"></p>
+        <h4 id="social-lightbox-title" class="mt-1 font-display text-xl font-bold text-[#F5F7FF]"></h4>
+        <p id="social-lightbox-caption" class="mt-1 text-sm text-[#9DAAC4]"></p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <script>
@@ -644,7 +744,35 @@ const totalCountLabel = padTwo(featuredProjects.length);
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeAllModals();
+      document.getElementById('social-lightbox-modal')?.classList.add('hidden');
     }
+  });
+
+  // Social Media Lightbox Modal
+  const smModal = document.getElementById('social-lightbox-modal');
+  const smImg = document.getElementById('social-lightbox-img') as HTMLImageElement | null;
+  const smTag = document.getElementById('social-lightbox-tag');
+  const smTitle = document.getElementById('social-lightbox-title');
+  const smCaption = document.getElementById('social-lightbox-caption');
+
+  document.querySelectorAll<HTMLButtonElement>('[data-social-zoom-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (smImg) {
+        smImg.src = btn.dataset.socialZoomSrc || '';
+        smImg.alt = btn.dataset.socialZoomTitle || '';
+      }
+      if (smTag) smTag.textContent = btn.dataset.socialZoomTag || '';
+      if (smTitle) smTitle.textContent = btn.dataset.socialZoomTitle || '';
+      if (smCaption) smCaption.textContent = btn.dataset.socialZoomCaption || '';
+      smModal?.classList.remove('hidden');
+    });
+  });
+
+  document.getElementById('social-lightbox-close')?.addEventListener('click', () => {
+    smModal?.classList.add('hidden');
+  });
+  smModal?.addEventListener('click', (e) => {
+    if (e.target === smModal) smModal.classList.add('hidden');
   });
 
   // Multi-image project gallery carousel

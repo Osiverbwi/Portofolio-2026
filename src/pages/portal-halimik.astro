@@ -9,12 +9,14 @@ import {
   projects,
   repoShowcases,
   researchList,
+  socialMediaShowcase,
 } from '../lib/content';
 
 const initialPayload = {
   profile,
   projects,
   repoShowcases,
+  socialMediaShowcase,
   experiences,
   educationData,
   awards,
@@ -233,6 +235,9 @@ const mediaSlots = [
           <button type="button" data-tab="repos" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
             Repo &amp; Demo Live
           </button>
+          <button type="button" data-tab="social" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
+            Sosial Media (5 Frame)
+          </button>
           <button type="button" data-tab="profile" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
             Profil &amp; Kontak
           </button>
@@ -263,6 +268,10 @@ const mediaSlots = [
                   Ukuran PDF: Maks 10 MB
                 </span>
               </div>
+              <label class="mt-3 inline-flex items-center gap-2 rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 cursor-pointer">
+                <input id="allow-large-images" type="checkbox" class="accent-[#16D9F7]" />
+                <span>Pengecualian Detail Tinggi: Izinkan upload foto besar hingga <strong>15 MB</strong> (agar detail karya terlihat tajam)</span>
+              </label>
             </div>
             <div class="flex items-center gap-2">
               <label class="cursor-pointer rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] transition hover:bg-[#16D9F7]/20">
@@ -417,6 +426,42 @@ const mediaSlots = [
           </div>
 
           <div id="repos-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB: SOCIAL MEDIA 5-FRAME LOOPING SHOWCASE -->
+        <section id="tab-social" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
+            <div>
+              <h2 class="text-lg font-bold">Editor Sosial Media &amp; Content Creator (5 Frame Looping)</h2>
+              <p class="text-xs text-[#9DAAC4]">
+                Atur 5 frame gambar yang bergeser otomatis secara lambat &amp; terus-menerus. Spek ideal: 600×750 px (Portrait/4:5), Maks 5 MB (atau 15 MB jika mode Detail Tinggi aktif).
+              </p>
+            </div>
+            <button
+              type="button"
+              data-save-target="social"
+              class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer"
+            >
+              Simpan &amp; Publish Sosial Media
+            </button>
+          </div>
+
+          <div class="grid gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Kicker Seksi</label>
+              <input id="sm-kicker" type="text" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Judul Besar</label>
+              <input id="sm-headline" type="text" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Deskripsi Singkat</label>
+              <textarea id="sm-description" rows="2" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm"></textarea>
+            </div>
+          </div>
+
+          <div id="social-frames-list" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
         </section>
 
         <!-- TAB 4: PROFILE & CONTACT -->
@@ -806,10 +851,27 @@ const mediaSlots = [
       featured: boolean;
     }
 
+    interface SocialMediaFrame {
+      id: string;
+      number: string;
+      tag: string;
+      title: string;
+      caption: string;
+      image: string;
+    }
+
+    interface SocialMediaShowcase {
+      kicker: string;
+      headline: string;
+      description: string;
+      frames: SocialMediaFrame[];
+    }
+
     interface InitialPayload {
       profile: ProfileData;
       projects: ProjectItem[];
       repoShowcases: RepoShowcaseItem[];
+      socialMediaShowcase: SocialMediaShowcase;
       experiences: ExperienceItem[];
       educationData: EducationData;
       awards: AwardItem[];
@@ -1022,20 +1084,22 @@ const mediaSlots = [
     function validateUploadFile(file: File, allowPdf = false): string | null {
       const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
       const isImage = file.type.startsWith('image/');
+      const allowLarge = (document.getElementById('allow-large-images') as HTMLInputElement | null)?.checked ?? false;
       if (allowPdf && !isPdf && !isImage) {
         return 'Format file tidak didukung. Gunakan JPG, PNG, WebP, atau PDF.';
       }
       if (!allowPdf && !isImage) {
         return 'Format gambar tidak didukung. Gunakan JPG, PNG, atau WebP.';
       }
-      const maxBytes = isPdf ? 10 * 1024 * 1024 : 5 * 1024 * 1024;
+      const maxImageMb = allowLarge ? 15 : 5;
+      const maxBytes = isPdf ? 10 * 1024 * 1024 : maxImageMb * 1024 * 1024;
       const minBytes = 2 * 1024;
       if (file.size < minBytes) {
         return 'Ukuran file terlalu kecil (< 2 KB) atau file rusak.';
       }
       if (file.size > maxBytes) {
-        const maxMb = isPdf ? 10 : 5;
-        return `Ukuran file terlalu besar (${(file.size / 1024 / 1024).toFixed(1)} MB). Maksimal ${maxMb} MB agar tampil lancar tanpa error.`;
+        const maxMb = isPdf ? 10 : maxImageMb;
+        return `Ukuran file terlalu besar (${(file.size / 1024 / 1024).toFixed(1)} MB). Maksimal ${maxMb} MB${!isPdf && !allowLarge ? ' (aktifkan Mode Detail Tinggi di Tab Foto & CV untuk foto hingga 15 MB)' : ''}.`;
       }
       return null;
     }
@@ -1099,6 +1163,12 @@ const mediaSlots = [
     newCustomImgInput?.addEventListener('change', async () => {
       const file = newCustomImgInput.files?.[0];
       if (!file) return;
+      const errMsg = validateUploadFile(file, false);
+      if (errMsg) {
+        showStatus(errMsg, 'error');
+        newCustomImgInput.value = '';
+        return;
+      }
       const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
       const targetPath = `public/images/projects/${safeName}`;
       if (localOnlyMode) {
@@ -1354,6 +1424,12 @@ const mediaSlots = [
           const gIdx = Number(input.dataset.galIdx);
           const gal = state.projects[pIdx].gallery?.[gIdx];
           if (!file || !gal) return;
+          const errMsg = validateUploadFile(file, false);
+          if (errMsg) {
+            showStatus(errMsg, 'error');
+            input.value = '';
+            return;
+          }
 
           const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
           const repoPath = `public/images/projects/${safeName}`;
@@ -1749,6 +1825,12 @@ const mediaSlots = [
           const file = input.files?.[0];
           const idx = Number(input.dataset.idx);
           if (!file) return;
+          const errMsg = validateUploadFile(file, true);
+          if (errMsg) {
+            showStatus(errMsg, 'error');
+            input.value = '';
+            return;
+          }
           const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
           const repoPath = `public/documents/${safeName}`;
           const publicUrl = `${window.location.origin}/documents/${safeName}`;
@@ -1977,9 +2059,97 @@ const mediaSlots = [
           await saveJsonTarget('src/data/research.json', state.researchList);
         } else if (target === 'repos') {
           await saveJsonTarget('src/data/repos.json', state.repoShowcases);
+        } else if (target === 'social') {
+          await saveJsonTarget('src/data/social-media.json', state.socialMediaShowcase);
         }
       });
     });
+
+    // Visual Social Media (5 Frame Looping) Renderer
+    function renderSocialMediaEditor() {
+      const sm = state.socialMediaShowcase;
+      if (!sm) return;
+      const kickerEl = document.getElementById('sm-kicker') as HTMLInputElement | null;
+      const headlineEl = document.getElementById('sm-headline') as HTMLInputElement | null;
+      const descEl = document.getElementById('sm-description') as HTMLTextAreaElement | null;
+      if (kickerEl) {
+        kickerEl.value = sm.kicker || '';
+        kickerEl.oninput = () => (sm.kicker = kickerEl.value);
+      }
+      if (headlineEl) {
+        headlineEl.value = sm.headline || '';
+        headlineEl.oninput = () => (sm.headline = headlineEl.value);
+      }
+      if (descEl) {
+        descEl.value = sm.description || '';
+        descEl.oninput = () => (sm.description = descEl.value);
+      }
+
+      const container = document.getElementById('social-frames-list')!;
+      container.innerHTML = '';
+      (sm.frames || []).forEach((frame, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-4 space-y-3';
+        card.innerHTML = `
+          <div class="aspect-[4/5] max-h-[190px] w-full overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
+            <img src="${escapeHtml(frame.image)}" alt="${escapeHtml(frame.title)}" class="h-full w-full object-cover" />
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-[#16D9F7]">FRAME #${escapeHtml(frame.number)}</span>
+            <label class="cursor-pointer rounded-lg border border-[#16D9F7]/40 bg-[#16D9F7]/10 px-2.5 py-1 text-[11px] font-medium text-[#16D9F7] hover:bg-[#16D9F7]/20">
+              Upload Gambar
+              <input type="file" accept="image/*" class="hidden social-upload-input" data-idx="${idx}" />
+            </label>
+          </div>
+          <input type="text" placeholder="Path gambar (/images/...)" data-sm-field="image" data-idx="${idx}" value="${escapeHtml(frame.image)}" class="w-full rounded-lg border border-[#263653] bg-[#030719] px-2.5 py-1.5 font-mono text-[11px]" />
+          <input type="text" placeholder="Tag (mis. TIKTOK & REELS)" data-sm-field="tag" data-idx="${idx}" value="${escapeHtml(frame.tag)}" class="w-full rounded-lg border border-[#263653] bg-[#030719] px-2.5 py-1.5 font-mono text-xs text-[#16D9F7]" />
+          <input type="text" placeholder="Judul Frame" data-sm-field="title" data-idx="${idx}" value="${escapeHtml(frame.title)}" class="w-full rounded-lg border border-[#263653] bg-[#030719] px-2.5 py-1.5 text-sm font-semibold" />
+          <textarea rows="2" placeholder="Keterangan singkat..." data-sm-field="caption" data-idx="${idx}" class="w-full rounded-lg border border-[#263653] bg-[#030719] px-2.5 py-1.5 text-xs text-[#9DAAC4]">${escapeHtml(frame.caption)}</textarea>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-sm-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.smField as keyof SocialMediaFrame;
+          if (sm.frames[idx] && field) sm.frames[idx][field] = el.value;
+        });
+      });
+
+      container.querySelectorAll<HTMLInputElement>('.social-upload-input').forEach((input) => {
+        input.addEventListener('change', async () => {
+          const file = input.files?.[0];
+          const idx = Number(input.dataset.idx);
+          if (!file || !sm.frames[idx]) return;
+          const errMsg = validateUploadFile(file, false);
+          if (errMsg) {
+            showStatus(errMsg, 'error');
+            input.value = '';
+            return;
+          }
+          const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
+          const repoPath = `public/images/projects/${safeName}`;
+          const publicUrl = `/images/projects/${safeName}`;
+          if (localOnlyMode) {
+            sm.frames[idx].image = publicUrl;
+            renderSocialMediaEditor();
+            showStatus(`Mode Lokal: Simpan file ke <code>${repoPath}</code>.`, 'info');
+            return;
+          }
+          try {
+            showStatus(`Mengunggah gambar ${safeName}...`, 'info');
+            const b64 = arrayBufferToBase64(await file.arrayBuffer());
+            await commitFileToGitHub(repoPath, b64, `chore(media): upload social frame ${safeName}`);
+            sm.frames[idx].image = publicUrl;
+            renderSocialMediaEditor();
+            showStatus(`Gambar diunggah! Klik <strong>Simpan &amp; Publish Sosial Media</strong>.`, 'success');
+          } catch (err) {
+            showStatus((err as Error).message, 'error');
+          }
+        });
+      });
+    }
 
     // Visual Repo & Demo Live Renderer
     function renderReposList() {
@@ -2069,6 +2239,12 @@ const mediaSlots = [
           const file = input.files?.[0];
           const idx = Number(input.dataset.idx);
           if (!file) return;
+          const errMsg = validateUploadFile(file, true);
+          if (errMsg) {
+            showStatus(errMsg, 'error');
+            input.value = '';
+            return;
+          }
           const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
           const repoPath = `public/images/projects/${safeName}`;
           const publicUrl = `/images/projects/${safeName}`;
@@ -2121,6 +2297,7 @@ const mediaSlots = [
       renderSkills();
       renderProjects();
       renderReposList();
+      renderSocialMediaEditor();
       renderProfileForm();
       renderHeaderFooterForm();
       renderExperienceList();

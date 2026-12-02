@@ -1,0 +1,47 @@
+{
+  "kicker": "04C // SOCIAL MEDIA MANAGEMENT & CONTENT CREATOR",
+  "headline": "KONTEN KREATIF & KAMPANYE DIGITAL",
+  "description": "Produksi serial video pendek edukasi, manajemen akun brand, strategi retensi audiens, dan eksplorasi visual AI generatif.",
+  "frames": [
+    {
+      "id": "sm-01",
+      "number": "01",
+      "tag": "TIKTOK & REELS · EDUKASI",
+      "title": "BELAJAR BERSAMA ONILINK",
+      "caption": "Serial video pendek semi-review untuk menjaga retensi audiens & konversi organik.",
+      "image": "/images/research/studio-workspace.jpg"
+    },
+    {
+      "id": "sm-02",
+      "number": "02",
+      "tag": "BRAND CAMPAIGN · VISUAL",
+      "title": "REBRANDING @ONILINKOFFICIAL",
+      "caption": "Perumusan slogan kampanye, feed visual, dan materi promosi lintas kanal.",
+      "image": "/images/projects/onilink-packaging.jpg"
+    },
+    {
+      "id": "sm-03",
+      "number": "03",
+      "tag": "AI GENERATIVE · DREAMINA",
+      "title": "EKSPLORASI FELT ART & 3D",
+      "caption": "Integrasi AI generatif Dreamina & TTS untuk visual storytelling kampanye.",
+      "image": "/images/research/contact-prism.jpg"
+    },
+    {
+      "id": "sm-04",
+      "number": "04",
+      "tag": "E-COMMERCE · LIVE OBS",
+      "title": "LIVE STREAMING MULTI-CAM",
+      "caption": "Host live marketing & siaran multi-kamera OBS untuk @AgungStore.id.",
+      "image": "/images/projects/myinternusa-crm.jpg"
+    },
+    {
+      "id": "sm-05",
+      "number": "05",
+      "tag": "DIGITAL ADS · DISPLAY",
+      "title": "KONTEN PROMOSI ISP & CLOUD",
+      "caption": "Desain carousel, banner kampanye, dan motion graphics produk digital.",
+      "image": "/images/projects/cloudpedia-ui.jpg"
+    }
+  ]
+}
