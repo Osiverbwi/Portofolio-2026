@@ -85,6 +85,11 @@
     ],
     "gallery": [
       {
+        "src": "/images/projects/1796229317559-portofolio-desain-id.net-modern.png",
+        "title": "IDNET & Oxynet — Koleksi Poster Sosial Media",
+        "caption": "Keterangan sinDesain poster kampanye promosi layanan internet fiber optik @idnet.official & Oxynet.gkat mengenai hasil gambar proyek ini."
+      },
+      {
         "src": "/images/projects/Sosial Media Managemen/IDNET_Social_Poster_Collage_01.jpg",
         "title": "IDNET & Oxynet — Koleksi Poster Sosial Media #01",
         "caption": "Desain poster kampanye promosi layanan internet fiber optik @idnet.official & Oxynet."
@@ -235,6 +240,7 @@
       "Menjaga ketepatan SLA pemrosesan pesanan, stabilitas rating toko, serta meningkatkan interaksi penonton dan penjualan langsung."
     ],
     "links": [],
+    "gallery": [],
     "featured": false
   },
   {
@@ -259,6 +265,7 @@
         "url": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
       }
     ],
+    "gallery": [],
     "featured": false
   },
   {
@@ -308,6 +315,7 @@
         "url": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
       }
     ],
+    "gallery": [],
     "featured": false
   }
 ]
