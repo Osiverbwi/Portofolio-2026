@@ -1371,8 +1371,12 @@ const mediaSlots = [
             <div class="space-y-3">
               ${(proj.gallery || [])
                 .map(
-                  (g, gIdx) => `
-                  <div class="grid gap-2.5 rounded-xl border border-[#263653]/80 bg-[#07132B]/70 p-3 sm:grid-cols-12 items-start">
+                  (g, gIdx, arr) => `
+                  <div
+                    draggable="true"
+                    data-gal-drag="${idx}:${gIdx}"
+                    class="gal-drag-card grid gap-2.5 rounded-xl border border-[#263653]/80 bg-[#07132B]/70 p-3 sm:grid-cols-12 items-start transition-colors cursor-grab active:cursor-grabbing"
+                  >
                     <div class="sm:col-span-3 space-y-1.5">
                       <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.title)}" class="aspect-video w-full rounded-lg border border-[#263653] object-cover bg-[#030719]" />
                       <label class="block cursor-pointer rounded-lg border border-[#263653] bg-[#030719] px-2 py-1 text-center text-[11px] text-[#9DAAC4] hover:border-[#16D9F7] hover:text-white">
@@ -1381,9 +1385,16 @@ const mediaSlots = [
                       </label>
                     </div>
                     <div class="sm:col-span-9 space-y-2">
-                      <div class="flex items-center justify-between gap-2">
-                        <span class="font-mono text-[11px] text-[#9DAAC4]">Gambar #${gIdx + 1}</span>
-                        <button type="button" data-del-gallery="${idx}:${gIdx}" class="text-[11px] text-red-400 hover:text-red-300 cursor-pointer">Hapus Gambar</button>
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#16D9F7]">
+                          <span aria-hidden="true" class="text-[#9DAAC4]">⠿</span>
+                          Gambar #${gIdx + 1} <span class="text-[10px] text-[#9DAAC4]">(geser atau pakai panah)</span>
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                          <button type="button" data-move-gallery="${idx}:${gIdx}:-1" ${gIdx === 0 ? 'disabled' : ''} class="rounded border border-[#263653] bg-[#030719] px-2 py-0.5 text-[11px] text-[#F5F7FF] hover:border-[#16D9F7] disabled:opacity-35 cursor-pointer" title="Geser naik">↑</button>
+                          <button type="button" data-move-gallery="${idx}:${gIdx}:1" ${gIdx === arr.length - 1 ? 'disabled' : ''} class="rounded border border-[#263653] bg-[#030719] px-2 py-0.5 text-[11px] text-[#F5F7FF] hover:border-[#16D9F7] disabled:opacity-35 cursor-pointer" title="Geser turun">↓</button>
+                          <button type="button" data-del-gallery="${idx}:${gIdx}" class="ml-1 text-[11px] text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+                        </div>
                       </div>
                       <input type="text" placeholder="/images/projects/nama-gambar.jpg" data-gal-field="src" data-proj-idx="${idx}" data-gal-idx="${gIdx}" value="${escapeHtml(g.src)}" class="w-full rounded-lg border border-[#263653] bg-[#030719] px-2.5 py-1.5 font-mono text-xs" />
                       <input type="text" placeholder="Nama / Judul Gambar" data-gal-field="title" data-proj-idx="${idx}" data-gal-idx="${gIdx}" value="${escapeHtml(g.title)}" class="w-full rounded-lg border border-[#263653] bg-[#030719] px-2.5 py-1.5 text-xs font-medium" />
@@ -1450,6 +1461,54 @@ const mediaSlots = [
         btn.addEventListener('click', () => {
           const [pIdx, gIdx] = (btn.dataset.delGallery || '').split(':').map(Number);
           state.projects[pIdx].gallery?.splice(gIdx, 1);
+          renderProjects();
+        });
+      });
+
+      container.querySelectorAll<HTMLButtonElement>('[data-move-gallery]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [pIdx, gIdx, delta] = (btn.dataset.moveGallery || '').split(':').map(Number);
+          const gal = state.projects[pIdx].gallery;
+          if (!gal) return;
+          const targetIdx = gIdx + delta;
+          if (targetIdx < 0 || targetIdx >= gal.length) return;
+          const [moved] = gal.splice(gIdx, 1);
+          gal.splice(targetIdx, 0, moved);
+          renderProjects();
+        });
+      });
+
+      let dragSource: { pIdx: number; gIdx: number } | null = null;
+      container.querySelectorAll<HTMLElement>('[data-gal-drag]').forEach((card) => {
+        card.addEventListener('dragstart', (e) => {
+          const [pIdx, gIdx] = (card.dataset.galDrag || '').split(':').map(Number);
+          dragSource = { pIdx, gIdx };
+          card.classList.add('opacity-60');
+          if (e.dataTransfer) e.dataTransfer.effectAllowed = 'move';
+        });
+        card.addEventListener('dragend', () => {
+          dragSource = null;
+          card.classList.remove('opacity-60', 'border-[#16D9F7]');
+        });
+        card.addEventListener('dragover', (e) => {
+          const [pIdx] = (card.dataset.galDrag || '').split(':').map(Number);
+          if (!dragSource || dragSource.pIdx !== pIdx) return;
+          e.preventDefault();
+          card.classList.add('border-[#16D9F7]');
+        });
+        card.addEventListener('dragleave', () => {
+          card.classList.remove('border-[#16D9F7]');
+        });
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('border-[#16D9F7]');
+          const [pIdx, targetIdx] = (card.dataset.galDrag || '').split(':').map(Number);
+          if (!dragSource || dragSource.pIdx !== pIdx || dragSource.gIdx === targetIdx) return;
+          const gal = state.projects[pIdx].gallery;
+          if (!gal) return;
+          const [moved] = gal.splice(dragSource.gIdx, 1);
+          gal.splice(targetIdx, 0, moved);
+          dragSource = null;
           renderProjects();
         });
       });
