@@ -133,6 +133,12 @@
     "portfolioDrive": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
   },
   "siteSettings": {
-    "headerBrandPrefix": "Osiverbwi"
+    "headerBrandPrefix": "Osiverbwi",
+    "headerBrandName": "",
+    "headerCityLabel": "",
+    "headerStatusText": "SIAP KOLABORASI",
+    "footerHeadline": "HALIMIK | Osiverbwi",
+    "footerSubline": "",
+    "footerBackToTopLabel": "KE ATAS"
   }
 }
