@@ -117,6 +117,21 @@ const personSchema = {
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
 
+      // Trigger scoped cinematic hero & header entrance once per visit
+      const triggerHeroEntrance = () => {
+        if (prefersReducedMotion) {
+          document.documentElement.classList.add('is-cine-ready');
+          return;
+        }
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            document.documentElement.classList.add('is-cine-ready');
+          });
+        });
+      };
+      triggerHeroEntrance();
+      document.addEventListener('astro:page-load', triggerHeroEntrance);
+
       // Reusable scroll-triggered & hero entrance motion observer
       const heroMotionEls = motionEls.filter((el) => el.hasAttribute('data-motion-hero'));
       const scrollMotionEls = motionEls.filter((el) => !el.hasAttribute('data-motion-hero'));

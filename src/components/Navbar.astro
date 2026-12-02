@@ -23,7 +23,7 @@ const navLinks = [
     <!-- Left Brand Mark + Abbreviated Name -->
     <a
       href="#beranda"
-      class="inline-flex items-center gap-2.5 rounded-sm font-display text-sm font-bold tracking-[-0.02em] text-[#F5F7FF] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16D9F7] sm:text-base"
+      class="hero-cine-header cine-d-0 inline-flex items-center gap-2.5 rounded-sm font-display text-sm font-bold tracking-[-0.02em] text-[#F5F7FF] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16D9F7] sm:text-base"
     >
       <svg
         viewBox="0 0 24 24"
@@ -41,7 +41,7 @@ const navLinks = [
     <!-- Center Floating Dark Glass Capsule Navigation -->
     <nav
       aria-label="Navigasi utama"
-      class="hidden lg:flex items-center gap-1 rounded-full border border-[#263653] bg-[#07132B]/80 px-2 py-1.5 shadow-[0_14px_34px_-12px_rgba(23,107,255,0.45)] backdrop-blur-xl"
+      class="hero-cine-header cine-d-80 hidden lg:flex items-center gap-1 rounded-full border border-[#263653] bg-[#07132B]/80 px-2 py-1.5 shadow-[0_14px_34px_-12px_rgba(23,107,255,0.45)] backdrop-blur-xl"
     >
       {
         navLinks.map((link, idx) => (
@@ -64,7 +64,7 @@ const navLinks = [
     </nav>
 
     <!-- Right Affiliation / Verified Status + Mobile Trigger -->
-    <div class="flex items-center gap-3 shrink-0">
+    <div class="hero-cine-header cine-d-140 flex items-center gap-3 shrink-0">
       <div class="hidden xl:flex items-center gap-2 font-mono text-[11px] tracking-wider text-[#9DAAC4] whitespace-nowrap">
         <span>{profile.affiliation.city.toUpperCase()}</span>
         <span aria-hidden="true" class="text-[#263653]">·</span>
