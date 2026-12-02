@@ -1,0 +1,330 @@
+---
+import { ArrowRight, Award, CheckCircle2 } from '@lucide/astro';
+import type {
+  AwardItem,
+  CommunityServiceItem,
+  ExpertiseData,
+  TeachingData,
+} from '../schemas/content-schema';
+
+interface Props {
+  expertiseData: ExpertiseData;
+  awards: AwardItem[];
+  communityServices: CommunityServiceItem[];
+  teachingData: TeachingData;
+  certificationCount: number;
+  projectCount: number;
+}
+
+const {
+  expertiseData,
+  awards,
+  communityServices,
+  teachingData,
+  certificationCount,
+  projectCount,
+} = Astro.props;
+
+// Factual semi-circular dome metrics computed/verified from CV
+const domeStats = [
+  {
+    value: '4+',
+    label: 'Tahun Pengalaman',
+  },
+  {
+    value: String(certificationCount),
+    label: 'Sertifikasi Resmi',
+  },
+  {
+    value: String(projectCount),
+    label: 'Proyek Utama',
+  },
+  {
+    value: '24/7',
+    label: 'Monitoring NOC',
+  },
+];
+
+const operationalContributions = [
+  {
+    id: 'sop-cs-2024',
+    title: 'Restrukturisasi Pelaporan & SOP Customer Service',
+    year: '2024',
+    organization: 'PT Internusa Duta Makmur (IDNET)',
+    description:
+      'Memprakarsai restrukturisasi sistem pelaporan, penyusunan Standar Operasional Prosedur (SOP) Customer Service, dan standardisasi verifikasi konfigurasi aktivasi pelanggan baru.',
+  },
+  {
+    id: 'jartaplok-2024',
+    title: 'Koordinasi Kesiapan Teknis Tim IDNET — JARTAPLOK',
+    year: '2024',
+    organization: 'PT Internusa Duta Makmur (IDNET)',
+    description:
+      'Mengoordinasikan kesiapan teknis tim IDNET dalam menyukseskan Ujian Layanan Jaringan Tetap Lokal (JARTAPLOK) pada tahun 2024.',
+  },
+  {
+    id: 'affiliate-live-2025',
+    title: 'Inisiasi Program Affiliate Marketing & Live Streaming OBS',
+    year: '2025–2026',
+    organization: 'PT. Teknologi Agung Nusantara (Internusa Group)',
+    description:
+      'Menginisiasi program affiliate marketing beserta manajemen alokasi sampel gratis serta bertugas sebagai Host Live Marketing menggunakan sistem multi-kamera OBS Studio.',
+  },
+];
+
+const hasTeaching =
+  teachingData.courses.length > 0 || teachingData.supervision.length > 0;
+---
+
+<section id="kepakaran" data-reveal class="blueshift-reveal py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Wide Photographic Banner -->
+    <div class="blueshift-surface relative overflow-hidden rounded-3xl p-2.5 sm:p-3">
+      <div class="relative aspect-[16/9] max-h-[440px] w-full overflow-hidden rounded-2xl bg-[#030719]">
+        <img
+          src="/images/research/studio-workspace.jpg"
+          alt="Lingkungan kerja studio desain UI/UX dan produksi kreatif"
+          referrerpolicy="no-referrer"
+          class="h-full w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030719]/92 via-[#05091D]/25 to-transparent"
+        />
+        <div class="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-2 p-5 sm:flex-row sm:items-end sm:p-7">
+          <div>
+            <p class="font-mono text-xs text-[#16D9F7]">
+              — [ {expertiseData.banner.kicker} ]
+            </p>
+            <p class="mt-1 font-display text-xl font-bold text-[#F5F7FF] sm:text-2xl">
+              {expertiseData.banner.headline}
+            </p>
+          </div>
+          <p class="font-mono text-xs text-[#9DAAC4]">
+            {expertiseData.banner.location}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Oversized Silver-Gradient Heading + 5 Numbered Horizontal Expertise Rows -->
+    <div class="mt-16">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+            DISIPLIN INTI · TERVERIFIKASI
+          </p>
+          <h2 class="blueshift-silver-gradient mt-2 font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl">
+            BIDANG KEPAKARAN.
+          </h2>
+        </div>
+        <p class="max-w-md text-xs leading-relaxed text-[#9DAAC4] sm:text-sm">
+          Lima pilar kompetensi profesional dari desain visual dan UI/UX hingga e-commerce serta dukungan teknis NOC.
+        </p>
+      </div>
+
+      <div class="mt-8 divide-y divide-[#263653] border-y border-[#263653]">
+        {
+          expertiseData.expertiseRows.map((row) => (
+            <div class="group grid grid-cols-1 items-center gap-4 py-6 transition-colors hover:bg-[#07132B]/45 md:grid-cols-12 md:px-2">
+              <div class="md:col-span-1">
+                <span class="font-pixel text-sm font-bold text-[#16D9F7] tabular-nums">
+                  {row.code}
+                </span>
+              </div>
+
+              <div class="md:col-span-4">
+                <h3 class="font-display text-xl font-bold text-[#F5F7FF] sm:text-2xl">
+                  {row.title}
+                </h3>
+                <p class="mt-1 font-mono text-[11px] text-[#9DAAC4]">
+                  {row.subtitle}
+                </p>
+              </div>
+
+              <div class="md:col-span-5">
+                <p class="text-sm leading-relaxed text-[#9DAAC4]">
+                  {row.description}
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-4 md:col-span-2 md:justify-end">
+                <span class="font-mono text-xs text-[#9DAAC4] whitespace-nowrap">
+                  {row.scope}
+                </span>
+                <a
+                  href={row.targetSection}
+                  aria-label={`Lihat detail ${row.title}`}
+                  class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#263653] bg-[#07132B] text-[#F5F7FF] transition-all duration-150 group-hover:border-[#16D9F7] group-hover:bg-[#176BFF]/25"
+                >
+                  <ArrowRight class="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 4 Connected Process Cards with Cyan Connector Line & Glowing Points -->
+    <div class="relative mt-14">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none hidden lg:block absolute top-[34px] right-8 left-8 z-0 h-px bg-gradient-to-r from-[#16D9F7]/70 via-[#176BFF]/55 to-[#16D9F7]/70"
+      />
+      <div class="relative z-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          expertiseData.processStages.map((stage) => (
+            <div class="blueshift-card-interactive relative overflow-hidden rounded-2xl border border-[#263653] bg-[#07132B]/85 p-5 sm:p-6">
+              <div class="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  class="h-4 w-4 shrink-0 rounded-full bg-gradient-to-br from-[#F5F7FF] via-[#16D9F7] to-[#176BFF] shadow-[0_0_18px_rgba(22,217,247,0.95)]"
+                />
+                <span
+                  aria-hidden="true"
+                  class="h-px flex-1 bg-gradient-to-r from-[#16D9F7]/50 to-transparent lg:hidden"
+                />
+                <span class="ml-auto font-mono text-xs text-[#9DAAC4] tabular-nums">
+                  {stage.step}
+                </span>
+              </div>
+
+              <h3 class="mt-6 font-display text-lg font-bold text-[#F5F7FF]">
+                {stage.title}
+              </h3>
+              <p class="mt-1 font-mono text-[10px] tracking-widest text-[#16D9F7] uppercase">
+                {stage.code}
+              </p>
+              <p class="mt-3 text-xs leading-relaxed text-[#9DAAC4]">
+                {stage.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- 4 Semi-Circular Dome Metric Displays with Pixel Font -->
+    <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+      {
+        domeStats.map((stat) => (
+          <div class="blueshift-card-interactive flex flex-col items-center justify-end rounded-t-full rounded-b-xl border border-[#263653] bg-gradient-to-b from-[#176BFF]/22 via-[#07132B]/85 to-[#030719]/95 px-4 pt-12 pb-6 text-center shadow-[inset_0_1px_0_0_rgba(22,217,247,0.22)]">
+            <p class="font-pixel blueshift-cyan-glow text-3xl font-bold tracking-tight text-[#F5F7FF] tabular-nums sm:text-4xl">
+              {stat.value}
+            </p>
+            <p class="mt-2.5 font-mono text-[11px] font-medium text-[#9DAAC4]">
+              {stat.label}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Verified Institutional & Company Affiliations Marquee -->
+    <div class="blueshift-marquee mt-12 overflow-hidden rounded-xl border border-[#263653] bg-[#030719]/90 py-3.5">
+      <div class="blueshift-marquee-track items-center gap-8 font-mono text-xs text-[#9DAAC4]">
+        {
+          [
+            ...expertiseData.verifiedAffiliations,
+            ...expertiseData.verifiedAffiliations,
+          ].map((org) => (
+            <span class="inline-flex items-center gap-8 whitespace-nowrap">
+              <span class="text-[#F5F7FF]/90">{org}</span>
+              <span aria-hidden="true" class="text-[#16D9F7]">✦</span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Official Award & Operational Contributions from CV -->
+    <div id="kontribusi" class="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-5">
+        {
+          awards.map((award) => (
+            <article class="blueshift-surface blueshift-card-interactive rounded-2xl p-6 sm:p-7">
+              <div class="flex items-center gap-2 font-mono text-xs font-medium text-[#16D9F7]">
+                <Award class="h-4 w-4" aria-hidden="true" />
+                <span class="tabular-nums">
+                  PENGHARGAAN RESMI · {award.year}
+                </span>
+              </div>
+              <h3 class="mt-3 font-display text-xl font-bold text-[#F5F7FF]">
+                {award.title}
+              </h3>
+              <p class="mt-1.5 text-sm font-medium text-[#16D9F7]/85">
+                {award.issuer}
+              </p>
+              {award.description && (
+                <p class="mt-4 text-sm leading-relaxed text-[#9DAAC4]">
+                  {award.description}
+                </p>
+              )}
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="space-y-4 lg:col-span-7">
+        {
+          operationalContributions.map((item) => (
+            <div class="blueshift-surface blueshift-card-interactive rounded-2xl p-6">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#9DAAC4]">
+                <span class="inline-flex items-center gap-1.5 font-medium text-[#16D9F7]">
+                  <CheckCircle2 class="h-3.5 w-3.5" aria-hidden="true" />
+                  INISIATIF &amp; KONTRIBUSI
+                </span>
+                <span aria-hidden="true">·</span>
+                <span class="tabular-nums text-[#F5F7FF]">{item.year}</span>
+                <span aria-hidden="true">·</span>
+                <span>{item.organization}</span>
+              </div>
+              <h3 class="mt-2 font-display text-lg font-bold text-[#F5F7FF]">
+                {item.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#9DAAC4]">
+                {item.description}
+              </p>
+            </div>
+          ))
+        }
+
+        {
+          communityServices.map((cs) => (
+            <div class="blueshift-surface blueshift-card-interactive rounded-2xl p-6">
+              <p class="font-mono text-xs text-[#16D9F7] tabular-nums">
+                {cs.year} · {cs.role}
+              </p>
+              <h3 class="mt-1.5 font-display text-lg font-bold text-[#F5F7FF]">
+                {cs.title}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#9DAAC4]">
+                {cs.description}
+              </p>
+            </div>
+          ))
+        }
+
+        {
+          hasTeaching && (
+            <div class="blueshift-surface rounded-2xl p-6">
+              <h3 class="font-display text-lg font-bold text-[#F5F7FF]">
+                Pengajaran &amp; Bimbingan
+              </h3>
+              <ul class="mt-3 space-y-2 text-sm text-[#9DAAC4]">
+                {teachingData.courses.map((course) => (
+                  <li>
+                    {course.name} ({course.level})
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="blueshift-divider mt-16 sm:mt-20" />
+</section>

@@ -1,0 +1,189 @@
+---
+import { Download, Menu, X } from '@lucide/astro';
+import type { ProfileData } from '../schemas/content-schema';
+
+interface Props {
+  profile: ProfileData;
+}
+
+const { profile } = Astro.props;
+
+const navLinks = [
+  { href: '#beranda', id: 'beranda', num: '01', label: 'BERANDA' },
+  { href: '#tentang', id: 'tentang', num: '02', label: 'TENTANG' },
+  { href: '#arsip', id: 'arsip', num: '03', label: 'ARSIP' },
+  { href: '#proyek', id: 'proyek', num: '04', label: 'PROYEK' },
+  { href: '#kepakaran', id: 'kepakaran', num: '05', label: 'KEPAKARAN' },
+  { href: '#kontak', id: 'kontak', num: '06', label: 'KONTAK' },
+];
+---
+
+<header class="sticky top-0 z-40 px-4 pt-3 pb-2 sm:px-6">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+    <!-- Left Brand Mark + Abbreviated Name -->
+    <a
+      href="#beranda"
+      class="inline-flex items-center gap-2.5 rounded-sm font-display text-sm font-bold tracking-[-0.02em] text-[#F5F7FF] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16D9F7] sm:text-base"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="h-6 w-6 shrink-0 drop-shadow-[0_0_12px_rgba(22,217,247,0.55)]"
+        aria-hidden="true"
+      >
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="#176BFF" />
+        <rect x="6" y="7" width="3" height="10" fill="#F5F7FF" />
+        <rect x="15" y="7" width="3" height="10" fill="#F5F7FF" />
+        <rect x="9" y="10.5" width="6" height="3" fill="#16D9F7" />
+      </svg>
+      <span>HL//<span class="text-[#16D9F7]">{profile.fullName}</span></span>
+    </a>
+
+    <!-- Center Floating Dark Glass Capsule Navigation -->
+    <nav
+      aria-label="Navigasi utama"
+      class="hidden lg:flex items-center gap-1 rounded-full border border-[#263653] bg-[#07132B]/80 px-2 py-1.5 shadow-[0_14px_34px_-12px_rgba(23,107,255,0.45)] backdrop-blur-xl"
+    >
+      {
+        navLinks.map((link, idx) => (
+          <a
+            href={link.href}
+            data-nav-target={link.id}
+            class={`nav-capsule-link inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16D9F7] ${
+              idx === 0
+                ? 'border border-[#16D9F7]/70 bg-[#176BFF]/25 text-[#F5F7FF] shadow-[0_0_20px_rgba(22,217,247,0.35)]'
+                : 'border border-transparent text-[#9DAAC4] hover:text-[#F5F7FF]'
+            }`}
+          >
+            <span class="text-[10px] text-[#16D9F7] tabular-nums">
+              {link.num}
+            </span>
+            <span>{link.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Right Affiliation / Verified Status + Mobile Trigger -->
+    <div class="flex items-center gap-3 shrink-0">
+      <div class="hidden xl:flex items-center gap-2 font-mono text-[11px] tracking-wider text-[#9DAAC4] whitespace-nowrap">
+        <span>{profile.affiliation.city.toUpperCase()}</span>
+        <span aria-hidden="true" class="text-[#263653]">·</span>
+        <span class="text-[#16D9F7]">SIAP KOLABORASI</span>
+      </div>
+
+      <a
+        href={profile.publicCvUrl}
+        download="CV-PUBLIC.pdf"
+        class="hidden sm:inline-flex xl:hidden items-center gap-1.5 rounded-full border border-[#263653] bg-[#07132B]/90 px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#F5F7FF] transition-colors hover:border-[#16D9F7] whitespace-nowrap shrink-0"
+      >
+        <Download class="h-3.5 w-3.5 text-[#16D9F7]" aria-hidden="true" />
+        <span>CV</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Buka menu navigasi"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#263653] bg-[#07132B]/90 text-[#F5F7FF] backdrop-blur-md transition-colors hover:border-[#16D9F7] lg:hidden"
+      >
+        <Menu id="mobile-icon-open" class="h-5 w-5" aria-hidden="true" />
+        <X id="mobile-icon-close" class="hidden h-5 w-5" aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Capsule Drawer -->
+  <div
+    id="mobile-navigation"
+    class="hidden mx-auto mt-2 max-w-7xl rounded-2xl border border-[#263653] bg-[#030719]/95 p-4 shadow-2xl backdrop-blur-xl lg:hidden"
+  >
+    <nav aria-label="Navigasi seluler" class="grid grid-cols-2 gap-2">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-mobile-nav-link
+            class="flex min-h-[44px] items-center gap-2 rounded-xl border border-[#263653] bg-[#07132B]/70 px-3 font-mono text-xs font-medium text-[#F5F7FF] transition-colors hover:border-[#16D9F7]"
+          >
+            <span class="text-[10px] text-[#16D9F7] tabular-nums">
+              {link.num}
+            </span>
+            <span>{link.label}</span>
+          </a>
+        ))
+      }
+      <a
+        href={profile.publicCvUrl}
+        download="CV-PUBLIC.pdf"
+        data-mobile-nav-link
+        class="col-span-2 mt-1 flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#176BFF] px-4 py-2.5 text-sm font-semibold text-[#F5F7FF] transition-colors hover:bg-[#2a7bff]"
+      >
+        <Download class="h-4 w-4" aria-hidden="true" />
+        <span>UNDUH CV (PDF)</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-navigation');
+  const iconOpen = document.getElementById('mobile-icon-open');
+  const iconClose = document.getElementById('mobile-icon-close');
+
+  const setMenuOpen = (open: boolean) => {
+    if (!toggleBtn || !mobileNav || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute(
+      'aria-label',
+      open ? 'Tutup menu navigasi' : 'Buka menu navigasi'
+    );
+    mobileNav.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  document.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
+    el.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  const desktopLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-target]')
+  );
+  const targets = desktopLinks
+    .map((a) => document.getElementById(a.dataset.navTarget || ''))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (targets.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        const activeId = visible[0]?.target.id;
+        if (!activeId) return;
+        desktopLinks.forEach((link) => {
+          const isMatch = link.dataset.navTarget === activeId;
+          link.classList.toggle('border-[#16D9F7]/70', isMatch);
+          link.classList.toggle('bg-[#176BFF]/25', isMatch);
+          link.classList.toggle('text-[#F5F7FF]', isMatch);
+          link.classList.toggle(
+            'shadow-[0_0_20px_rgba(22,217,247,0.35)]',
+            isMatch
+          );
+          link.classList.toggle('border-transparent', !isMatch);
+          link.classList.toggle('text-[#9DAAC4]', !isMatch);
+        });
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35] }
+    );
+    targets.forEach((sec) => observer.observe(sec));
+  }
+</script>

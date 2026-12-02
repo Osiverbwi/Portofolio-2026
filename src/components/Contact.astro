@@ -1,0 +1,331 @@
+---
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  FolderGit2,
+  Globe,
+  Layers,
+} from '@lucide/astro';
+import type { ProfileData } from '../schemas/content-schema';
+
+interface Props {
+  profile: ProfileData;
+}
+
+const { profile } = Astro.props;
+const currentYear = new Date().getFullYear();
+
+const contactMarquee = [
+  'CLOUDPEDIA',
+  'MY INTERNUSA',
+  'ONILINK',
+  'IDNET BANYUWANGI',
+  'JARTAPLOK 2024',
+  'UI/UX & NOC',
+];
+---
+
+<section
+  id="kontak"
+  data-reveal
+  class="blueshift-reveal relative overflow-hidden pt-4 pb-16 sm:pt-8 sm:pb-24"
+>
+  <!-- Top Blueprint Marquee Ribbon -->
+  <div
+    aria-hidden="true"
+    class="blueshift-marquee mb-14 overflow-hidden border-y border-[#263653]/70 py-3 opacity-35"
+  >
+    <div class="blueshift-marquee-track items-center gap-10 font-display text-2xl font-bold tracking-tight text-[#9DAAC4] sm:text-4xl">
+      {
+        [...contactMarquee, ...contactMarquee].map((label) => (
+          <span class="inline-flex items-center gap-10 whitespace-nowrap">
+            <span>{label}</span>
+            <span class="text-[#16D9F7]">✦</span>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Left: Multiline Headline, Glowing Email Box, Verified Link Cards & Metadata -->
+      <div class="flex flex-col justify-between lg:col-span-7">
+        <div>
+          <p class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+            — [ 06 ] KONTAK &amp; KOLABORASI
+          </p>
+
+          <h2
+            class="mt-4 font-display text-4xl font-bold leading-[1.03] tracking-[-0.03em] text-[#F5F7FF] sm:text-5xl lg:text-[3.55rem]"
+            style="text-wrap: balance;"
+          >
+            MARI MEMBANGUN
+            <br />
+            KARYA YANG
+            <br />
+            <span class="font-pixel blueshift-cyan-glow text-[#16D9F7]">
+              BERDAMPAK.
+            </span>
+          </h2>
+
+          <p class="mt-5 max-w-xl text-sm leading-relaxed text-[#9DAAC4] sm:text-base">
+            Terbuka untuk peluang kerja sama di bidang Desain Grafis, UI/UX Design, Operasional E-Commerce, maupun dukungan teknis jaringan (NOC).
+          </p>
+
+          <!-- Glowing Bordered Email Container + Functional Copy Button -->
+          <div class="mt-7 flex items-center justify-between gap-4 rounded-2xl border border-[#16D9F7]/60 bg-gradient-to-r from-[#176BFF]/25 via-[#07132B]/90 to-[#16D9F7]/12 px-5 py-4 shadow-[0_0_34px_-8px_rgba(22,217,247,0.45)] sm:px-6 sm:py-5">
+            <div class="min-w-0">
+              <p class="font-mono text-[10px] tracking-widest text-[#16D9F7] uppercase">
+                EMAIL · KLIK UNTUK MENYALIN
+              </p>
+              <a
+                href={`mailto:${profile.contact.email}`}
+                class="mt-1 block truncate font-display text-lg font-bold text-[#F5F7FF] transition-colors hover:text-[#16D9F7] sm:text-2xl"
+              >
+                {profile.contact.email}
+              </a>
+            </div>
+
+            <button
+              type="button"
+              id="copy-email-btn"
+              data-email={profile.contact.email}
+              aria-label="Salin alamat email"
+              class="inline-flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-full border border-[#16D9F7]/45 bg-[#05091D]/80 font-mono text-[10px] font-semibold text-[#F5F7FF] transition-colors hover:border-[#16D9F7] hover:bg-[#176BFF]/35"
+            >
+              <Copy id="copy-icon-default" class="h-3.5 w-3.5" aria-hidden="true" />
+              <Check
+                id="copy-icon-done"
+                class="hidden h-3.5 w-3.5 text-[#16D9F7]"
+                aria-hidden="true"
+              />
+              <span id="copy-email-label" class="mt-0.5 text-[9px] tracking-wider">
+                SALIN
+              </span>
+            </button>
+          </div>
+
+          <!-- Verified Link Cards from Halimik CV -->
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {
+              profile.links.linkedin && (
+                <a
+                  href={profile.links.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="blueshift-card-interactive flex min-h-[84px] flex-col justify-between rounded-xl border border-[#263653] bg-[#07132B]/75 p-4 text-[#F5F7FF]"
+                >
+                  <div class="flex items-center justify-between text-[#16D9F7]">
+                    <Globe class="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight class="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                  </div>
+                  <span class="font-mono text-xs font-semibold">LinkedIn</span>
+                </a>
+              )
+            }
+
+            {
+              profile.links.dribbble && (
+                <a
+                  href={profile.links.dribbble}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="blueshift-card-interactive flex min-h-[84px] flex-col justify-between rounded-xl border border-[#263653] bg-[#07132B]/75 p-4 text-[#F5F7FF]"
+                >
+                  <div class="flex items-center justify-between text-[#16D9F7]">
+                    <Layers class="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight class="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                  </div>
+                  <span class="font-mono text-xs font-semibold">Dribbble</span>
+                </a>
+              )
+            }
+
+            {
+              profile.links.portfolioSlides && (
+                <a
+                  href={profile.links.portfolioSlides}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="blueshift-card-interactive flex min-h-[84px] flex-col justify-between rounded-xl border border-[#263653] bg-[#07132B]/75 p-4 text-[#F5F7FF]"
+                >
+                  <div class="flex items-center justify-between text-[#16D9F7]">
+                    <FolderGit2 class="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight class="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                  </div>
+                  <span class="font-mono text-xs font-semibold">Slides</span>
+                </a>
+              )
+            }
+
+            {
+              profile.links.portfolioDrive && (
+                <a
+                  href={profile.links.portfolioDrive}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="blueshift-card-interactive flex min-h-[84px] flex-col justify-between rounded-xl border border-[#263653] bg-[#07132B]/75 p-4 text-[#F5F7FF]"
+                >
+                  <div class="flex items-center justify-between text-[#16D9F7]">
+                    <ExternalLink class="h-4 w-4" aria-hidden="true" />
+                    <ArrowUpRight class="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                  </div>
+                  <span class="font-mono text-xs font-semibold">Drive Desain</span>
+                </a>
+              )
+            }
+          </div>
+
+          <div class="mt-4">
+            <a
+              href={profile.publicCvUrl}
+              download="CV-PUBLIC.pdf"
+              class="inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#263653] bg-[#07132B]/80 px-5 py-2 font-mono text-xs font-semibold text-[#F5F7FF] transition-colors hover:border-[#16D9F7]"
+            >
+              <Download class="h-3.5 w-3.5 text-[#16D9F7]" aria-hidden="true" />
+              <span>UNDUH CV RESMI (PDF)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom 3-Column Verified Contact Metadata -->
+        <dl class="mt-8 grid grid-cols-1 gap-4 border-t border-[#263653] pt-5 text-xs sm:grid-cols-3">
+          <div>
+            <dt class="font-mono text-[10px] tracking-widest text-[#9DAAC4]/75 uppercase">
+              TELEPON / WA
+            </dt>
+            <dd class="mt-1 font-mono font-semibold text-[#F5F7FF] tabular-nums">
+              <a
+                href={`tel:${profile.contact.phone.replace(/\s+/g, '')}`}
+                class="hover:text-[#16D9F7]"
+              >
+                {profile.contact.phone}
+              </a>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="font-mono text-[10px] tracking-widest text-[#9DAAC4]/75 uppercase">
+              LOKASI
+            </dt>
+            <dd class="mt-1 font-semibold text-[#F5F7FF]">
+              {profile.contact.location}
+            </dd>
+          </div>
+
+          <div>
+            <dt class="font-mono text-[10px] tracking-widest text-[#9DAAC4]/75 uppercase">
+              AFILIASI UTAMA
+            </dt>
+            <dd class="mt-1 font-semibold text-[#16D9F7]">
+              {profile.affiliation.primaryOrganization}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Right: Large Vertical Glass Prism Visual + Cyan Crystal Star Accent -->
+      <div class="relative lg:col-span-5">
+        <svg
+          viewBox="0 0 96 96"
+          aria-hidden="true"
+          class="blueshift-float-slow pointer-events-none hidden sm:block absolute -top-5 -right-4 z-20 h-16 w-16 drop-shadow-[0_0_20px_rgba(22,217,247,0.6)]"
+        >
+          <path
+            d="M48 6 L58 38 L90 48 L58 58 L48 90 L38 58 L6 48 L38 38 Z"
+            fill="#16D9F7"
+            fill-opacity="0.32"
+            stroke="#F5F7FF"
+            stroke-opacity="0.85"
+            stroke-width="1.5"
+          />
+        </svg>
+
+        <div class="relative h-full min-h-[400px] overflow-hidden rounded-3xl border border-[#263653] bg-[#030719] shadow-[0_24px_64px_-24px_rgba(3,7,25,0.95)]">
+          <img
+            src="/images/research/contact-prism.jpg"
+            alt="Visual arsitektural monolit kaca dengan refraksi cahaya biru elektrik"
+            referrerpolicy="no-referrer"
+            class="h-full w-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030719]/90 via-transparent to-transparent"
+          />
+          <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+            <p class="font-mono text-[11px] tracking-wider text-[#16D9F7] uppercase">
+              SENTUH UNTUK MEMULAI
+            </p>
+            <p class="mt-1 font-mono text-xs text-[#F5F7FF]/90">
+              — KOLABORASI BERIKUTNYA BERSAMA {profile.fullName}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Minimalist Footer with Back-to-Top Interaction -->
+<footer class="border-t border-[#263653] bg-[#030719] py-8">
+  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[#9DAAC4] md:flex-row md:items-center sm:px-6">
+    <div>
+      <p class="font-semibold text-[#F5F7FF]">
+        {profile.displayName} · {profile.affiliation.primaryOrganization}
+      </p>
+      <p class="mt-1 font-mono text-[11px]">
+        &copy; <span class="tabular-nums">{currentYear}</span> {profile.fullName}. {profile.contact.location}.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-5">
+      <nav aria-label="Navigasi kaki halaman" class="flex flex-wrap items-center gap-4 font-mono text-[11px]">
+        <a href="#beranda" class="hover:text-[#16D9F7]">Beranda</a>
+        <a href="#tentang" class="hover:text-[#16D9F7]">Tentang</a>
+        <a href="#arsip" class="hover:text-[#16D9F7]">Arsip</a>
+        <a href="#proyek" class="hover:text-[#16D9F7]">Proyek</a>
+        <a href="#kepakaran" class="hover:text-[#16D9F7]">Kepakaran</a>
+        <a href="#kontak" class="hover:text-[#16D9F7]">Kontak</a>
+      </nav>
+
+      <a
+        href="#beranda"
+        aria-label="Kembali ke atas halaman"
+        class="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#263653] bg-[#07132B] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#F5F7FF] transition-colors hover:border-[#16D9F7] hover:text-[#16D9F7]"
+      >
+        <span>KE ATAS</span>
+        <ArrowUp class="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-email-label');
+  const iconDefault = document.getElementById('copy-icon-default');
+  const iconDone = document.getElementById('copy-icon-done');
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email');
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyLabel) copyLabel.textContent = 'TERSALIN';
+      iconDefault?.classList.add('hidden');
+      iconDone?.classList.remove('hidden');
+      setTimeout(() => {
+        if (copyLabel) copyLabel.textContent = 'SALIN';
+        iconDefault?.classList.remove('hidden');
+        iconDone?.classList.add('hidden');
+      }, 2000);
+    } catch {
+      // Clipboard fallback ignored
+    }
+  });
+</script>

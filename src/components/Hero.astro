@@ -1,0 +1,222 @@
+---
+import { ArrowDown, ArrowRight, Download } from '@lucide/astro';
+import type { ProfileData } from '../schemas/content-schema';
+
+interface Props {
+  profile: ProfileData;
+}
+
+const { profile } = Astro.props;
+
+const marqueeItems = [
+  ...profile.headlineRoles.map((r) => r.toUpperCase()),
+  'CLOUDPEDIA & MY INTERNUSA',
+  'ONILINK REBRANDING & PACKAGING',
+  'SMART OLT & MIKROTIK 24/7',
+];
+---
+
+<section
+  id="beranda"
+  class="relative overflow-hidden pt-6 pb-8 sm:pt-10 sm:pb-12"
+>
+  <div aria-hidden="true" class="blueshift-hero-grid pointer-events-none absolute inset-0" />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-8 left-1/2 h-[560px] w-[880px] -translate-x-1/2 rounded-full bg-[#176BFF]/28 blur-[155px]"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute top-28 right-12 h-64 w-64 rounded-full bg-[#16D9F7]/15 blur-[110px]"
+  />
+
+  <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+    <!-- Top Dual Metadata Row -->
+    <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-wider text-[#9DAAC4]">
+      <div>
+        <p class="text-[#16D9F7]">[ 01 ] PORTOFOLIO PROFESIONAL</p>
+        <p class="mt-0.5 text-[#F5F7FF]/90">{profile.shortTitle.toUpperCase()}</p>
+      </div>
+      <div class="text-left sm:text-right">
+        <p class="tabular-nums text-[#F5F7FF]/90">{profile.contact.location.toUpperCase()}</p>
+        <p class="mt-0.5 text-[#16D9F7] tabular-nums">
+          {profile.experienceYearsLabel.toUpperCase()}
+        </p>
+      </div>
+    </div>
+
+    <!-- Monumental Multi-Line Display Composition + 3D Crystal & Cursor Accents -->
+    <div class="relative mt-10 sm:mt-14 lg:mt-16">
+      <!-- Translucent 3D Glass Orb Asset (subtle atmospheric layer) -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none hidden md:block absolute -top-10 right-24 z-0 h-52 w-52 overflow-hidden rounded-full opacity-65 lg:h-64 lg:w-64"
+      >
+        <img
+          src="/images/profile/hero-glass-object.jpg"
+          alt=""
+          referrerpolicy="no-referrer"
+          class="h-full w-full object-cover mix-blend-lighten"
+        />
+      </div>
+
+      <!-- Original SVG 3D Translucent Crystal Star (top right, matching 01-homepage) -->
+      <svg
+        viewBox="0 0 120 120"
+        aria-hidden="true"
+        class="blueshift-float-slow pointer-events-none hidden md:block absolute -top-6 right-6 z-20 h-24 w-24 drop-shadow-[0_0_24px_rgba(22,217,247,0.45)] lg:right-12 lg:h-28 lg:w-28"
+      >
+        <defs>
+          <linearGradient id="bsCrystalGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F5F7FF" stop-opacity="0.92" />
+            <stop offset="45%" stop-color="#16D9F7" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#176BFF" stop-opacity="0.3" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M60 8 L73 47 L112 60 L73 73 L60 112 L47 73 L8 60 L47 47 Z"
+          fill="url(#bsCrystalGrad)"
+          stroke="#16D9F7"
+          stroke-opacity="0.7"
+          stroke-width="1.5"
+        />
+        <path
+          d="M60 22 L68 52 L98 60 L68 68 L60 98 L52 68 L22 60 L52 52 Z"
+          fill="none"
+          stroke="#F5F7FF"
+          stroke-opacity="0.45"
+          stroke-width="1"
+        />
+      </svg>
+
+      <!-- Original SVG Cyan Glowing 3D Cursor Object (right side, matching 01-homepage) -->
+      <svg
+        viewBox="0 0 110 130"
+        aria-hidden="true"
+        class="blueshift-float-alt pointer-events-none hidden md:block absolute right-0 bottom-2 z-20 h-28 w-24 drop-shadow-[0_12px_28px_rgba(22,217,247,0.5)] lg:-right-4 lg:h-36 lg:w-32"
+      >
+        <defs>
+          <linearGradient id="bsCursorGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F5F7FF" stop-opacity="0.92" />
+            <stop offset="40%" stop-color="#16D9F7" stop-opacity="0.78" />
+            <stop offset="100%" stop-color="#176BFF" stop-opacity="0.65" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M18 14 L92 56 L58 68 L74 106 L58 113 L42 75 L18 96 Z"
+          fill="url(#bsCursorGlass)"
+          stroke="#F5F7FF"
+          stroke-opacity="0.75"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <circle cx="88" cy="108" r="10" fill="#16D9F7" fill-opacity="0.32" />
+      </svg>
+
+      <div class="relative z-10 space-y-2 sm:space-y-3">
+        <!-- Row 1: Giant Silver Display Word -->
+        <h1 class="blueshift-silver-gradient font-display text-[clamp(3.1rem,10vw,7.4rem)] font-bold leading-[0.88] tracking-[-0.04em]">
+          KARYA &amp;
+        </h1>
+
+        <!-- Row 2: Identity Lockup + Luminous Cyan Glass Capsule with Pixel Font -->
+        <div class="flex flex-wrap items-center gap-4 sm:gap-7 sm:pl-10 lg:pl-24">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#16D9F7]/50 bg-[#176BFF]/25 font-pixel text-xs font-bold text-[#16D9F7] shadow-[0_0_22px_rgba(22,217,247,0.45)]">
+              HL
+            </span>
+            <div class="text-xs leading-tight">
+              <p class="font-semibold text-[#F5F7FF]">{profile.displayName}</p>
+              <p class="font-mono text-[11px] text-[#16D9F7]">UI/UX &amp; Creative</p>
+            </div>
+          </div>
+
+          <div class="relative inline-flex items-center rounded-full border border-[#16D9F7]/70 bg-gradient-to-b from-[#16D9F7]/22 via-[#176BFF]/28 to-[#07132B]/55 px-7 py-2.5 shadow-[inset_0_2px_12px_rgba(245,247,255,0.34),0_0_46px_rgba(22,217,247,0.46)] backdrop-blur-xl sm:px-12 sm:py-4">
+            <span class="font-pixel blueshift-cyan-glow text-[clamp(1.35rem,4.2vw,3.1rem)] font-bold leading-none tracking-[0.04em] text-[#F5F7FF]">
+              melampaui
+            </span>
+          </div>
+        </div>
+
+        <!-- Row 3: Giant Silver Display Finishing Line -->
+        <p class="blueshift-silver-gradient font-display text-[clamp(2.8rem,9.2vw,6.8rem)] font-bold leading-[0.9] tracking-[-0.04em] sm:text-right">
+          BATAS LAYAR.
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Profile Introduction + 3 Action CTAs -->
+    <div class="relative z-10 mt-12 flex flex-col justify-between gap-6 sm:mt-16 md:flex-row md:items-end">
+      <div class="max-w-lg">
+        <p class="font-mono text-[11px] tracking-wider text-[#16D9F7]">
+          {profile.displayName.toUpperCase()} · {profile.affiliation.primaryOrganization.toUpperCase()}
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-[#9DAAC4]">
+          <strong class="font-semibold text-[#F5F7FF]">{profile.displayName}</strong> — {profile.shortStatement}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="#proyek"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#176BFF] px-6 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#F5F7FF] shadow-[0_10px_28px_-6px_rgba(23,107,255,0.85)] transition-all duration-150 hover:-translate-y-0.5 hover:bg-[#2a7bff] whitespace-nowrap shrink-0"
+          >
+            <span>LIHAT PROYEK</span>
+            <ArrowRight class="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+
+          <a
+            href="#kontak"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#263653] bg-[#07132B]/80 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#F5F7FF] transition-colors hover:border-[#16D9F7] whitespace-nowrap shrink-0"
+          >
+            <span>HUBUNGI SAYA</span>
+          </a>
+
+          <a
+            href={profile.publicCvUrl}
+            download="CV-PUBLIC.pdf"
+            class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#263653] bg-[#030719]/80 px-5 py-2.5 font-mono text-xs font-medium tracking-wider text-[#9DAAC4] transition-colors hover:border-[#16D9F7] hover:text-[#F5F7FF] whitespace-nowrap shrink-0"
+          >
+            <Download class="h-3.5 w-3.5 text-[#16D9F7]" aria-hidden="true" />
+            <span>UNDUH CV</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Translucent Crystal Object Preview -->
+      <div class="mx-auto aspect-square w-40 overflow-hidden rounded-2xl border border-[#263653] bg-[#030719]/90 p-2 md:hidden">
+        <img
+          src="/images/profile/hero-glass-object.jpg"
+          alt="Objek kristal kaca transparan 3D dengan cahaya biru"
+          referrerpolicy="no-referrer"
+          class="h-full w-full rounded-xl object-cover mix-blend-lighten"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Horizontal Ticker + Scroll Indicator -->
+  <div class="relative mt-14 border-t border-[#263653] bg-[#030719]/75 pt-3.5">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div class="blueshift-marquee min-w-0 flex-1 overflow-hidden">
+        <div class="blueshift-marquee-track items-center gap-6 font-mono text-[11px] tracking-wider text-[#9DAAC4]">
+          {
+            [...marqueeItems, ...marqueeItems].map((item) => (
+              <span class="inline-flex items-center gap-6 whitespace-nowrap">
+                <span>{item}</span>
+                <span aria-hidden="true" class="text-[#16D9F7]">·</span>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <a
+        href="#tentang"
+        class="hidden sm:inline-flex items-center gap-1.5 border-l border-[#263653] pl-4 font-mono text-[11px] text-[#9DAAC4] transition-colors hover:text-[#16D9F7] whitespace-nowrap shrink-0"
+      >
+        <span>GULIR KE BAWAH</span>
+        <ArrowDown class="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+</section>

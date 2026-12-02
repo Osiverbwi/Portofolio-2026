@@ -1,0 +1,63 @@
+{
+  "education": [
+    {
+      "id": "bpvp-banyuwangi-2019",
+      "level": "Pelatihan Vokasi",
+      "program": "Pelatihan Kejuruan Desain Grafis",
+      "institution": "Balai Pelatihan Vokasi Dan Produktivitas (BPVP) Banyuwangi",
+      "period": "2019",
+      "location": "Banyuwangi, Jawa Timur"
+    },
+    {
+      "id": "man-1-banyuwangi-2016",
+      "level": "Pendidikan Menengah Atas",
+      "program": "Jurusan Ilmu Pengetahuan Alam (IPA)",
+      "institution": "MAN 1 Banyuwangi",
+      "period": "2013 – 2016",
+      "location": "Banyuwangi, Jawa Timur"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "karirnex-uiux-2026",
+      "title": "Short Class UI/UX Research Design",
+      "issuer": "KarirNex (PT Ebiz Karisma Internasional)",
+      "issuerLeader": "Nugroho Hardiyanto, S.E., M.Si., CPM (Direktur)",
+      "issuedDate": "27 Agustus 2026",
+      "validUntil": "28 Agustus 2027",
+      "year": 2026,
+      "category": "UI/UX Design",
+      "credentialId": "No. 007/B-1/24UIUX1/KRX/VIII/2026",
+      "recipientName": "HALIMIK",
+      "competencies": "Dasar UI/UX, UX Research & Insight to Design, Basic UI Design & Wireframing dengan Figma, Mini Project (Total 5 JP).",
+      "certificateUrl": "https://drive.google.com/file/d/1OIiBDwxe4A4YTq-5iwLQey17AYAiYD8o/view?usp=drivesdk"
+    },
+    {
+      "id": "creativesid-capcut-2025",
+      "title": "Capcut Completed Masterclass",
+      "issuer": "Creative SID Academy",
+      "issuerLeader": "Mentor: M. Syarif Hidayahtullah | Founder: Siti N. Nurrochmah",
+      "issuedDate": "9 Desember 2025",
+      "validUntil": null,
+      "year": 2025,
+      "category": "Video Editing",
+      "credentialId": "Penerima: Halimidnet",
+      "competencies": "Teknik pengeditan video komprehensif CapCut, transisi profesional, motion rhythm, audio sync, dan produksi video iklan digital.",
+      "certificateUrl": "https://drive.google.com/file/d/1bSiE8RvrgkZWhgKOzq5Dulc8k-kuGQVf/view?usp=drivesdk"
+    },
+    {
+      "id": "myskill-uiux-2025",
+      "title": "UI-UX Research and Design: Fullstack Intensive Bootcamp (Batch 21)",
+      "issuer": "MySkill (PT Linimuda Inspirasi Negeri)",
+      "issuerLeader": "Angga Fauzan (CEO)",
+      "issuedDate": "3 Juni – 10 Juli 2025 (Diterbitkan 16 Juli 2025)",
+      "validUntil": null,
+      "year": 2025,
+      "category": "UI/UX Design",
+      "credentialId": "MS-16/7/2025-VbrUCofm4LyOBu9GvTqq",
+      "recipientName": "HALIMIK",
+      "competencies": "Fundamental UI/UX, Research & CJM, Wireframing & IA, Advanced Figma (Autolayout, Component, Variant, Prototype), UX Writing, Usability Testing.",
+      "certificateUrl": "https://drive.google.com/file/d/1luqUh9YbWzRT8pAfinsejrqF2NOdWcRq/view?usp=drivesdk"
+    }
+  ]
+}

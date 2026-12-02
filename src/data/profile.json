@@ -1,0 +1,135 @@
+{
+  "fullName": "HALIMIK",
+  "displayName": "Halimik",
+  "headlineRoles": [
+    "Graphic Designer",
+    "UI/UX Designer",
+    "E-Commerce Specialist",
+    "NOC & Technical Support"
+  ],
+  "shortTitle": "Graphic Designer · UI/UX Designer · E-Commerce Specialist · NOC & Technical Support",
+  "experienceYearsLabel": "4+ Tahun Pengalaman",
+  "affiliation": {
+    "primaryOrganization": "Internusa Group (PT. Teknologi Agung Nusantara & IDNET)",
+    "city": "Banyuwangi",
+    "province": "Jawa Timur",
+    "country": "Indonesia"
+  },
+  "shortStatement": "Profesional lintas disiplin dengan rekam jejak lebih dari 4 tahun dalam Desain Grafis, UI/UX Design, Operasional E-Commerce, serta Dukungan Teknis Jaringan (NOC) & Layanan Pelanggan.",
+  "biography": [
+    "Profesional serba bisa dengan rekam jejak lebih dari 4 tahun dalam Desain Grafis, UI/UX Design, Operasional E-Commerce, serta Dukungan Teknis Jaringan (NOC) & Layanan Pelanggan.",
+    "Terbukti sukses memimpin proyek visual rebranding, merancang antarmuka sistem web dan aplikasi mobile (CRM & Cloud Hosting), mengakselerasi konversi penjualan marketplace melalui optimasi SEO dan live streaming, serta memelihara keandalan infrastruktur jaringan retail 24/7.",
+    "Memiliki etos kerja kolaboratif yang kuat dengan predikat Karyawan Terbaik Tahunan (The Best of The Year 2024) kategori Karyawan Paling Kooperatif."
+  ],
+  "careerOverview": "Menggabungkan kepekaan estetika desain visual dan perancangan pengalaman pengguna (UI/UX) dengan eksekusi operasional bisnis e-commerce serta keandalan teknis infrastruktur jaringan internet fiber optik.",
+  "keyHighlights": [
+    {
+      "label": "Rekam Jejak",
+      "value": "4+ Tahun",
+      "context": "Desain, UI/UX, E-Commerce & NOC"
+    },
+    {
+      "label": "Penghargaan",
+      "value": "The Best of The Year 2024",
+      "context": "Kategori Karyawan Paling Kooperatif"
+    },
+    {
+      "label": "Proyek UI/UX Utama",
+      "value": "Cloudpedia & My Internusa",
+      "context": "Platform Hosting, Web CRM & Mobile App"
+    },
+    {
+      "label": "Sertifikasi Terverifikasi",
+      "value": "3 Kredensial Resmi",
+      "context": "MySkill · Creative SID · KarirNex"
+    }
+  ],
+  "skillClusters": [
+    {
+      "id": "uiux-creative",
+      "index": "01",
+      "title": "UI/UX & Creative Design",
+      "summary": "Perancangan arsitektur informasi, wireframe, prototype interaktif untuk web CRM, platform cloud hosting, dan aplikasi mobile, hingga produksi visual branding, kemasan produk manufaktur, dan prosedur pra-cetak.",
+      "tools": [
+        "Figma",
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "CorelDRAW",
+        "Wireframing",
+        "User Flow",
+        "UI Prototyping",
+        "Mobile App & Web Design",
+        "Pre-press & Offset Printing",
+        "Packaging Design"
+      ]
+    },
+    {
+      "id": "video-ai-content",
+      "index": "02",
+      "title": "Video Editing & Creative Content",
+      "summary": "Produksi serial video edukasi, konten pendek TikTok & Instagram Reels, video pengenalan korporat, motion graphics, serta eksplorasi visual inovatif menggunakan ekosistem AI generatif.",
+      "tools": [
+        "CapCut (Masterclass Certified)",
+        "Motion Graphics",
+        "Short-form Video (Reels/TikTok)",
+        "AI Generative Tools (Dreamina, AI Image/TTS)",
+        "Visual Storytelling"
+      ]
+    },
+    {
+      "id": "ecommerce-marketing",
+      "index": "03",
+      "title": "E-Commerce & Digital Marketing",
+      "summary": "Pengelolaan operasional toko marketplace, sinkronisasi stok gudang, optimasi SEO listing produk, manajemen program affiliate, serta host siaran langsung multi-kamera untuk meningkatkan konversi.",
+      "tools": [
+        "Shopee & Tokopedia Seller Center",
+        "Product SEO Optimization",
+        "OBS Studio Live Streaming",
+        "Affiliate Campaign Management",
+        "Inventory Reconciliation"
+      ]
+    },
+    {
+      "id": "noc-support",
+      "index": "04",
+      "title": "Jaringan & Layanan Pelanggan (NOC & CS)",
+      "summary": "Pemantauan infrastruktur jaringan internet retail 24/7, diagnostik redaman kabel fiber optik dan perangkat ONU/ONT, restrukturisasi SOP Customer Service, hingga koordinasi kesiapan teknis JARTAPLOK.",
+      "tools": [
+        "Smart OLT",
+        "MikroTik Winbox",
+        "Fiber Optic Troubleshooting",
+        "ONU/ONT Provisioning",
+        "JARTAPLOK",
+        "Ticketing System",
+        "Call Center Support",
+        "Penyusunan SOP"
+      ]
+    },
+    {
+      "id": "kolaborasi-sop",
+      "index": "05",
+      "title": "Kolaborasi Lintas Divisi & SOP",
+      "summary": "Koordinasi teknis lintas tim pada uji JARTAPLOK 2024, restrukturisasi pelaporan Customer Service ke divisi NOC, manajemen affiliator, serta peraih predikat Karyawan Paling Kooperatif 2024.",
+      "tools": [
+        "Koordinasi JARTAPLOK 2024",
+        "Restrukturisasi SOP CS",
+        "Eskalasi Tiket NOC",
+        "Koordinasi Manufaktur Tiongkok",
+        "Manajemen Affiliator"
+      ]
+    }
+  ],
+  "profilePhoto": "/images/profile/profile-halimik.jpg",
+  "publicCvUrl": "/documents/CV-PUBLIC.pdf",
+  "contact": {
+    "email": "osiverbwi@gmail.com",
+    "phone": "+62 851-3326-3704",
+    "location": "Banyuwangi, Jawa Timur, Indonesia"
+  },
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/halimik",
+    "dribbble": "https://dribbble.com/osiverbwi",
+    "portfolioSlides": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link",
+    "portfolioDrive": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
+  }
+}

@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  fullName: string;
+  shortTitle: string;
+  email: string;
+  city: string;
+  province: string;
+  linkedin?: string;
+  dribbble?: string;
+}
+
+const {
+  title,
+  description,
+  fullName,
+  shortTitle,
+  email,
+  city,
+  province,
+  linkedin,
+  dribbble,
+} = Astro.props;
+
+const sameAs = [linkedin, dribbble].filter(Boolean);
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: fullName,
+  jobTitle: shortTitle,
+  email: `mailto:${email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: city,
+    addressRegion: province,
+    addressCountry: 'ID',
+  },
+  sameAs,
+};
+---
+
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body class="bg-[#05091D] text-[#F5F7FF] antialiased selection:bg-[#176BFF]/40 selection:text-[#F5F7FF]">
+    <slot />
+
+    <script>
+      const revealEls = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-reveal]')
+      );
+      if (
+        revealEls.length > 0 &&
+        'IntersectionObserver' in window &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Research from '../components/Research.astro';
+import Projects from '../components/Projects.astro';
+import Awards from '../components/Awards.astro';
+import Contact from '../components/Contact.astro';
+
+import {
+  awards,
+  buildArchiveFolders,
+  communityServices,
+  educationData,
+  experiences,
+  expertiseData,
+  profile,
+  projects,
+  researchList,
+  teachingData,
+} from '../lib/content';
+
+const archiveFolders = buildArchiveFolders();
+---
+
+<MainLayout
+  title={`${profile.displayName} — ${profile.shortTitle}`}
+  description={profile.shortStatement}
+  fullName={profile.displayName}
+  shortTitle={profile.shortTitle}
+  email={profile.contact.email}
+  city={profile.affiliation.city}
+  province={profile.affiliation.province}
+  linkedin={profile.links.linkedin}
+  dribbble={profile.links.dribbble}
+>
+  <Navbar profile={profile} />
+  <main>
+    <Hero profile={profile} />
+    <About
+      profile={profile}
+      experiences={experiences}
+      educationData={educationData}
+      projectCount={projects.length}
+    />
+    <Research folders={archiveFolders} researchList={researchList} />
+    <Projects projects={projects} />
+    <Awards
+      expertiseData={expertiseData}
+      awards={awards}
+      communityServices={communityServices}
+      teachingData={teachingData}
+      certificationCount={educationData.certifications.length}
+      projectCount={projects.length}
+    />
+    <Contact profile={profile} />
+  </main>
+</MainLayout>

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "cloudpedia-uiux",
+    "title": "Proyek Cloudpedia (Platform Hosting & Domain)",
+    "year": "2025–2026",
+    "category": "UI/UX Design",
+    "organization": "PT. Teknologi Agung Nusantara (Internusa Group)",
+    "role": "UI/UX Designer",
+    "summary": "Perancangan pengalaman pengguna dan antarmuka untuk platform layanan cloud hosting, pencarian domain, serta dasbor pengelolaan mandiri pelanggan.",
+    "deliverables": [
+      "Arsitektur informasi platform hosting dan domain",
+      "Landing page berkonversi tinggi untuk layanan cloud & SSL",
+      "Alur pencarian serta transfer domain yang intuitif",
+      "Dasbor mandiri pelanggan untuk manajemen hosting, SSL, dan tagihan"
+    ],
+    "outcomes": [
+      "Menyederhanakan alur pencarian domain, transfer layanan, dan pengelolaan tagihan dalam satu dasbor terpadu."
+    ],
+    "links": [
+      {
+        "label": "Portofolio Presentasi (Google Slides)",
+        "url": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "my-internusa-crm-app",
+    "title": "Proyek My Internusa (Web CRM & Mobile App)",
+    "year": "2025–2026",
+    "category": "UI/UX Design",
+    "organization": "PT. Teknologi Agung Nusantara (Internusa Group)",
+    "role": "UI/UX Designer",
+    "summary": "Perancangan sistem web CRM internal untuk tim operasional sekaligus aplikasi mobile self-service bagi pelanggan layanan internet.",
+    "deliverables": [
+      "Antarmuka web CRM (manajemen data pelanggan, work order, billing & invoice, helpdesk, dan analitik)",
+      "Aplikasi mobile self-service (cek masa aktif layanan, pembayaran tagihan, reminder, dan pendaftaran promo)"
+    ],
+    "outcomes": [
+      "Menghubungkan alur operasional helpdesk/billing internal dengan kebutuhan layanan mandiri pelanggan di perangkat mobile."
+    ],
+    "links": [
+      {
+        "label": "Portofolio Presentasi (Google Slides)",
+        "url": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "onilink-rebranding-packaging",
+    "title": "Visual Rebranding & Kemasan Produk Onilink",
+    "year": "2025–2026",
+    "category": "Branding & Packaging",
+    "organization": "PT. Teknologi Agung Nusantara (@Onilinkofficial & @AgungStore.id)",
+    "role": "Creative Designer & Lead Rebranding",
+    "summary": "Pembaruan identitas visual merek produk Onilink mulai dari slogan kampanye, mobile branding armada operasional, hingga desain kemasan fisik produksi manufaktur Tiongkok.",
+    "deliverables": [
+      "Konsep visual rebranding merek 'Onilink' dan perumusan slogan kampanye media sosial",
+      "Desain mobile branding untuk armada operasional",
+      "Desain kemasan fisik produk (packaging) siap produksi"
+    ],
+    "outcomes": [
+      "Berkoordinasi langsung dengan pihak manufaktur di Tiongkok untuk memastikan standar warna dan presisi cetak kemasan fisik."
+    ],
+    "links": [
+      {
+        "label": "Repositori Hasil Desain (Google Drive)",
+        "url": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "belajar-bersama-onilink-video",
+    "title": "Serial Video Edukasi 'Belajar Bersama Onilink' & Eksplorasi Dreamina AI",
+    "year": "2025–2026",
+    "category": "Konten Video & AI Kreatif",
+    "organization": "PT. Teknologi Agung Nusantara (@Onilinkofficial)",
+    "role": "Creative Content Creator & Video Editor",
+    "summary": "Produksi serial video edukasi semi-review untuk TikTok dan Instagram Reels guna menjaga retensi audiens, dipadukan eksplorasi visual AI generatif.",
+    "deliverables": [
+      "Serial video pendek edukasi semi-review 'Belajar Bersama Onilink' (TikTok & Instagram Reels)",
+      "Eksplorasi visual AI generatif menggunakan ekosistem Dreamina (efek felt art dan konsep 3D)"
+    ],
+    "outcomes": [
+      "Memaksimalkan retensi audiens di tengah limitasi algoritma platform video pendek serta memperkaya gaya visual kampanye."
+    ],
+    "links": [
+      {
+        "label": "Portofolio Presentasi (Google Slides)",
+        "url": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "ecommerce-live-seo-system",
+    "title": "Optimasi Marketplace, Program Affiliate & Live Streaming OBS",
+    "year": "2025–2026",
+    "category": "E-Commerce & Digital Marketing",
+    "organization": "PT. Teknologi Agung Nusantara (Shopee, Tokopedia, TikTok Shop)",
+    "role": "E-Commerce Specialist & Host Live Marketing",
+    "summary": "Pengelolaan menyeluruh kanal marketplace meliputi sinkronisasi stok gudang, SEO listing produk, manajemen affiliator, hingga siaran langsung multi-kamera.",
+    "deliverables": [
+      "Optimasi SEO listing produk (tata letak visual, spesifikasi teknis, SKU/ID Produk, video ulasan)",
+      "Inisiasi program affiliate marketing beserta manajemen alokasi sampel gratis",
+      "Operasional sistem siaran langsung multi-kamera dengan OBS Studio"
+    ],
+    "outcomes": [
+      "Menjaga ketepatan SLA pemrosesan pesanan, stabilitas rating toko, serta meningkatkan interaksi penonton dan penjualan langsung."
+    ],
+    "links": [],
+    "featured": false
+  },
+  {
+    "id": "isp-visual-brand-system",
+    "title": "Katalog Perangkat Jaringan & Panduan Identitas Merek ISP",
+    "year": "2022–2026",
+    "category": "Desain Grafis & Komunikasi Visual",
+    "organization": "PT Internusa Duta Makmur (IDNET) & PT Cahaya Solusindo Internusa (CSNET)",
+    "role": "Graphic Designer",
+    "summary": "Pengembangan aset promosi digital dan cetak serta pemeliharaan repositori desain untuk memastikan konsistensi merek di seluruh kanal komunikasi ISP.",
+    "deliverables": [
+      "Katalog perangkat keras jaringan, brosur bulanan, banner e-commerce, dan display ads",
+      "Video pendek promosi, video pengenalan korporat, dan motion graphics edukatif",
+      "Pemeliharaan repositori aset dan konsistensi brand guideline"
+    ],
+    "outcomes": [
+      "Menjaga keseragaman visual komunikasi korporat dan promosi layanan internet retail di media cetak maupun digital."
+    ],
+    "links": [
+      {
+        "label": "Repositori Hasil Desain (Google Drive)",
+        "url": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
+      }
+    ],
+    "featured": false
+  },
+  {
+    "id": "jartaplok-sop-noc-2024",
+    "title": "Restrukturisasi SOP Customer Service & Kesiapan Teknis JARTAPLOK",
+    "year": "2024",
+    "category": "Infrastruktur NOC & Standardisasi",
+    "organization": "PT Internusa Duta Makmur (IDNET)",
+    "role": "Support NOC & Inisiator Standardisasi CS",
+    "summary": "Inisiatif pembenahan alur pelaporan gangguan, penyusunan SOP Customer Service, standardisasi verifikasi aktivasi pelanggan baru, dan koordinasi teknis JARTAPLOK.",
+    "deliverables": [
+      "Restrukturisasi sistem pelaporan dan Standar Operasional Prosedur (SOP) Customer Service",
+      "Standardisasi verifikasi konfigurasi aktivasi pelanggan baru",
+      "Koordinasi kesiapan teknis tim IDNET pada Ujian Layanan Jaringan Tetap Lokal (JARTAPLOK)"
+    ],
+    "outcomes": [
+      "Memperlancar eskalasi tiket perbaikan ke divisi Support NOC serta menyukseskan kesiapan teknis JARTAPLOK 2024."
+    ],
+    "links": [],
+    "featured": true
+  },
+  {
+    "id": "sakila-prepress-offset",
+    "title": "Desain Media Cetak Offset/Digital & Prosedur Pra-Cetak",
+    "year": "Pengalaman Terdahulu",
+    "category": "Branding & Packaging",
+    "organization": "Sakila Printing",
+    "role": "Graphic Designer (Pre-Press & Layout)",
+    "summary": "Perancangan berbagai produk cetak bisnis dari pengkajian brief klien hingga kesiapan file produksi mesin cetak.",
+    "deliverables": [
+      "Desain banner, brosur, mobile branding (stiker kendaraan), kalender, undangan, suvenir, dan kartu nama",
+      "Prosedur pra-cetak: imposition layout, konversi warna CMYK, bleed, margin, dan crop marks"
+    ],
+    "outcomes": [
+      "Memastikan akurasi teknis dan presisi warna bersama operator mesin cetak sebelum masuk produksi massal."
+    ],
+    "links": [
+      {
+        "label": "Repositori Hasil Desain (Google Drive)",
+        "url": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
+      }
+    ],
+    "featured": false
+  }
+]

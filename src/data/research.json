@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ux-research-cloudpedia-internusa",
+    "title": "UX Research, Information Architecture & Usability Flow Sistem Layanan Cloud dan CRM",
+    "yearStart": "2025",
+    "yearEnd": "2026",
+    "category": "UX Research & Product Design",
+    "role": "UI/UX Designer",
+    "description": "Penerapan proses UX Research, Customer Journey Mapping (CJM), Information Architecture, dan perancangan prototipe Figma untuk kebutuhan platform Cloudpedia serta ekosistem Web CRM & Mobile App My Internusa.",
+    "outcomes": [
+      "Alur pencarian dan transfer domain terstruktur",
+      "Dasbor mandiri pengelolaan hosting, SSL, dan tagihan",
+      "Prototipe Web CRM dan Mobile App self-service pelanggan"
+    ],
+    "relatedLinks": [
+      {
+        "label": "Portofolio Presentasi (Google Slides)",
+        "url": "https://docs.google.com/presentation/d/1fvqH2Ca5gcVJwyaFfBkdXkr2NePBSxh3osmXMMEOBdQ/edit?usp=drive_link"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "ai-generative-visual-dreamina",
+    "title": "Eksplorasi Ekosistem AI Generatif (Dreamina) untuk Visual Kreatif, Felt Art & Konsep 3D",
+    "yearStart": "2025",
+    "yearEnd": "2026",
+    "category": "Eksplorasi AI & Desain Visual",
+    "role": "Creative Designer",
+    "description": "Integrasi perangkat kecerdasan buatan generatif (Dreamina, AI Image/TTS) dalam alur produksi desain grafis dan konten video pendek guna mengeksplorasi gaya visual baru yang tetap selaras dengan identitas merek.",
+    "outcomes": [
+      "Penerapan efek visual felt art dan konsep 3D untuk materi kampanye",
+      "Efisiensi produksi aset visual konten edukasi TikTok & Instagram Reels"
+    ],
+    "relatedLinks": [
+      {
+        "label": "Repositori Hasil Desain (Google Drive)",
+        "url": "https://drive.google.com/drive/folders/1EL2jJFdgBxhYmndXVEKaFp9q-bR2oe_e?usp=drive_link"
+      }
+    ],
+    "featured": true
+  },
+  {
+    "id": "noc-sop-standardization-2024",
+    "title": "Standardisasi Verifikasi Aktivasi Pelanggan & Alur Eskalasi NOC Fiber Optik",
+    "yearStart": "2024",
+    "yearEnd": "2024",
+    "category": "Operasional Jaringan & SOP",
+    "role": "Support NOC & Customer Service",
+    "description": "Pembenahan struktur pelaporan gangguan, perumusan SOP Customer Service, serta standardisasi pengecekan konfigurasi aktivasi pelanggan baru (Smart OLT, MikroTik Winbox, redaman fiber optik, ONU/ONT).",
+    "outcomes": [
+      "Penerapan SOP Customer Service dan format tiket eskalasi terstruktur",
+      "Mendukung kesiapan teknis tim IDNET pada Ujian Layanan Jaringan Tetap Lokal (JARTAPLOK) 2024"
+    ],
+    "relatedLinks": [],
+    "featured": false
+  }
+]

@@ -1,0 +1,465 @@
+---
+import {
+  Briefcase,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  GraduationCap,
+  Handshake,
+  Layers,
+  MonitorSmartphone,
+  Network,
+  User,
+  Video,
+} from '@lucide/astro';
+import type {
+  EducationData,
+  ExperienceItem,
+  ProfileData,
+} from '../schemas/content-schema';
+
+interface Props {
+  profile: ProfileData;
+  experiences: ExperienceItem[];
+  educationData: EducationData;
+  projectCount: number;
+}
+
+const { profile, experiences, educationData, projectCount } = Astro.props;
+const defaultCluster = profile.skillClusters[0];
+
+// Strictly computed/verified CV statistics
+const heroStats = [
+  { value: '4+', label: 'Tahun Pengalaman' },
+  {
+    value: String(educationData.certifications.length),
+    label: 'Sertifikasi Resmi',
+  },
+  { value: String(projectCount), label: 'Proyek Utama' },
+  { value: '24/7', label: 'Monitoring NOC' },
+];
+---
+
+<section id="tentang" data-reveal class="blueshift-reveal py-16 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Left: Portrait Frame with Dual Glowing Cyan Corner Brackets -->
+      <div class="lg:col-span-5">
+        <div class="relative p-2.5">
+          <!-- Top-Left & Bottom-Right Glowing Cyan Corner Brackets -->
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute top-0 left-0 z-10 h-6 w-6 border-t-2 border-l-2 border-[#16D9F7] shadow-[0_0_12px_rgba(22,217,247,0.45)]"
+          />
+          <span
+            aria-hidden="true"
+            class="pointer-events-none absolute right-0 bottom-0 z-10 h-6 w-6 border-r-2 border-b-2 border-[#16D9F7] shadow-[0_0_12px_rgba(22,217,247,0.45)]"
+          />
+
+          <div class="relative overflow-hidden rounded-2xl border border-[#263653] bg-[#030719]">
+            <img
+              id="about-profile-img"
+              src={profile.profilePhoto}
+              alt={`Foto profil resmi ${profile.displayName}`}
+              referrerpolicy="no-referrer"
+              class="aspect-[4/5] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
+              onerror="this.classList.add('hidden'); document.getElementById('about-profile-fallback')?.classList.remove('hidden');"
+            />
+
+            <div
+              id="about-profile-fallback"
+              class="hidden flex aspect-[4/5] w-full flex-col items-center justify-center bg-gradient-to-br from-[#07132B] to-[#030719] p-6 text-center"
+            >
+              <User class="h-12 w-12 text-[#16D9F7]" aria-hidden="true" />
+              <p class="mt-3 font-display text-lg font-semibold text-[#F5F7FF]">
+                {profile.fullName}
+              </p>
+              <p class="mt-1 text-xs text-[#9DAAC4]">
+                {profile.contact.location}
+              </p>
+            </div>
+
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030719]/92 via-transparent to-transparent"
+            />
+
+            <div class="absolute inset-x-5 bottom-4 flex items-end justify-between gap-2 font-mono text-[11px] text-[#9DAAC4]">
+              <span class="text-[#16D9F7]">{profile.fullName}</span>
+              <span>{profile.affiliation.city.toUpperCase()} — 2026</span>
+            </div>
+          </div>
+
+          <!-- Decorative Cyan Glass Pointer Accent matching 02-about screenshot -->
+          <svg
+            viewBox="0 0 64 76"
+            aria-hidden="true"
+            class="blueshift-float-alt pointer-events-none hidden sm:block absolute top-1/2 -right-5 z-20 h-16 w-14 -translate-y-1/2 drop-shadow-[0_8px_20px_rgba(22,217,247,0.45)]"
+          >
+            <path
+              d="M12 8 L54 34 L34 42 L44 64 L34 68 L24 46 L12 58 Z"
+              fill="#16D9F7"
+              fill-opacity="0.35"
+              stroke="#F5F7FF"
+              stroke-opacity="0.85"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right: Biography, 5 Icon Category Selectors, Panel & Glowing Pixel Statistics -->
+      <div class="flex flex-col justify-between gap-7 lg:col-span-7">
+        <div>
+          <p class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+            [ 02 ] TENTANG SAYA · PROFIL PROFESIONAL
+          </p>
+          <p class="mt-2 font-mono text-xs text-[#9DAAC4]">
+            {profile.affiliation.primaryOrganization}
+          </p>
+          <div class="mt-4 space-y-3.5 text-sm leading-relaxed text-[#F5F7FF]/90 sm:text-base">
+            {profile.biography.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </div>
+
+        <!-- 5 Interactive Icon-Based Category Selectors -->
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <p
+              id="active-skill-caption"
+              class="font-display text-sm font-semibold text-[#F5F7FF]"
+            >
+              {defaultCluster?.title}
+            </p>
+            <span class="font-mono text-[10px] tracking-wider text-[#9DAAC4] uppercase">
+              PILIH FOKUS KEAHLIAN
+            </span>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Kategori keahlian"
+            class="mt-3 flex flex-wrap gap-3"
+          >
+            {
+              profile.skillClusters.map((cluster, idx) => {
+                const isActive = idx === 0;
+                return (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive ? 'true' : 'false'}
+                    aria-label={cluster.title}
+                    title={cluster.title}
+                    data-skill-tab={cluster.id}
+                    data-skill-title={cluster.title}
+                    class={`inline-flex h-14 w-14 items-center justify-center rounded-xl border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16D9F7] ${
+                      isActive
+                        ? 'border-[#16D9F7] bg-[#176BFF]/30 text-[#F5F7FF] shadow-[0_0_24px_-4px_rgba(22,217,247,0.65)]'
+                        : 'border-[#263653] bg-[#07132B]/70 text-[#9DAAC4] hover:border-[#16D9F7]/60 hover:text-[#F5F7FF]'
+                    }`}
+                  >
+                    {cluster.id === 'uiux-creative' && <Layers class="h-5 w-5" aria-hidden="true" />}
+                    {cluster.id === 'video-ai-content' && <Video class="h-5 w-5" aria-hidden="true" />}
+                    {cluster.id === 'ecommerce-marketing' && <MonitorSmartphone class="h-5 w-5" aria-hidden="true" />}
+                    {cluster.id === 'noc-support' && <Network class="h-5 w-5" aria-hidden="true" />}
+                    {cluster.id === 'kolaborasi-sop' && <Handshake class="h-5 w-5" aria-hidden="true" />}
+                  </button>
+                );
+              })
+            }
+          </div>
+
+          <div class="blueshift-surface mt-4 rounded-xl p-5">
+            {
+              profile.skillClusters.map((cluster, idx) => (
+                <div
+                  role="tabpanel"
+                  data-skill-panel={cluster.id}
+                  class={idx === 0 ? '' : 'hidden'}
+                >
+                  <p class="font-mono text-xs font-semibold tracking-wider text-[#16D9F7] uppercase">
+                    {cluster.index} · {cluster.title}
+                  </p>
+                  <p class="mt-2 text-sm leading-relaxed text-[#F5F7FF]/90">
+                    {cluster.summary}
+                  </p>
+                  <p class="mt-3 font-mono text-xs leading-relaxed text-[#9DAAC4]">
+                    {cluster.tools.join(' · ')}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Glowing Pixel-Digital Statistics Row (Verified CV Metrics) -->
+        <div class="grid grid-cols-2 gap-4 border-t border-[#263653] pt-6 sm:grid-cols-4">
+          {
+            heroStats.map((stat) => (
+              <div>
+                <p class="font-pixel blueshift-cyan-glow text-2xl font-bold text-[#F5F7FF] tabular-nums sm:text-3xl">
+                  {stat.value}
+                </p>
+                <p class="mt-1.5 font-mono text-[11px] text-[#9DAAC4]">
+                  {stat.label}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Consolidated Career Timeline & Education/Credentials Drawers inside Section 02 -->
+    <div class="mt-14 border-t border-[#263653] pt-10">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="font-mono text-[11px] tracking-wider text-[#16D9F7] uppercase">
+            REKAM JEJAK &amp; KREDENSIAL RESMI
+          </p>
+          <h3 class="mt-1 font-display text-xl font-bold text-[#F5F7FF]">
+            Riwayat Karier, Pendidikan Vokasi &amp; Sertifikasi Terverifikasi
+          </h3>
+        </div>
+
+        <div class="flex flex-wrap gap-2 rounded-xl border border-[#263653] bg-[#030719]/85 p-1">
+          <button
+            type="button"
+            data-about-drawer="experience"
+            class="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#176BFF] px-4 py-1.5 font-mono text-xs font-semibold text-[#F5F7FF] transition-colors"
+          >
+            <Briefcase class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>PENGALAMAN ({experiences.length})</span>
+          </button>
+          <button
+            type="button"
+            data-about-drawer="education"
+            class="inline-flex min-h-[40px] items-center gap-2 rounded-lg px-4 py-1.5 font-mono text-xs font-semibold text-[#9DAAC4] transition-colors hover:text-[#F5F7FF]"
+          >
+            <GraduationCap class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>PENDIDIKAN &amp; SERTIFIKASI ({educationData.certifications.length})</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Drawer 1: Experience Accordions -->
+      <div id="about-panel-experience" class="mt-6 space-y-3">
+        {
+          experiences.map((exp, idx) => {
+            const isInitiallyOpen = idx === 0;
+            const periodLabel =
+              exp.startDate === exp.endDate
+                ? exp.startDate
+                : `${exp.startDate} – ${exp.endDate}`;
+
+            return (
+              <article class="blueshift-surface overflow-hidden rounded-xl">
+                <button
+                  type="button"
+                  data-exp-toggle={exp.id}
+                  aria-expanded={isInitiallyOpen ? 'true' : 'false'}
+                  class="flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#07132B]/70"
+                >
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-[#9DAAC4]">
+                      <span class="text-[#16D9F7] tabular-nums">0{idx + 1}</span>
+                      <span aria-hidden="true">·</span>
+                      <span class="tabular-nums text-[#F5F7FF]/85">{periodLabel}</span>
+                      {exp.location && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{exp.location}</span>
+                        </>
+                      )}
+                    </div>
+                    <h4 class="mt-1 font-display text-base font-bold text-[#F5F7FF] sm:text-lg">
+                      {exp.role}
+                    </h4>
+                    <p class="mt-0.5 text-xs font-medium text-[#16D9F7]/90">
+                      {exp.organization}
+                    </p>
+                  </div>
+
+                  <span class="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#263653] bg-[#030719]/80 text-[#9DAAC4]">
+                    <ChevronUp
+                      data-exp-icon-up={exp.id}
+                      class={`h-4 w-4 ${isInitiallyOpen ? '' : 'hidden'}`}
+                      aria-hidden="true"
+                    />
+                    <ChevronDown
+                      data-exp-icon-down={exp.id}
+                      class={`h-4 w-4 ${isInitiallyOpen ? 'hidden' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
+
+                <div
+                  data-exp-body={exp.id}
+                  class={`border-t border-[#263653] px-5 py-5 ${
+                    isInitiallyOpen ? '' : 'hidden'
+                  }`}
+                >
+                  <div class="space-y-4">
+                    {exp.divisions.map((division) => (
+                      <div>
+                        <h5 class="font-mono text-xs font-semibold text-[#16D9F7]">
+                          {division.title}
+                        </h5>
+                        <ul class="mt-2 space-y-1.5">
+                          {division.items.map((item) => (
+                            <li class="flex items-start gap-2.5 text-xs leading-relaxed text-[#9DAAC4] sm:text-sm">
+                              <span
+                                aria-hidden="true"
+                                class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#16D9F7]"
+                              />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- Drawer 2: Education & Verified PDF Certifications -->
+      <div
+        id="about-panel-education"
+        class="hidden mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12"
+      >
+        <div class="space-y-3 lg:col-span-5">
+          {
+            educationData.education.map((edu) => (
+              <div class="blueshift-surface rounded-xl p-5">
+                <p class="font-mono text-[11px] text-[#16D9F7] tabular-nums">
+                  {edu.level} · {edu.period}
+                </p>
+                <h4 class="mt-1.5 font-display text-base font-bold text-[#F5F7FF]">
+                  {edu.institution}
+                </h4>
+                <p class="mt-1 text-xs font-medium text-[#9DAAC4]">
+                  {edu.program}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="space-y-3 lg:col-span-7">
+          {
+            educationData.certifications.map((cert) => (
+              <div class="blueshift-surface flex flex-col justify-between gap-3 rounded-xl p-5 sm:flex-row sm:items-center">
+                <div class="min-w-0">
+                  <p class="font-mono text-[11px] text-[#16D9F7] tabular-nums">
+                    {cert.category} · {cert.issuedDate}
+                  </p>
+                  <h4 class="mt-1 font-display text-base font-bold text-[#F5F7FF]">
+                    {cert.title}
+                  </h4>
+                  <p class="mt-0.5 text-xs text-[#9DAAC4]">
+                    {cert.issuer} · {cert.credentialId}
+                  </p>
+                </div>
+
+                <a
+                  href={cert.certificateUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border border-[#263653] bg-[#030719]/90 px-3.5 py-2 font-mono text-[11px] font-semibold text-[#16D9F7] transition-colors hover:border-[#16D9F7] hover:text-[#F5F7FF] whitespace-nowrap"
+                >
+                  <span>BUKA PDF</span>
+                  <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="blueshift-divider mt-16 sm:mt-20" />
+</section>
+
+<script>
+  const skillTabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-skill-tab]')
+  );
+  const skillPanels = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-skill-panel]')
+  );
+  const captionEl = document.getElementById('active-skill-caption');
+
+  skillTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.dataset.skillTab;
+      if (captionEl && tab.dataset.skillTitle) {
+        captionEl.textContent = tab.dataset.skillTitle;
+      }
+      skillTabs.forEach((t) => {
+        const active = t.dataset.skillTab === targetId;
+        t.setAttribute('aria-selected', String(active));
+        t.classList.toggle('border-[#16D9F7]', active);
+        t.classList.toggle('bg-[#176BFF]/30', active);
+        t.classList.toggle('text-[#F5F7FF]', active);
+        t.classList.toggle(
+          'shadow-[0_0_24px_-4px_rgba(22,217,247,0.65)]',
+          active
+        );
+        t.classList.toggle('border-[#263653]', !active);
+        t.classList.toggle('bg-[#07132B]/70', !active);
+        t.classList.toggle('text-[#9DAAC4]', !active);
+      });
+      skillPanels.forEach((panel) => {
+        panel.classList.toggle('hidden', panel.dataset.skillPanel !== targetId);
+      });
+    });
+  });
+
+  const drawerBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-about-drawer]')
+  );
+  const expPanel = document.getElementById('about-panel-experience');
+  const eduPanel = document.getElementById('about-panel-education');
+
+  drawerBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.aboutDrawer;
+      drawerBtns.forEach((b) => {
+        const active = b.dataset.aboutDrawer === target;
+        b.classList.toggle('bg-[#176BFF]', active);
+        b.classList.toggle('text-[#F5F7FF]', active);
+        b.classList.toggle('text-[#9DAAC4]', !active);
+      });
+      expPanel?.classList.toggle('hidden', target !== 'experience');
+      eduPanel?.classList.toggle('hidden', target !== 'education');
+    });
+  });
+
+  document
+    .querySelectorAll<HTMLButtonElement>('[data-exp-toggle]')
+    .forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.expToggle;
+        if (!targetId) return;
+        const body = document.querySelector(`[data-exp-body="${targetId}"]`);
+        const iconUp = document.querySelector(`[data-exp-icon-up="${targetId}"]`);
+        const iconDown = document.querySelector(
+          `[data-exp-icon-down="${targetId}"]`
+        );
+        const willOpen = body?.classList.contains('hidden') ?? false;
+
+        btn.setAttribute('aria-expanded', String(willOpen));
+        body?.classList.toggle('hidden', !willOpen);
+        iconUp?.classList.toggle('hidden', !willOpen);
+        iconDown?.classList.toggle('hidden', willOpen);
+      });
+    });
+</script>

@@ -1,0 +1,316 @@
+---
+import { ExternalLink, FileCheck2, FolderGit2 } from '@lucide/astro';
+import type {
+  CertificationItem,
+  ProfileData,
+  PublicationItem,
+} from '../schemas/content-schema';
+
+interface Props {
+  certifications: CertificationItem[];
+  publications: PublicationItem[];
+  profile: ProfileData;
+}
+
+const { certifications, publications, profile } = Astro.props;
+
+const categories = [
+  'semua',
+  ...Array.from(new Set(certifications.map((c) => c.category))),
+  ...(publications.length > 0 ? ['Publikasi'] : []),
+];
+
+const years = [
+  'semua',
+  ...Array.from(
+    new Set([
+      ...certifications.map((c) => String(c.year)),
+      ...publications.map((p) => String(p.year)),
+    ])
+  ).sort((a, b) => Number(b) - Number(a)),
+];
+---
+
+<section id="kredensial" class="py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-medium text-blue-400">
+          06. Kredensial, Repositori &amp; Publikasi
+        </p>
+        <h2
+          class="blueshift-title-gradient mt-2 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl"
+          style="text-wrap: balance;"
+        >
+          Verifikasi Sertifikat Resmi &amp; Akses Portofolio
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-400">
+          Daftar kredensial terverifikasi beserta tautan akses langsung ke berkas PDF sertifikat, presentasi portofolio, dan folder hasil desain.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div
+          id="cred-category-filters"
+          class="flex flex-wrap items-center gap-1 rounded-lg border border-slate-800/80 bg-slate-900/70 p-1"
+        >
+          {
+            categories.map((cat, idx) => (
+              <button
+                type="button"
+                data-cred-cat={cat}
+                class={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  idx === 0
+                    ? 'bg-blue-600 text-white'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {cat === 'semua' ? 'Semua Bidang' : cat}
+              </button>
+            ))
+          }
+        </div>
+
+        {
+          years.length > 2 && (
+            <div
+              id="cred-year-filters"
+              class="flex flex-wrap items-center gap-1 rounded-lg border border-slate-800/80 bg-slate-900/70 p-1"
+            >
+              {years.map((yr, idx) => (
+                <button
+                  type="button"
+                  data-cred-year={yr}
+                  class={`rounded-md px-3 py-1.5 font-mono text-xs font-medium transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                    idx === 0
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {yr === 'semua' ? 'Semua Tahun' : yr}
+                </button>
+              ))}
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {
+        profile.links.portfolioSlides && (
+          <a
+            href={profile.links.portfolioSlides}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="blueshift-surface blueshift-card-interactive group flex items-start justify-between gap-4 rounded-2xl p-6"
+          >
+            <div>
+              <div class="flex items-center gap-2 text-xs font-medium text-blue-400">
+                <FolderGit2 class="h-4 w-4" aria-hidden="true" />
+                <span>Portofolio Presentasi Online (Google Slides)</span>
+              </div>
+              <h3 class="mt-2 font-display text-lg font-bold text-white group-hover:text-blue-300">
+                Dokumentasi Visual UI/UX &amp; Branding
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                Dokumentasi visual proyek UI/UX, desain branding, konten media sosial, dan materi promosi.
+              </p>
+            </div>
+            <ExternalLink
+              class="mt-1 h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-400"
+              aria-hidden="true"
+            />
+          </a>
+        )
+      }
+
+      {
+        profile.links.portfolioDrive && (
+          <a
+            href={profile.links.portfolioDrive}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="blueshift-surface blueshift-card-interactive group flex items-start justify-between gap-4 rounded-2xl p-6"
+          >
+            <div>
+              <div class="flex items-center gap-2 text-xs font-medium text-blue-400">
+                <FolderGit2 class="h-4 w-4" aria-hidden="true" />
+                <span>Google Drive Repositori Hasil Desain</span>
+              </div>
+              <h3 class="mt-2 font-display text-lg font-bold text-white group-hover:text-blue-300">
+                Arsip Berkas Asli Desain &amp; Multimedia
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-slate-400">
+                Arsip berkas asli karya desain grafis, packaging produk, materi cetak/konveksi, dan aset multimedia.
+              </p>
+            </div>
+            <ExternalLink
+              class="mt-1 h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-400"
+              aria-hidden="true"
+            />
+          </a>
+        )
+      }
+    </div>
+
+    <div class="blueshift-surface mt-6 divide-y divide-slate-800/80 rounded-2xl px-5 sm:px-7">
+      {
+        certifications.map((cert) => (
+          <div
+            data-cred-item
+            data-cred-item-cat={cert.category}
+            data-cred-item-year={String(cert.year)}
+            class="grid grid-cols-1 gap-4 py-6 lg:grid-cols-12 lg:items-center"
+          >
+            <div class="lg:col-span-3">
+              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400">
+                <FileCheck2 class="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{cert.category}</span>
+              </div>
+              <p class="mt-1 font-mono text-xs tabular-nums text-slate-300">
+                {cert.issuedDate}
+              </p>
+            </div>
+
+            <div class="min-w-0 lg:col-span-6">
+              <h3 class="font-display text-lg font-bold text-white">
+                {cert.title}
+              </h3>
+              <p class="mt-0.5 text-sm text-slate-300">{cert.issuer}</p>
+              <p class="mt-2 text-xs leading-relaxed text-slate-400">
+                {cert.competencies}
+              </p>
+            </div>
+
+            <div class="flex flex-col items-start gap-2.5 lg:col-span-3 lg:items-end">
+              <span class="font-mono text-[11px] text-slate-400 tabular-nums lg:text-right">
+                {cert.credentialId}
+              </span>
+              <a
+                href={cert.certificateUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-950/40 px-4 py-2 text-xs font-semibold text-blue-300 transition-colors hover:border-blue-400 hover:bg-blue-900/50 hover:text-white whitespace-nowrap"
+              >
+                <span>Unduh Berkas PDF</span>
+                <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        ))
+      }
+
+      {
+        publications.map((pub) => (
+          <div
+            data-cred-item
+            data-cred-item-cat="Publikasi"
+            data-cred-item-year={String(pub.year)}
+            class="grid grid-cols-1 gap-4 py-6 lg:grid-cols-12 lg:items-center"
+          >
+            <div class="lg:col-span-3">
+              <span class="text-xs font-medium text-blue-400">{pub.type}</span>
+              <p class="mt-1 font-mono text-xs tabular-nums text-slate-300">
+                {pub.year}
+              </p>
+            </div>
+
+            <div class="min-w-0 lg:col-span-6">
+              <h3 class="font-display text-lg font-bold text-white">
+                {pub.title}
+              </h3>
+              <p class="mt-1 text-sm text-slate-300">
+                {pub.authors.join(', ')} — {pub.venue}
+              </p>
+              {pub.doi && (
+                <p class="mt-1 font-mono text-xs text-slate-400">
+                  DOI: {pub.doi}
+                </p>
+              )}
+            </div>
+
+            <div class="flex lg:col-span-3 lg:justify-end">
+              {pub.url && (
+                <a
+                  href={pub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-lg border border-blue-500/40 bg-blue-950/40 px-4 py-2 text-xs font-semibold text-blue-300 transition-colors hover:border-blue-400 hover:text-white whitespace-nowrap"
+                >
+                  <span>Buka Tautan</span>
+                  <ExternalLink class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
+        ))
+      }
+
+      <div
+        id="cred-empty-state"
+        class="hidden py-10 text-center text-sm text-slate-400"
+      >
+        Tidak ada kredensial yang sesuai dengan filter yang dipilih.
+      </div>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="blueshift-divider mt-16 sm:mt-20" />
+</section>
+
+<script>
+  const catBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-cred-cat]')
+  );
+  const yearBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-cred-year]')
+  );
+  const credItems = Array.from(
+    document.querySelectorAll<HTMLElement>('[data-cred-item]')
+  );
+  const credEmpty = document.getElementById('cred-empty-state');
+
+  let selectedCat = 'semua';
+  let selectedYear = 'semua';
+
+  const applyCredFilter = () => {
+    let visible = 0;
+    credItems.forEach((item) => {
+      const catMatch =
+        selectedCat === 'semua' || item.dataset.credItemCat === selectedCat;
+      const yearMatch =
+        selectedYear === 'semua' || item.dataset.credItemYear === selectedYear;
+      const show = catMatch && yearMatch;
+      item.classList.toggle('hidden', !show);
+      if (show) visible += 1;
+    });
+    credEmpty?.classList.toggle('hidden', visible > 0);
+  };
+
+  catBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedCat = btn.dataset.credCat ?? 'semua';
+      catBtns.forEach((b) => {
+        const active = (b.dataset.credCat ?? '') === selectedCat;
+        b.classList.toggle('bg-blue-600', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('text-slate-400', !active);
+      });
+      applyCredFilter();
+    });
+  });
+
+  yearBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedYear = btn.dataset.credYear ?? 'semua';
+      yearBtns.forEach((b) => {
+        const active = (b.dataset.credYear ?? '') === selectedYear;
+        b.classList.toggle('bg-blue-600', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('text-slate-400', !active);
+      });
+      applyCredFilter();
+    });
+  });
+</script>

@@ -1,0 +1,86 @@
+{
+  "banner": {
+    "kicker": "05 · EKOSISTEM STUDIO & KEPAKARAN",
+    "headline": "Desain, UI/UX, E-Commerce & Operasi Teknis",
+    "location": "Banyuwangi · Jawa Timur, Indonesia"
+  },
+  "expertiseRows": [
+    {
+      "code": "01",
+      "title": "UI/UX & Product Design",
+      "subtitle": "Arsitektur Informasi & Sistem Web/Mobile",
+      "description": "Perancangan wireframe Figma, alur pengguna (CJM), antarmuka Web CRM My Internusa, platform hosting Cloudpedia, hingga aplikasi mobile self-service.",
+      "scope": "Figma · CRM · Cloud",
+      "targetSection": "#proyek"
+    },
+    {
+      "code": "02",
+      "title": "Branding & Packaging",
+      "subtitle": "Identitas Visual & Kemasan Manufaktur",
+      "description": "Pembaruan identitas visual merek Onilink, mobile branding armada operasional, slogan kampanye, dan desain kemasan siap produksi bersama manufaktur Tiongkok.",
+      "scope": "AI · Corel · Packaging",
+      "targetSection": "#proyek"
+    },
+    {
+      "code": "03",
+      "title": "Pre-Press & Desain Cetak",
+      "subtitle": "Komunikasi Visual & Offset/Digital Printing",
+      "description": "Pengembangan katalog perangkat ISP, brosur, banner, serta prosedur pra-cetak (imposition layout, konversi CMYK, bleed, margin, dan crop marks).",
+      "scope": "CMYK · Pre-Press · Print",
+      "targetSection": "#archive"
+    },
+    {
+      "code": "04",
+      "title": "E-Commerce & Video Kreatif",
+      "subtitle": "Marketplace, Affiliate & AI Content",
+      "description": "Optimasi SEO Shopee/Tokopedia, inisiasi program affiliate, host live streaming OBS multi-kamera, serial video pendek CapCut, serta eksplorasi Dreamina AI.",
+      "scope": "SEO · OBS · CapCut",
+      "targetSection": "#proyek"
+    },
+    {
+      "code": "05",
+      "title": "NOC & Standardisasi SOP",
+      "subtitle": "Infrastruktur Jaringan & Layanan Pelanggan",
+      "description": "Monitoring jaringan retail 24/7 (Smart OLT & MikroTik Winbox), diagnostik fiber optik/ONU, restrukturisasi SOP CS, dan koordinasi teknis JARTAPLOK 2024.",
+      "scope": "24/7 · OLT · SOP",
+      "targetSection": "#tentang"
+    }
+  ],
+  "processStages": [
+    {
+      "step": "01",
+      "code": "IDENTIFIKASI",
+      "title": "Identifikasi",
+      "description": "Mengkaji creative brief klien, riset UX (CJM), serta memetakan kendala teknis jaringan maupun kebutuhan konversi produk."
+    },
+    {
+      "step": "02",
+      "code": "PERUMUSAN",
+      "title": "Perumusan",
+      "description": "Menyusun arsitektur informasi, wireframe Figma, arah visual branding, serta prosedur kerja dan SOP operasional."
+    },
+    {
+      "step": "03",
+      "code": "PELAKSANAAN",
+      "title": "Pelaksanaan",
+      "description": "Eksekusi prototipe antarmuka, file pra-cetak CMYK/packaging, produksi video pendek & live OBS, hingga provisioning jaringan."
+    },
+    {
+      "step": "04",
+      "code": "DISEMINASI",
+      "title": "Diseminasi",
+      "description": "Usability testing, verifikasi presisi cetak manufaktur, aktivasi layanan, serta dokumentasi repositori aset dan SOP."
+    }
+  ],
+  "verifiedAffiliations": [
+    "PT. Teknologi Agung Nusantara",
+    "Internusa Group",
+    "PT Internusa Duta Makmur (IDNET)",
+    "PT Cahaya Solusindo Internusa (CSNET)",
+    "Sakila Printing",
+    "BPVP Banyuwangi",
+    "KarirNex",
+    "MySkill",
+    "Creative SID Academy"
+  ]
+}
