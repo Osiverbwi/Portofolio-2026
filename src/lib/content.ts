@@ -8,6 +8,7 @@ import communityServiceRaw from '../data/community-service.json';
 import awardsRaw from '../data/awards.json';
 import teachingRaw from '../data/teaching.json';
 import expertiseRaw from '../data/expertise.json';
+import reposRaw from '../data/repos.json';
 
 import {
   AwardListSchema,
@@ -18,6 +19,7 @@ import {
   ProfileSchema,
   ProjectListSchema,
   PublicationListSchema,
+  RepoShowcaseListSchema,
   ResearchListSchema,
   TeachingDataSchema,
 } from '../schemas/content-schema';
@@ -32,6 +34,7 @@ export const communityServices = CommunityServiceListSchema.parse(communityServi
 export const awards = AwardListSchema.parse(awardsRaw);
 export const teachingData = TeachingDataSchema.parse(teachingRaw);
 export const expertiseData = ExpertiseDataSchema.parse(expertiseRaw);
+export const repoShowcases = RepoShowcaseListSchema.parse(reposRaw);
 
 export interface ArchiveEntry {
   id: string;

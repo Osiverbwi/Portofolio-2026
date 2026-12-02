@@ -7,12 +7,14 @@ import {
   expertiseData,
   profile,
   projects,
+  repoShowcases,
   researchList,
 } from '../lib/content';
 
 const initialPayload = {
   profile,
   projects,
+  repoShowcases,
   experiences,
   educationData,
   awards,
@@ -220,6 +222,9 @@ const mediaSlots = [
           <button type="button" data-tab="projects" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
             Semua Proyek
           </button>
+          <button type="button" data-tab="repos" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
+            Repo &amp; Demo Live
+          </button>
           <button type="button" data-tab="profile" class="studio-tab rounded-xl px-4 py-2.5 text-sm font-medium transition cursor-pointer">
             Profil &amp; Kontak
           </button>
@@ -360,6 +365,36 @@ const mediaSlots = [
           </div>
 
           <div id="projects-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB: REPO GITHUB & DEMO LIVE -->
+        <section id="tab-repos" class="tab-panel hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5">
+            <div>
+              <h2 class="text-lg font-bold">Repositori GitHub &amp; Demo Website Live</h2>
+              <p class="text-xs text-[#9DAAC4]">
+                Tambahkan link repo GitHub beserta link demo website live agar tampil di portofolio Anda.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                id="btn-add-repo"
+                type="button"
+                class="rounded-xl border border-[#16D9F7]/50 bg-[#16D9F7]/10 px-4 py-2 text-xs font-semibold text-[#16D9F7] hover:bg-[#16D9F7]/20 cursor-pointer"
+              >
+                + Tambah Repo &amp; Demo
+              </button>
+              <button
+                type="button"
+                data-save-target="repos"
+                class="btn-save-json rounded-xl bg-[#176BFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#176BFF]/90 cursor-pointer"
+              >
+                Simpan &amp; Publish Repo
+              </button>
+            </div>
+          </div>
+
+          <div id="repos-list" class="space-y-4"></div>
         </section>
 
         <!-- TAB 4: PROFILE & CONTACT -->
@@ -711,9 +746,23 @@ const mediaSlots = [
       [key: string]: unknown;
     }
 
+    interface RepoShowcaseItem {
+      id: string;
+      name: string;
+      repoName: string;
+      year: string;
+      description: string;
+      techStack: string[];
+      repoUrl: string;
+      demoUrl?: string;
+      thumbnail?: string;
+      featured: boolean;
+    }
+
     interface InitialPayload {
       profile: ProfileData;
       projects: ProjectItem[];
+      repoShowcases: RepoShowcaseItem[];
       experiences: ExperienceItem[];
       educationData: EducationData;
       awards: AwardItem[];
@@ -1803,8 +1852,138 @@ const mediaSlots = [
           await saveJsonTarget('src/data/awards.json', state.awards);
         } else if (target === 'research') {
           await saveJsonTarget('src/data/research.json', state.researchList);
+        } else if (target === 'repos') {
+          await saveJsonTarget('src/data/repos.json', state.repoShowcases);
         }
       });
+    });
+
+    // Visual Repo & Demo Live Renderer
+    function renderReposList() {
+      const container = document.getElementById('repos-list')!;
+      container.innerHTML = '';
+      (state.repoShowcases || []).forEach((repo, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-[#263653] bg-[#07132B]/80 p-5 space-y-3';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-xs text-[#16D9F7]">REPO &amp; DEMO #${idx + 1}</span>
+              <label class="inline-flex items-center gap-1.5 text-xs text-[#9DAAC4] cursor-pointer">
+                <input type="checkbox" data-repo-field="featured" data-idx="${idx}" ${repo.featured ? 'checked' : ''} class="accent-[#176BFF]" />
+                Tampilkan di Website
+              </label>
+            </div>
+            <button type="button" data-del-repo="${idx}" class="text-xs text-red-400 hover:text-red-300 cursor-pointer">Hapus</button>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Nama Aplikasi / Proyek</label>
+              <input type="text" data-repo-field="name" data-idx="${idx}" value="${escapeHtml(repo.name)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Nama Repo GitHub (contoh: Osiverbwi/UMKM)</label>
+              <input type="text" data-repo-field="repoName" data-idx="${idx}" value="${escapeHtml(repo.repoName)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">URL Repo GitHub</label>
+              <input type="url" data-repo-field="repoUrl" data-idx="${idx}" value="${escapeHtml(repo.repoUrl)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">URL Demo Live (Vercel / GitHub Pages)</label>
+              <input type="url" data-repo-field="demoUrl" data-idx="${idx}" value="${escapeHtml(repo.demoUrl || '')}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tahun</label>
+              <input type="text" data-repo-field="year" data-idx="${idx}" value="${escapeHtml(repo.year)}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-[#9DAAC4]">Tech Stack (pisahkan dengan koma)</label>
+              <input type="text" data-repo-field="techStack" data-idx="${idx}" value="${escapeHtml((repo.techStack || []).join(', '))}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-mono text-[#9DAAC4]">Deskripsi Singkat</label>
+              <textarea rows="2" data-repo-field="description" data-idx="${idx}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-sm">${escapeHtml(repo.description)}</textarea>
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-end gap-2">
+              <div class="flex-1 min-w-[200px]">
+                <label class="block text-xs font-mono text-[#9DAAC4]">Gambar Preview (Opsional)</label>
+                <input type="text" data-repo-field="thumbnail" data-idx="${idx}" value="${escapeHtml(repo.thumbnail || '')}" class="mt-1 w-full rounded-xl border border-[#263653] bg-[#030719] px-3 py-2 text-xs font-mono" />
+              </div>
+              <label class="cursor-pointer rounded-xl border border-[#16D9F7]/40 bg-[#16D9F7]/10 px-3 py-2 text-xs font-medium text-[#16D9F7] hover:bg-[#16D9F7]/20">
+                Upload Gambar
+                <input type="file" accept="image/*" class="hidden repo-upload-input" data-idx="${idx}" />
+              </label>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-repo-field]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.idx);
+          const field = el.dataset.repoField as keyof RepoShowcaseItem;
+          if (field === 'featured') {
+            state.repoShowcases[idx].featured = (el as HTMLInputElement).checked;
+          } else if (field === 'techStack') {
+            state.repoShowcases[idx].techStack = el.value.split(',').map((s) => s.trim()).filter(Boolean);
+          } else if (field === 'name' || field === 'repoName' || field === 'repoUrl' || field === 'demoUrl' || field === 'year' || field === 'description' || field === 'thumbnail') {
+            state.repoShowcases[idx][field] = el.value;
+          }
+        });
+      });
+
+      container.querySelectorAll<HTMLButtonElement>('[data-del-repo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.repoShowcases.splice(Number(btn.dataset.delRepo), 1);
+          renderReposList();
+        });
+      });
+
+      container.querySelectorAll<HTMLInputElement>('.repo-upload-input').forEach((input) => {
+        input.addEventListener('change', async () => {
+          const file = input.files?.[0];
+          const idx = Number(input.dataset.idx);
+          if (!file) return;
+          const safeName = `${Date.now()}-${file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-')}`;
+          const repoPath = `public/images/projects/${safeName}`;
+          const publicUrl = `/images/projects/${safeName}`;
+          if (localOnlyMode) {
+            state.repoShowcases[idx].thumbnail = publicUrl;
+            renderReposList();
+            showStatus(`Mode Lokal: Simpan file ke <code>${repoPath}</code>.`, 'info');
+            return;
+          }
+          try {
+            showStatus(`Mengunggah gambar ${safeName}...`, 'info');
+            const b64 = arrayBufferToBase64(await file.arrayBuffer());
+            await commitFileToGitHub(repoPath, b64, `chore(media): upload repo preview ${safeName}`);
+            state.repoShowcases[idx].thumbnail = publicUrl;
+            renderReposList();
+            showStatus(`Gambar diunggah! Klik <strong>Simpan &amp; Publish Repo</strong>.`, 'success');
+          } catch (err) {
+            showStatus((err as Error).message, 'error');
+          }
+        });
+      });
+    }
+
+    document.getElementById('btn-add-repo')?.addEventListener('click', () => {
+      if (!state.repoShowcases) state.repoShowcases = [];
+      state.repoShowcases.unshift({
+        id: `repo-${Date.now()}`,
+        name: 'Proyek Web Baru',
+        repoName: 'Osiverbwi/nama-repo',
+        year: '2026',
+        description: 'Deskripsi singkat aplikasi atau website.',
+        techStack: ['HTML', 'JavaScript'],
+        repoUrl: 'https://github.com/Osiverbwi/',
+        demoUrl: 'https://',
+        thumbnail: '/images/research/studio-workspace.jpg',
+        featured: true,
+      });
+      renderReposList();
     });
 
     function escapeHtml(str: string): string {
@@ -1818,6 +1997,7 @@ const mediaSlots = [
     function renderAll() {
       renderSkills();
       renderProjects();
+      renderReposList();
       renderProfileForm();
       renderHeaderFooterForm();
       renderExperienceList();

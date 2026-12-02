@@ -1,12 +1,14 @@
 ---
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, X } from '@lucide/astro';
-import type { ProjectItem } from '../schemas/content-schema';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Code2, ExternalLink, Globe, X } from '@lucide/astro';
+import type { ProjectItem, RepoShowcaseItem } from '../schemas/content-schema';
 
 interface Props {
   projects: ProjectItem[];
+  repos?: RepoShowcaseItem[];
 }
 
-const { projects } = Astro.props;
+const { projects, repos = [] } = Astro.props;
+const featuredRepos = repos.filter((r) => r.featured);
 const featuredProjects = projects.filter((p) => p.featured);
 const categories = [
   'semua',
@@ -319,6 +321,93 @@ const totalCountLabel = padTwo(featuredProjects.length);
         })
       }
     </div>
+
+    <!-- GitHub Repositories & Live Website Demos -->
+    {featuredRepos.length > 0 && (
+      <div class="mt-20 border-t border-dashed border-[#263653] pt-16">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p data-motion="subheading" class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+              — [ 04B ] REPOSITORI GITHUB &amp; DEMO LIVE
+            </p>
+            <h3 data-motion="heading" class="blueshift-silver-gradient mt-2 font-display text-2xl font-bold tracking-[-0.02em] sm:text-4xl">
+              APLIKASI WEB &amp; DEMO INTERAKTIF
+            </h3>
+          </div>
+          <p data-motion="text" class="max-w-md text-xs leading-relaxed text-[#9DAAC4] sm:text-sm">
+            Koleksi repositori GitHub dan demo website yang dapat langsung dicoba secara online.
+          </p>
+        </div>
+
+        <div data-motion="stagger" class="mt-10 grid gap-6 md:grid-cols-2">
+          {featuredRepos.map((repo) => (
+            <article class="blueshift-surface blueshift-card-interactive flex flex-col justify-between overflow-hidden rounded-2xl p-5 sm:p-6">
+              <div>
+                {repo.thumbnail && (
+                  <div class="mb-4 aspect-[16/9] overflow-hidden rounded-xl border border-[#263653] bg-[#030719]">
+                    <img
+                      src={repo.thumbnail}
+                      alt={repo.name}
+                      class="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                    />
+                  </div>
+                )}
+
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-[#16D9F7]/35 bg-[#16D9F7]/10 px-2.5 py-0.5 text-[#16D9F7]">
+                    <Code2 class="h-3 w-3" aria-hidden="true" />
+                    <span>{repo.repoName}</span>
+                  </span>
+                  <span class="text-[#9DAAC4] tabular-nums">{repo.year}</span>
+                </div>
+
+                <h4 class="mt-3 font-display text-xl font-bold text-[#F5F7FF]">
+                  {repo.name}
+                </h4>
+                <p class="mt-2 text-sm leading-relaxed text-[#9DAAC4]">
+                  {repo.description}
+                </p>
+
+                {repo.techStack.length > 0 && (
+                  <div class="mt-4 flex flex-wrap gap-1.5">
+                    {repo.techStack.map((tech) => (
+                      <span class="rounded-md border border-[#263653] bg-[#030719]/80 px-2.5 py-1 font-mono text-[11px] text-[#9DAAC4]">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-[#263653]/80 pt-4">
+                {repo.demoUrl && (
+                  <a
+                    href={repo.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-gradient-to-r from-[#176BFF] to-[#16D9F7] px-5 py-2 font-mono text-xs font-semibold text-[#F5F7FF] shadow-[0_0_24px_-6px_rgba(22,217,247,0.6)] transition hover:-translate-y-0.5 hover:brightness-110"
+                  >
+                    <Globe class="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>BUKA DEMO LIVE</span>
+                    <ArrowUpRight class="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                <a
+                  href={repo.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#263653] bg-[#030719]/80 px-4 py-2 font-mono text-xs font-medium text-[#F5F7FF] transition hover:border-[#16D9F7] hover:text-[#16D9F7]"
+                >
+                  <Code2 class="h-3.5 w-3.5 text-[#16D9F7]" aria-hidden="true" />
+                  <span>REPO GITHUB</span>
+                  <ExternalLink class="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
 
     <!-- Contrasting NEXT CONTRIBUTION Panel between Projects & Kepakaran -->
     <div data-motion="media" class="mt-20 overflow-hidden rounded-3xl border border-[#16D9F7]/35 bg-gradient-to-r from-[#07132B] via-[#05091D] to-[#07132B] p-6 shadow-[0_24px_64px_-24px_rgba(23,107,255,0.5)] sm:p-10">

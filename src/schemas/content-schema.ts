@@ -133,6 +133,21 @@ export const ProjectItemSchema = z.object({
 
 export const ProjectListSchema = z.array(ProjectItemSchema);
 
+export const RepoShowcaseItemSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  repoName: z.string().min(1),
+  year: z.string().min(1),
+  description: z.string().min(1),
+  techStack: z.array(z.string().min(1)),
+  repoUrl: z.string().url(),
+  demoUrl: z.string().url().or(z.literal('')).optional().default(''),
+  thumbnail: z.string().optional().default(''),
+  featured: z.boolean().default(true),
+});
+
+export const RepoShowcaseListSchema = z.array(RepoShowcaseItemSchema);
+
 export const ResearchItemSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
@@ -240,6 +255,7 @@ export type ExperienceItem = z.infer<typeof ExperienceItemSchema>;
 export type EducationData = z.infer<typeof EducationDataSchema>;
 export type CertificationItem = z.infer<typeof CertificationItemSchema>;
 export type ProjectItem = z.infer<typeof ProjectItemSchema>;
+export type RepoShowcaseItem = z.infer<typeof RepoShowcaseItemSchema>;
 export type ResearchItem = z.infer<typeof ResearchItemSchema>;
 export type AwardItem = z.infer<typeof AwardItemSchema>;
 export type PublicationItem = z.infer<typeof PublicationItemSchema>;

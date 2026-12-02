@@ -1,0 +1,19 @@
+[
+  {
+    "id": "kedaipay-umkm",
+    "name": "KedaiPay — UMKM Digital Payment & Cafe POS",
+    "repoName": "Osiverbwi/UMKM",
+    "year": "2026",
+    "description": "Platform pembayaran digital UMKM, sistem kasir (POS) multi-outlet, dan manajemen operasional kafe berbasis web yang dapat diakses langsung melalui demo interaktif.",
+    "techStack": [
+      "JavaScript",
+      "HTML5 & CSS3",
+      "Multi-Outlet POS",
+      "Digital Payment"
+    ],
+    "repoUrl": "https://github.com/Osiverbwi/UMKM",
+    "demoUrl": "https://osiverbwi.github.io/UMKM/",
+    "thumbnail": "/images/research/studio-workspace.jpg",
+    "featured": true
+  }
+]
