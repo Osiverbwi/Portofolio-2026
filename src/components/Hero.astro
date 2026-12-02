@@ -32,7 +32,7 @@ const marqueeItems = [
 
   <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
     <!-- Top Dual Metadata Row -->
-    <div class="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-wider text-[#9DAAC4]">
+    <div data-motion="subheading" data-motion-hero class="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-wider text-[#9DAAC4]">
       <div>
         <p class="text-[#16D9F7]">[ 01 ] PORTOFOLIO PROFESIONAL</p>
         <p class="mt-0.5 text-[#F5F7FF]/90">{profile.shortTitle.toUpperCase()}</p>
@@ -50,6 +50,9 @@ const marqueeItems = [
       <!-- Translucent 3D Glass Orb Asset (subtle atmospheric layer) -->
       <div
         aria-hidden="true"
+        data-motion="media"
+        data-motion-hero
+        data-motion-delay="2"
         class="pointer-events-none hidden md:block absolute -top-10 right-24 z-0 h-52 w-52 overflow-hidden rounded-full opacity-65 lg:h-64 lg:w-64"
       >
         <img
@@ -115,12 +118,12 @@ const marqueeItems = [
 
       <div class="relative z-10 space-y-2 sm:space-y-3">
         <!-- Row 1: Giant Silver Display Word -->
-        <h1 class="blueshift-silver-gradient font-display text-[clamp(3.1rem,10vw,7.4rem)] font-bold leading-[0.88] tracking-[-0.04em]">
+        <h1 data-motion="heading" data-motion-hero data-motion-delay="1" class="blueshift-silver-gradient font-display text-[clamp(3.1rem,10vw,7.4rem)] font-bold leading-[0.88] tracking-[-0.04em]">
           KARYA &amp;
         </h1>
 
         <!-- Row 2: Identity Lockup + Luminous Cyan Glass Capsule with Pixel Font -->
-        <div class="flex flex-wrap items-center gap-4 sm:gap-7 sm:pl-10 lg:pl-24">
+        <div data-motion="subheading" data-motion-hero data-motion-delay="2" class="flex flex-wrap items-center gap-4 sm:gap-7 sm:pl-10 lg:pl-24">
           <div class="flex items-center gap-3">
             <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#16D9F7]/50 bg-[#176BFF]/25 font-pixel text-xs font-bold text-[#16D9F7] shadow-[0_0_22px_rgba(22,217,247,0.45)]">
               HL
@@ -139,7 +142,7 @@ const marqueeItems = [
         </div>
 
         <!-- Row 3: Giant Silver Display Finishing Line -->
-        <p class="blueshift-silver-gradient font-display text-[clamp(2.8rem,9.2vw,6.8rem)] font-bold leading-[0.9] tracking-[-0.04em] sm:text-right">
+        <p data-motion="heading" data-motion-hero data-motion-delay="3" class="blueshift-silver-gradient font-display text-[clamp(2.8rem,9.2vw,6.8rem)] font-bold leading-[0.9] tracking-[-0.04em] sm:text-right">
           BATAS LAYAR.
         </p>
       </div>
@@ -147,7 +150,7 @@ const marqueeItems = [
 
     <!-- Bottom-Left Profile Introduction + 3 Action CTAs -->
     <div class="relative z-10 mt-12 flex flex-col justify-between gap-6 sm:mt-16 md:flex-row md:items-end">
-      <div class="max-w-lg">
+      <div data-motion="text" data-motion-hero data-motion-delay="4" class="max-w-lg">
         <p class="font-mono text-[11px] tracking-wider text-[#16D9F7]">
           {profile.displayName.toUpperCase()} · {profile.affiliation.primaryOrganization.toUpperCase()}
         </p>

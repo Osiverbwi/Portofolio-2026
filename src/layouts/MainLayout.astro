@@ -84,13 +84,22 @@ const personSchema = {
     <slot />
 
     <script>
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const revealEls = Array.from(
         document.querySelectorAll<HTMLElement>('[data-reveal]')
       );
+      const motionEls = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-motion]')
+      );
+
+      if (!prefersReducedMotion) {
+        document.documentElement.classList.add('js-motion-ready');
+      }
+
       if (
         revealEls.length > 0 &&
         'IntersectionObserver' in window &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        !prefersReducedMotion
       ) {
         const io = new IntersectionObserver(
           (entries) => {
@@ -108,10 +117,40 @@ const personSchema = {
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
 
+      // Reusable scroll-triggered & hero entrance motion observer
+      const heroMotionEls = motionEls.filter((el) => el.hasAttribute('data-motion-hero'));
+      const scrollMotionEls = motionEls.filter((el) => !el.hasAttribute('data-motion-hero'));
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        motionEls.forEach((el) => el.classList.add('is-inview'));
+      } else {
+        if (heroMotionEls.length > 0) {
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              heroMotionEls.forEach((el) => el.classList.add('is-inview'));
+            });
+          });
+        }
+
+        if (scrollMotionEls.length > 0) {
+          const motionIo = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-inview');
+                  motionIo.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: '0px 0px -6% 0px', threshold: 0.1 }
+          );
+          scrollMotionEls.forEach((el) => motionIo.observe(el));
+        }
+      }
+
       // Overlay curtain transition when navigating between frames (#beranda, #tentang, #arsip, #proyek, #kepakaran, #kontak)
       const curtain = document.getElementById('blueshift-frame-curtain');
       const curtainLabel = document.getElementById('curtain-frame-label');
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const frameNames: Record<string, string> = {
         '#beranda': '01 // BERANDA',
         '#tentang': '02 // TENTANG SAYA',

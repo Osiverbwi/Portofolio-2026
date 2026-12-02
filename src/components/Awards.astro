@@ -79,7 +79,7 @@ const hasTeaching =
 <section id="kepakaran" data-reveal class="blueshift-reveal py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <!-- Wide Photographic Banner -->
-    <div class="blueshift-surface relative overflow-hidden rounded-3xl p-2.5 sm:p-3">
+    <div data-motion="media" class="blueshift-surface relative overflow-hidden rounded-3xl p-2.5 sm:p-3">
       <div class="relative aspect-[16/9] max-h-[440px] w-full overflow-hidden rounded-2xl bg-[#030719]">
         <img
           src="/images/research/studio-workspace.jpg"
@@ -111,19 +111,19 @@ const hasTeaching =
     <div class="mt-16">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+          <p data-motion="subheading" class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
             DISIPLIN INTI · TERVERIFIKASI
           </p>
-          <h2 class="blueshift-silver-gradient mt-2 font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl">
+          <h2 data-motion="heading" class="blueshift-silver-gradient mt-2 font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl">
             BIDANG KEPAKARAN.
           </h2>
         </div>
-        <p class="max-w-md text-xs leading-relaxed text-[#9DAAC4] sm:text-sm">
+        <p data-motion="text" class="max-w-md text-xs leading-relaxed text-[#9DAAC4] sm:text-sm">
           Lima pilar kompetensi profesional dari desain visual dan UI/UX hingga e-commerce serta dukungan teknis NOC.
         </p>
       </div>
 
-      <div class="mt-8 divide-y divide-[#263653] border-y border-[#263653]">
+      <div data-motion="stagger" class="mt-8 divide-y divide-[#263653] border-y border-[#263653]">
         {
           expertiseData.expertiseRows.map((row) => (
             <div class="group grid grid-cols-1 items-center gap-4 py-6 transition-colors hover:bg-[#07132B]/45 md:grid-cols-12 md:px-2">

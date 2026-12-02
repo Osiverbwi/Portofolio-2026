@@ -72,21 +72,22 @@ const totalCountLabel = padTwo(featuredProjects.length);
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
       <div class="max-w-2xl">
-        <p class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+        <p data-motion="subheading" class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
           — [ 04 ] PROYEK &amp; STUDI KASUS PILIHAN
         </p>
         <h2
+          data-motion="heading"
           class="blueshift-silver-gradient mt-2 font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl"
           style="text-wrap: balance;"
         >
           PROYEK TERPILIH
         </h2>
-        <p class="mt-3 text-sm leading-relaxed text-[#9DAAC4]">
+        <p data-motion="text" class="mt-3 text-sm leading-relaxed text-[#9DAAC4]">
           Karya unggulan dalam desain UI/UX, rebranding &amp; packaging produk, produksi konten edukasi, serta standardisasi infrastruktur NOC.
         </p>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1 rounded-xl border border-[#263653] bg-[#07132B]/75 p-1">
+      <div data-motion="subheading" data-motion-delay="2" class="flex flex-wrap items-center gap-1 rounded-xl border border-[#263653] bg-[#07132B]/75 p-1">
         {
           categories.map((cat, idx) => (
             <button
@@ -320,7 +321,7 @@ const totalCountLabel = padTwo(featuredProjects.length);
     </div>
 
     <!-- Contrasting NEXT CONTRIBUTION Panel between Projects & Kepakaran -->
-    <div class="mt-20 overflow-hidden rounded-3xl border border-[#16D9F7]/35 bg-gradient-to-r from-[#07132B] via-[#05091D] to-[#07132B] p-6 shadow-[0_24px_64px_-24px_rgba(23,107,255,0.5)] sm:p-10">
+    <div data-motion="media" class="mt-20 overflow-hidden rounded-3xl border border-[#16D9F7]/35 bg-gradient-to-r from-[#07132B] via-[#05091D] to-[#07132B] p-6 shadow-[0_24px_64px_-24px_rgba(23,107,255,0.5)] sm:p-10">
       <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
         <div>
           <p class="font-mono text-xs tracking-widest text-[#16D9F7] uppercase">

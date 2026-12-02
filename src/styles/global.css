@@ -268,14 +268,122 @@
   .blueshift-folder-active,
   .blueshift-card-interactive,
   .folder-fan-card,
-  .blueshift-reveal {
-    transition: none;
-    transform: none;
-    opacity: 1;
+  .blueshift-reveal,
+  [data-motion],
+  [data-motion="stagger"] > * {
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
   }
   .blueshift-marquee-track,
   .blueshift-float-slow,
   .blueshift-float-alt {
     animation: none;
+  }
+}
+
+/* =========================================================
+   REUSABLE MOTION & SCROLL-TRIGGERED REVEAL SYSTEM
+   (Progressive enhancement: only hidden when .js-motion-ready)
+   ========================================================= */
+html.js-motion-ready [data-motion="heading"]:not(.is-inview) {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(8px);
+  clip-path: inset(0 0 22% 0);
+}
+
+html.js-motion-ready [data-motion="subheading"]:not(.is-inview) {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(6px);
+}
+
+html.js-motion-ready [data-motion="text"]:not(.is-inview) {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(4px);
+}
+
+html.js-motion-ready [data-motion="media"]:not(.is-inview) {
+  opacity: 0;
+  transform: translateY(26px) scale(0.97);
+  filter: blur(6px);
+}
+
+html.js-motion-ready [data-motion="stagger"]:not(.is-inview) > * {
+  opacity: 0;
+  transform: translateY(22px) scale(0.98);
+  filter: blur(4px);
+}
+
+[data-motion="heading"] {
+  transition:
+    opacity 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 850ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 850ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-motion="subheading"] {
+  transition:
+    opacity 750ms cubic-bezier(0.16, 1, 0.3, 1) 100ms,
+    transform 750ms cubic-bezier(0.16, 1, 0.3, 1) 100ms,
+    filter 750ms cubic-bezier(0.16, 1, 0.3, 1) 100ms;
+}
+
+[data-motion="text"] {
+  transition:
+    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+    filter 680ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+}
+
+[data-motion="media"] {
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+    transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 120ms,
+    filter 900ms cubic-bezier(0.16, 1, 0.3, 1) 120ms;
+}
+
+[data-motion="stagger"] > * {
+  transition:
+    opacity 640ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 640ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 640ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-motion="stagger"] > *:nth-child(1) { transition-delay: 60ms; }
+[data-motion="stagger"] > *:nth-child(2) { transition-delay: 140ms; }
+[data-motion="stagger"] > *:nth-child(3) { transition-delay: 220ms; }
+[data-motion="stagger"] > *:nth-child(4) { transition-delay: 300ms; }
+[data-motion="stagger"] > *:nth-child(5) { transition-delay: 380ms; }
+[data-motion="stagger"] > *:nth-child(6) { transition-delay: 460ms; }
+[data-motion="stagger"] > *:nth-child(n+7) { transition-delay: 520ms; }
+
+[data-motion].is-inview,
+[data-motion="stagger"].is-inview > * {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: inset(0 0 0% 0);
+}
+
+[data-motion-delay="1"] { transition-delay: 90ms !important; }
+[data-motion-delay="2"] { transition-delay: 180ms !important; }
+[data-motion-delay="3"] { transition-delay: 270ms !important; }
+[data-motion-delay="4"] { transition-delay: 360ms !important; }
+[data-motion-delay="5"] { transition-delay: 450ms !important; }
+
+@media (max-width: 767px) {
+  html.js-motion-ready [data-motion="heading"]:not(.is-inview),
+  html.js-motion-ready [data-motion="subheading"]:not(.is-inview),
+  html.js-motion-ready [data-motion="text"]:not(.is-inview),
+  html.js-motion-ready [data-motion="media"]:not(.is-inview),
+  html.js-motion-ready [data-motion="stagger"]:not(.is-inview) > * {
+    transform: translateY(16px);
+    filter: blur(4px);
   }
 }

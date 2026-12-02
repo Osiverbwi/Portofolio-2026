@@ -38,19 +38,19 @@ const firstFolder = folders[0];
   <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
     <!-- Centered Archive Header & Directory Path -->
     <div class="mx-auto max-w-2xl text-center">
-      <p class="font-mono text-xs tracking-widest text-[#16D9F7]">
+      <p data-motion="subheading" class="font-mono text-xs tracking-widest text-[#16D9F7]">
         — [ 03 ] ARSIP DIGITAL &amp; DOKUMEN
       </p>
-      <h2 class="blueshift-silver-gradient mt-2 font-display text-[clamp(2.9rem,7.5vw,5.25rem)] font-bold leading-none tracking-[-0.03em]">
+      <h2 data-motion="heading" class="blueshift-silver-gradient mt-2 font-display text-[clamp(2.9rem,7.5vw,5.25rem)] font-bold leading-none tracking-[-0.03em]">
         ARCHIVE//
       </h2>
-      <p class="mt-4 font-mono text-xs text-[#9DAAC4] tabular-nums">
+      <p data-motion="text" class="mt-4 font-mono text-xs text-[#9DAAC4] tabular-nums">
         C:/HALIMIK/ARCHIVE/2026 · {folders.length} folder · {totalEntries} berkas · klik folder untuk membuka
       </p>
     </div>
 
     <!-- Interactive Translucent Cyan Glass Folders with Visual Fan-Out Thumbnails -->
-    <div class="mt-12 grid grid-cols-2 gap-4 pt-6 sm:grid-cols-3 sm:gap-5 lg:grid-cols-6">
+    <div data-motion="stagger" class="mt-12 grid grid-cols-2 gap-4 pt-6 sm:grid-cols-3 sm:gap-5 lg:grid-cols-6">
       {
         folders.map((folder, idx) => {
           const isActive = idx === 0;
