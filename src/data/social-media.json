@@ -42,6 +42,30 @@
       "title": "KONTEN PROMOSI ISP & CLOUD",
       "caption": "Desain carousel, banner kampanye, dan motion graphics produk digital.",
       "image": "/images/projects/cloudpedia-ui.jpg"
+    },
+    {
+      "id": "sm-06",
+      "number": "06",
+      "tag": "3D VISUAL · ART",
+      "title": "EKSPLORASI GLASSMORPHISM 3D",
+      "caption": "Aset visual futuristik untuk kampanye media sosial dan header digital.",
+      "image": "/images/profile/hero-glass-object.jpg"
+    },
+    {
+      "id": "sm-07",
+      "number": "07",
+      "tag": "WEB & POS · PROMO",
+      "title": "KEDAIPAY POS SHOWCASE",
+      "caption": "Konten promosi produk aplikasi kasir POS & pembayaran digital UMKM.",
+      "image": "/images/projects/kedaipay-demo.png"
+    },
+    {
+      "id": "sm-08",
+      "number": "08",
+      "tag": "VIDEO & MOTION",
+      "title": "PRODUKSI KONTEN STUDIO",
+      "caption": "Alur produksi video pendek, motion graphics, dan audio sync.",
+      "image": "/images/research/studio-workspace.jpg"
     }
   ],
   "collageItems": [
