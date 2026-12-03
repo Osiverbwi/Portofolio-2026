@@ -145,6 +145,11 @@
     ],
     "gallery": [
       {
+        "src": "/images/projects/1796300376205-portofolio-aplikasi-my-inter-nusa.png",
+        "title": "My Internusa — Payment & Billing",
+        "caption": "Antarmuka pembayaran tagihan internet, riwayat transaksi, dan metode pembayaran mandiri."
+      },
+      {
         "src": "/images/projects/My Internusa/MyInterNusa_Collage_01_Payment.jpg",
         "title": "My Internusa — Payment & Billing",
         "caption": "Antarmuka pembayaran tagihan internet, riwayat transaksi, dan metode pembayaran mandiri."
