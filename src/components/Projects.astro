@@ -571,7 +571,7 @@ const totalCountLabel = padTwo(featuredProjects.length);
     )}
 
     <!-- Unified Video Showcases under 04C Social Media Management & Content Creator -->
-    <div class="mt-10 space-y-8">
+    <div class="mt-10 space-y-0">
       {videoCategories.map((cat) => (
         <article class="w-full">
           <!-- Compact Full-Width Horizontal Category Headline Strip -->
@@ -592,9 +592,9 @@ const totalCountLabel = padTwo(featuredProjects.length);
           </div>
 
           <!-- Full-Frame Edge-to-Edge 21:9 Looping Video Showcase -->
-          <div data-motion="media" class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] aspect-[21/9] w-screen overflow-hidden border-b border-[#16D9F7]/25 bg-[#030719]">
+          <div data-motion="media" class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] aspect-[21/9] w-screen overflow-hidden bg-[#030719]">
             <video
-              class="block h-full w-full object-cover"
+              class="absolute inset-0 block h-full w-full object-cover"
               autoplay
               muted
               loop
