@@ -103,7 +103,7 @@ function padTwo(num: number): string {
 const totalCountLabel = padTwo(featuredProjects.length);
 ---
 
-<section id="proyek" data-reveal class="blueshift-reveal py-20 sm:py-28">
+<section id="proyek" data-reveal class="blueshift-reveal overflow-x-clip py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
       <div class="max-w-2xl">
@@ -576,16 +576,16 @@ const totalCountLabel = padTwo(featuredProjects.length);
         <article class="w-full">
           <!-- Compact Full-Width Horizontal Category Headline Strip -->
           <div class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen border-y border-[#16D9F7]/30 bg-gradient-to-r from-[#05122E] via-[#0B2A63] to-[#05122E]">
-            <div class="mx-auto flex max-w-6xl flex-col justify-between gap-1 px-6 py-3 sm:flex-row sm:items-center sm:py-3.5">
-              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                <span data-motion="subheading" class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#16D9F7]">
+            <div class="mx-auto flex max-w-6xl flex-col justify-between gap-0.5 px-4 py-1.5 sm:flex-row sm:items-center sm:gap-2 sm:px-6 sm:py-2.5">
+              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span data-motion="subheading" class="font-mono text-[9px] font-semibold tracking-[0.16em] text-[#16D9F7] sm:text-[10px]">
                   {cat.index} //
                 </span>
-                <h3 data-motion="heading" class="blueshift-silver-gradient font-display text-lg font-bold uppercase tracking-[-0.02em] sm:text-xl">
+                <h3 data-motion="heading" class="blueshift-silver-gradient font-display text-xs font-bold uppercase tracking-[-0.01em] sm:text-base sm:tracking-[-0.02em]">
                   {cat.title}
                 </h3>
               </div>
-              <p data-motion="text" class="font-mono text-[11px] text-[#9DAAC4] sm:text-right sm:text-xs">
+              <p data-motion="text" class="truncate font-mono text-[10px] leading-tight text-[#9DAAC4] sm:text-right sm:text-xs">
                 {cat.subtitle}
               </p>
             </div>
