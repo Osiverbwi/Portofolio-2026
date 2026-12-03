@@ -24,6 +24,11 @@
     ],
     "gallery": [
       {
+        "src": "/images/projects/Claudpedia/Cloudpedia_Thumbnail_3x2_4K.jpg",
+        "title": "Claudpedia.ai — Thumbnail Utama 4K",
+        "caption": "VPS Indonesia Untuk Website, Aplikasi, Dan Development."
+      },
+      {
         "src": "/images/projects/Claudpedia/Product Cloudpedia.jpg",
         "title": "Product Cloudpedia — Halaman Utama VPS",
         "caption": "VPS Indonesia Untuk Website, Aplikasi, Dan Development."
