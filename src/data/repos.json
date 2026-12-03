@@ -1,5 +1,22 @@
 [
   {
+    "id": "packvision-3d",
+    "name": "PackVision 3D — Packaging Dieline & 3D Mockup Studio",
+    "repoName": "Osiverbwi/packvision-3d",
+    "year": "2026",
+    "description": "Generator dieline kemasan 2D parametrik, importer dieline vektor/gambar, studio artwork, dan studio mockup lipat 3D real-time berbasis React, Vite, dan Three.js.",
+    "techStack": [
+      "TypeScript",
+      "React",
+      "Vite",
+      "Three.js"
+    ],
+    "repoUrl": "https://github.com/Osiverbwi/packvision-3d",
+    "demoUrl": "",
+    "thumbnail": "/images/projects/onilink-packaging.jpg",
+    "featured": true
+  },
+  {
     "id": "kedaipay-demo",
     "name": "KedaiPay Demo — UMKM Digital Payment & Cafe POS",
     "repoName": "Osiverbwi/kedaipay-demo",
