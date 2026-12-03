@@ -110,9 +110,22 @@ const personSchema = {
               }
             });
           },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+          { rootMargin: '0px 0px 120px 0px', threshold: 0.01 }
         );
         revealEls.forEach((el) => io.observe(el));
+
+        // Scroll fallback for very tall sections on mobile viewports
+        const checkVisibleFallback = () => {
+          const vh = window.innerHeight || 800;
+          revealEls.forEach((el) => {
+            if (!el.classList.contains('is-visible') && el.getBoundingClientRect().top < vh + 100) {
+              el.classList.add('is-visible');
+              io.unobserve(el);
+            }
+          });
+        };
+        window.addEventListener('scroll', checkVisibleFallback, { passive: true });
+        checkVisibleFallback();
       } else {
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
@@ -157,7 +170,7 @@ const personSchema = {
                 }
               });
             },
-            { rootMargin: '0px 0px -6% 0px', threshold: 0.1 }
+            { rootMargin: '0px 0px 60px 0px', threshold: 0.01 }
           );
           scrollMotionEls.forEach((el) => motionIo.observe(el));
         }

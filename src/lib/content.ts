@@ -39,18 +39,20 @@ export const expertiseData = ExpertiseDataSchema.parse(expertiseRaw);
 export const repoShowcases = RepoShowcaseListSchema.parse(reposRaw);
 export const socialMediaShowcase = SocialMediaShowcaseSchema.parse(socialMediaRaw);
 
-/** Convert Google Drive share links into direct high-res image URLs. */
+/** Convert Google Drive share links into direct high-res image URLs and encode local spaces. */
 export function normalizeMediaUrl(url: string): string {
   const trimmed = (url || '').trim();
   if (!trimmed) return '';
-  if (!trimmed.includes('drive.google.com')) return trimmed;
-  const fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-  const fileId = fileMatch?.[1] || idParamMatch?.[1];
-  if (fileId) {
-    return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`;
+  if (trimmed.includes('drive.google.com')) {
+    const fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    const idParamMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    const fileId = fileMatch?.[1] || idParamMatch?.[1];
+    if (fileId) {
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`;
+    }
+    return trimmed;
   }
-  return trimmed;
+  return trimmed.startsWith('/') ? encodeURI(decodeURI(trimmed)) : trimmed;
 }
 
 export interface ArchiveEntry {
