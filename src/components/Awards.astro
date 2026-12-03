@@ -79,6 +79,20 @@ const operationalContributions = [
   },
 ];
 
+const softwareTools = [
+  { name: 'Figma', category: 'UI/UX Design', icon: '/images/tools/Figma.png' },
+  { name: 'Adobe Illustrator', category: 'Vector & Packaging', icon: '/images/tools/illustrator.svg' },
+  { name: 'Adobe Photoshop', category: 'Photo & Visual', icon: '/images/tools/photoshop.svg' },
+  { name: 'Lightroom', category: 'Color Grading', icon: '/images/tools/photoshop-lightroom.svg' },
+  { name: 'Premiere Pro', category: 'Video Editing', icon: '/images/tools/premiere-pro.svg' },
+  { name: 'Adobe Audition', category: 'Audio Mixing', icon: '/images/tools/adobe-audition.svg' },
+  { name: 'CapCut', category: 'Reels & TikTok', icon: '/images/tools/Capcut-icon.png' },
+  { name: 'Canva', category: 'Social Media', icon: '/images/tools/Canva.png' },
+  { name: 'WordPress', category: 'Web CMS', icon: '/images/tools/wordpress.svg' },
+  { name: 'GitHub', category: 'Version Control', icon: '/images/tools/github.svg' },
+  { name: 'Antigravity AI', category: 'AI Coding & Studio', icon: '/images/tools/antigravity-icon__full-color.png' },
+];
+
 const hasTeaching =
   teachingData.courses.length > 0 || teachingData.supervision.length > 0;
 ---
@@ -226,6 +240,48 @@ const hasTeaching =
           </div>
         ))
       }
+    </div>
+
+    <!-- Software & Aplikasi yang Dikuasai (11 Logo Grid) -->
+    <div class="mt-14">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p data-motion="subheading" class="font-mono text-xs font-medium tracking-wider text-[#16D9F7]">
+            PERANGKAT &amp; EKOSISTEM KERJA
+          </p>
+          <h3 data-motion="heading" class="mt-1 font-display text-xl font-bold text-[#F5F7FF] sm:text-2xl">
+            Software &amp; Aplikasi yang Dikuasai
+          </h3>
+        </div>
+        <p class="font-mono text-[11px] text-[#9DAAC4]">
+          {softwareTools.length} aplikasi utama harian
+        </p>
+      </div>
+
+      <div data-motion="stagger" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {
+          softwareTools.map((tool) => (
+            <div class="blueshift-card-interactive flex items-center gap-3 rounded-2xl border border-[#263653] bg-[#07132B]/80 px-3.5 py-3 backdrop-blur-sm">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#263653] bg-[#030719] p-1.5">
+                <img
+                  src={tool.icon}
+                  alt={`Logo ${tool.name}`}
+                  loading="lazy"
+                  class="h-full w-full object-contain"
+                />
+              </div>
+              <div class="min-w-0">
+                <p class="truncate text-xs font-semibold text-[#F5F7FF]">
+                  {tool.name}
+                </p>
+                <p class="truncate font-mono text-[10px] text-[#9DAAC4]">
+                  {tool.category}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
     </div>
 
     <!-- Verified Institutional & Company Affiliations Marquee -->
