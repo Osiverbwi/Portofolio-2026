@@ -17,6 +17,37 @@ const categories = [
   ...Array.from(new Set(featuredProjects.map((p) => p.category))),
 ];
 
+const videoCategories = [
+  {
+    index: '01',
+    title: 'UI/UX DESIGN',
+    subtitle: 'Cloudpedia & My Internusa — Interface & Product System',
+    videoSrc: '/videos/ui-ux-design.mp4',
+    poster: '/images/projects/Claudpedia/Cloudpedia_Thumbnail_3x2_4K.jpg',
+  },
+  {
+    index: '02',
+    title: 'BRANDING & PACKAGING',
+    subtitle: 'Onilink & PackVision 3D — Visual Identity & Kemasan',
+    videoSrc: '/videos/branding-packaging.mp4',
+    poster: '/images/projects/onilink-packaging.jpg',
+  },
+  {
+    index: '03',
+    title: 'SOCIAL MEDIA DESIGN',
+    subtitle: '@idnet.official & @Onilinkofficial — Visual Campaign',
+    videoSrc: '/videos/social-media-design.mp4',
+    poster: '/images/projects/Sosial%20Media%20Managemen/IDNET_Social_Poster_Collage_01.jpg',
+  },
+  {
+    index: '04',
+    title: 'MOTION GRAPHICS',
+    subtitle: 'Konten Edukasi, Video Review & Live OBS Production',
+    videoSrc: '/videos/motion-graphics.mp4',
+    poster: '/images/research/studio-workspace.jpg',
+  },
+];
+
 function getProjectImage(id: string): { src: string; alt: string } {
   switch (id) {
     case 'cloudpedia-uiux':
@@ -538,6 +569,45 @@ const totalCountLabel = padTwo(featuredProjects.length);
         </div>
       </div>
     )}
+
+    <!-- Unified Video Showcases under 04C Social Media Management & Content Creator -->
+    <div class="mt-10 space-y-8">
+      {videoCategories.map((cat) => (
+        <article class="w-full">
+          <!-- Compact Full-Width Horizontal Category Headline Strip -->
+          <div class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] w-screen border-y border-[#16D9F7]/30 bg-gradient-to-r from-[#05122E] via-[#0B2A63] to-[#05122E]">
+            <div class="mx-auto flex max-w-6xl flex-col justify-between gap-1 px-6 py-3 sm:flex-row sm:items-center sm:py-3.5">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                <span data-motion="subheading" class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#16D9F7]">
+                  {cat.index} //
+                </span>
+                <h3 data-motion="heading" class="blueshift-silver-gradient font-display text-lg font-bold uppercase tracking-[-0.02em] sm:text-xl">
+                  {cat.title}
+                </h3>
+              </div>
+              <p data-motion="text" class="font-mono text-[11px] text-[#9DAAC4] sm:text-right sm:text-xs">
+                {cat.subtitle}
+              </p>
+            </div>
+          </div>
+
+          <!-- Full-Frame Edge-to-Edge 21:9 Looping Video Showcase -->
+          <div data-motion="media" class="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] aspect-[21/9] w-screen overflow-hidden border-b border-[#16D9F7]/25 bg-[#030719]">
+            <video
+              class="block h-full w-full object-cover"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster={cat.poster}
+            >
+              <source src={cat.videoSrc} type="video/mp4" />
+            </video>
+          </div>
+        </article>
+      ))}
+    </div>
 
     <!-- Contrasting NEXT CONTRIBUTION Panel between Projects & Kepakaran -->
     <div data-motion="media" class="mt-20 overflow-hidden rounded-3xl border border-[#16D9F7]/35 bg-gradient-to-r from-[#07132B] via-[#05091D] to-[#07132B] p-6 shadow-[0_24px_64px_-24px_rgba(23,107,255,0.5)] sm:p-10">
